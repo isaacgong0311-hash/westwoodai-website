@@ -42,7 +42,7 @@ export default async function CalendarPage({
         <PageHeader
           eyebrow={`${config.nextMeeting.time} · Room ${config.nextMeeting.room}`}
           title="Calendar"
-            description="Meetings, guest speakers, workshops, and competition deadlines, posted as officers confirm them."
+            description="Meetings and everything else we have going on, posted once the officers lock in a date."
         />
 
         {subscribe && <SubscribeLinks links={subscribe} />}

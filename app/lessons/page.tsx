@@ -24,7 +24,7 @@ export default function LessonsPage() {
       <PageHeader
         eyebrow="Lessons"
         title="Every meeting, since 2019"
-        description="Slides from each meeting, along with the Colab notebooks and datasets we worked through. Everything opens in Google Drive or Colab, so there's nothing to install."
+        description="Every deck we've presented since 2019, plus the Colab notebooks and datasets that went with them. It all opens in your browser through Google Drive or Colab."
         stats={[
           { value: String(totalLessons), label: "slide decks" },
           { value: String(totalCode), label: "notebooks and datasets" },

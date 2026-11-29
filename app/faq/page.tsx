@@ -16,7 +16,7 @@ export default function FaqPage() {
       <PageHeader
         eyebrow="FAQ"
         title="Questions people ask before their first meeting"
-        description="Short version: anyone at Westwood can join, it's free, and you don't need to know how to code."
+        description="The short answer to most of these: yes, you can join, and no, you don't need to know how to code yet."
       />
       <div className="grid gap-12 lg:grid-cols-[1fr_16rem]">
         <dl className="border-t border-rule">

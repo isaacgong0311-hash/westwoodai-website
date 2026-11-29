@@ -1,9 +1,9 @@
 {
   "ideasForm": "https://forms.gle/E5fzvB6Yktr7foam6",
   "steps": [
-    { "title": "Pick a topic", "body": "Build an AI model, or research an AI concept and explain it. Any topic works; the list below is a starting point from the officers." },
+    { "title": "Pick a topic", "body": "Build an AI model, or research an AI idea and explain it to the club. Any topic works. The list below is where a lot of people start." },
     { "title": "Send in your idea", "body": "Submit your idea through the form so an officer can check in and help you scope it." },
-    { "title": "Build it", "body": "Most projects run in Google Colab, so there's nothing to install. Email the club with any questions while you work." },
+    { "title": "Build it", "body": "Most people work in Google Colab, which runs in the browser and works fine on a school Chromebook. Stuck? Email the club." },
     { "title": "Present it", "body": "Members present their projects at meetings throughout the year. Finished projects get posted on this page." }
   ],
   "topics": [

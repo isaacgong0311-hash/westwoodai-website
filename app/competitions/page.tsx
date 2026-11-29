@@ -51,7 +51,7 @@ export default function CompetitionsPage() {
         <PageHeader
           eyebrow="What we're entering"
           title="Competitions"
-          description="Hackathons, datathons, and challenges we're entering as a club. Deadlines are on the calendar too."
+          description="Contests the club is entering this year. Teams usually come together at meetings, so if one sounds fun, tell an officer."
         />
 
         {competitions.length === 0 ? (
