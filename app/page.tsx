@@ -12,7 +12,8 @@ import { getUpcomingEvents } from "@/lib/calendar";
 import configData from "@/data/config.json";
 import type { SiteConfig } from "@/lib/types";
 import JsonLd from "@/components/ui/JsonLd";
-import PhotoGrid from "@/components/ui/PhotoGrid";
+import PhotoMosaic from "@/components/home/PhotoMosaic";
+import ClubNumbers from "@/components/home/ClubNumbers";
 import { lessonYears, members, photos } from "@/lib/content";
 import { SITE_URL, LINKS } from "@/lib/site";
 
@@ -51,6 +52,8 @@ export default async function HomePage() {
       />
       <Hero />
 
+      <ClubNumbers />
+
       <MeetingFlow />
 
       <section className="mx-auto grid max-w-6xl gap-12 border-t border-rule px-4 py-16 sm:px-6 lg:grid-cols-[.8fr_1.2fr]">
@@ -85,11 +88,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="photos-title" className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         <SectionHeader id="photos-title" title="Around the club" count="from the last few years" />
-        <PhotoGrid
-          photos={photos.club.filter((p) => !p.alt.includes("pose together")).slice(0, 6)}
-          className="lg:grid-cols-3"
-          sizes="(min-width: 1024px) 360px, 50vw"
-        />
+        <PhotoMosaic photos={photos.club.filter((p) => !p.alt.includes("pose together")).slice(0, 5)} />
       </section>
 
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">

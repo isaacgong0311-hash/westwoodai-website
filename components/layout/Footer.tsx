@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteLinks, sponsor } from "@/lib/content";
 import { LINKS } from "@/lib/site";
@@ -18,14 +19,17 @@ export default function Footer() {
       <SeeYouThere />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-semibold text-ink">Westwood AI Club</p>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">
+          <p className="flex items-center gap-3 font-display text-lg font-bold text-ink">
+            <Image src="/logo.png" alt="" width={40} height={40} className="rounded-full bg-night" />
+            Westwood AI Club
+          </p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-muted">
             A student-run club at Westwood High School in Austin, Texas. We meet after school in Room E1307.
           </p>
         </div>
         <div>
           <p className="mb-3 font-mono text-xs text-ink-muted">Pages</p>
-          <ul className="space-y-2 text-sm">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
             {siteLinks().map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className="text-ink hover:text-accent">{label}</Link>

@@ -57,7 +57,8 @@ export default function EventsPage() {
             return (
               <li
                 key={t.id}
-                className={`grid overflow-hidden rounded-lg border border-rule bg-white ${lead ? "md:grid-cols-[1fr_1.1fr]" : ""}`}
+                id={t.id}
+                className={`scroll-mt-24 grid overflow-hidden rounded-lg border border-rule bg-white ${lead ? "md:grid-cols-[1fr_1.1fr]" : ""}`}
               >
                 <div className="flex flex-col p-6">
                   <time dateTime={t.date} className="self-start rounded-full bg-peach-soft px-3 py-1 font-mono text-xs text-ink">
