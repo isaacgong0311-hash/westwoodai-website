@@ -10,6 +10,8 @@ import NewTabNote from "@/components/ui/NewTabNote";
 
 export const metadata: Metadata = {
   title: "Competitions",
+  description:
+    "AI and data science competitions the Westwood AI Club is entering this year, with timing and how to join a team.",
 };
 
 // "N days left" is computed at render time; regenerate hourly so it doesn't freeze at build time.

@@ -11,6 +11,8 @@ import { LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Prompt of the Week",
+  description:
+    "The Westwood AI Club prompt challenge: try the week's prompt and vote on the best answers.",
 };
 
 // The deadline countdown is computed at render time.

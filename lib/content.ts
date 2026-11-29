@@ -55,6 +55,9 @@ export function clubHistory(): { year: string; presidents: string }[] {
   ];
 }
 
+/** True once the Vercel env vars for the live leaderboard are set. */
+const leaderboardConfigured = Boolean(process.env.LEADERBOARD_SHEET_ID && process.env.GOOGLE_SERVICE_ACCOUNT_KEY);
+
 export interface SiteLink {
   href: string;
   label: string;
@@ -71,7 +74,9 @@ export function siteLinks(): SiteLink[] {
     { href: "/events", label: "Events", primary: true, show: true },
     { href: "/projects", label: "Projects", primary: true, show: true },
     { href: "/competitions", label: "Competitions", primary: true, show: competitions.length > 0 },
-    { href: "/leaderboard", label: "Leaderboard", primary: true, show: true },
+    // Only linked once live scoring is set up (see README "Leaderboard"); until then the page
+    // shows a zero-point preview that would look broken to visitors.
+    { href: "/leaderboard", label: "Leaderboard", primary: true, show: leaderboardConfigured },
     { href: "/about", label: "About", primary: true, show: true },
     { href: "/faq", label: "FAQ", primary: false, show: true },
     { href: "/news", label: "News", primary: false, show: news.length > 0 },

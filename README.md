@@ -238,12 +238,26 @@ Members submit in the Discord channel. To feature the best ones on the site, add
 
 ## Deploying to Vercel
 
-1. Push this folder to a GitHub repo
-2. Go to [vercel.com](https://vercel.com) → New Project → import the repo
-3. Set **Root Directory** to `westwood-ai` if prompted
-4. Deploy
+The live site is the **`westwoodai-website2`** Vercel project: <https://westwoodai-website2.vercel.app>. `lib/site.ts` (`SITE_URL`) points at it.
 
-Every push to `main` auto-deploys. Takes about 30 seconds.
+Every push to `main` deploys to production automatically (about a minute). Pull requests get a preview deployment first.
+
+The app is at the repo root, so there's no Root Directory to set.
+
+---
+
+## Replacing the old Google Site (launch checklist)
+
+Everything from sites.google.com/view/westwoodaiclub is already on this site. The Member Attendance sheet was left out on purpose because it lists students by name. These last steps need someone with the club's accounts:
+
+1. **Point the short link at the new site.** `tinyurl.com/whsaiweb` is printed on every meeting deck and still goes to the Google Site. In the TinyURL account that owns it, change its destination to `https://westwoodai-website2.vercel.app`.
+2. **Turn on the live calendar and leaderboard** (optional but recommended). In Vercel → `westwoodai-website2` → Settings → Environment Variables, add `GOOGLE_CALENDAR_ID`, `GOOGLE_CALENDAR_API_KEY`, `LEADERBOARD_SHEET_ID`, and `GOOGLE_SERVICE_ACCOUNT_KEY` (setup steps are in "Events & meetings" and "Leaderboard" above), then redeploy. Until then the Calendar shows "No dates listed yet", and the Leaderboard stays out of the menu.
+3. **Leave a pointer on the Google Site.** Replace its home page text with:
+   > This site has moved! The Westwood AI Club website is now at westwoodai-website2.vercel.app, with every meeting's slides, guest talks, and how to join.
+
+   Keep the Google Site published for a few weeks so old links still land somewhere, then unpublish it.
+4. **Update the email signature and Schoology/Classroom posts** so the "Website" link points to the new address.
+5. **Check the Discord link.** The site uses `tinyurl.com/aicord` (set in `lib/site.ts`). If the officers' current invite is different, update that tinyurl or `LINKS.discord`.
 
 ---
 

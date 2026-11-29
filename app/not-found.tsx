@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import Button from "@/components/ui/Button";
 import PageHeader from "@/components/ui/PageHeader";
 import { LINKS } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+};
 
 export default function NotFound() {
   return (
