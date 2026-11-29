@@ -17,7 +17,7 @@ export default function NextMeetingCard({ event, defaults, checkinUrl }: NextMee
   const days = event ? daysUntil(eventStartKey(event)) : null;
 
   return (
-    <div className="rounded-lg border border-rule bg-white p-6">
+    <div className="rounded-lg border border-rule bg-peach-soft p-6">
       <div className="mb-4 flex items-baseline justify-between gap-3">
         <p className="font-mono text-xs text-ink-muted">Next meeting</p>
         {days !== null && days >= 0 && (

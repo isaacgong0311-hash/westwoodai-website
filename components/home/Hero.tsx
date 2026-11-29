@@ -13,7 +13,7 @@ const FACTS = ["Mon or Wed, 4:30 to 5:30 PM", "Room E1307", "Free, no experience
 
 export default function Hero() {
   return (
-    <section className="border-b border-rule bg-peach-soft/60">
+    <section className="graph-paper border-b border-rule bg-peach-soft/60">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1 text-xs font-medium text-ink-muted">

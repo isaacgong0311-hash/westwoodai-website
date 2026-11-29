@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: "What the Westwood AI Club does, who runs it, and how to stay in the loop.",
 };
 
+const CHANNEL_TONES = ["bg-blue-soft", "bg-peach-soft", "bg-lilac-soft"];
+
 const CHANNELS = [
   { label: "Interest form", detail: "Gets you on the mailing list, which is how most people hear about meetings.", href: LINKS.interestForm },
   { label: "Discord", detail: "Reminders go out here, and it's where people hang out between meetings.", href: LINKS.discord },
@@ -60,10 +62,10 @@ export default function AboutPage() {
           />
         </div>
         <div>
-          <h2 className="mb-6 text-2xl font-semibold tracking-tight text-ink">Stay in the loop</h2>
-          <ul className="border-t border-rule">
-            {CHANNELS.map((c) => (
-              <li key={c.label} className="border-b border-rule py-3">
+          <h2 className="mb-6 text-2xl font-bold tracking-tight text-ink">Stay in the loop</h2>
+          <ul className="space-y-3">
+            {CHANNELS.map((c, i) => (
+              <li key={c.label} className={`rounded-lg border border-rule px-4 py-3 ${CHANNEL_TONES[i % CHANNEL_TONES.length]}`}>
                 <a href={c.href} {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })} className="text-sm font-medium link">
                   {c.label}
                   {c.href.startsWith("http") && <NewTabNote />}
@@ -82,17 +84,20 @@ export default function AboutPage() {
 
       <section aria-labelledby="past-officers">
         <SectionHeader id="past-officers" title="Past officers" count={`back to ${pastTeams[pastTeams.length - 1].year}`} />
-        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pastTeams.map((team) => (
-            <section key={team.year} aria-label={`${team.year} officers`}>
-              <h3 className="border-b-2 border-ink pb-2 font-mono text-xs text-ink">{team.year}</h3>
-              <dl>
-                {team.officers.map((o) => (
-                  <div key={o.role} className="flex items-baseline justify-between gap-3 border-b border-rule py-2 text-sm">
-                    <dt className="text-ink-muted">{o.role}</dt>
-                    <dd className="text-right text-ink">{o.name}</dd>
-                  </div>
-                ))}
+            <section key={team.year} aria-label={`${team.year} officers`} className="rounded-lg border border-rule bg-white p-5">
+              <h3 className="font-display text-2xl font-bold tracking-tight text-ink">{team.year}</h3>
+              <dl className="mt-3">
+                {team.officers.map((o) => {
+                  const lead = /president/i.test(o.role) && !/vice/i.test(o.role);
+                  return (
+                    <div key={o.role} className="flex items-baseline justify-between gap-3 border-t border-rule py-2 text-sm">
+                      <dt className="text-ink-muted">{o.role}</dt>
+                      <dd className={`text-right ${lead ? "font-semibold text-ink" : "text-ink"}`}>{o.name}</dd>
+                    </div>
+                  );
+                })}
               </dl>
             </section>
           ))}
