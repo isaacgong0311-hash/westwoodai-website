@@ -9,6 +9,8 @@ import NewTabNote from "@/components/ui/NewTabNote";
 
 export const metadata: Metadata = {
   title: "News",
+  description:
+    "Short write-ups from Westwood AI Club officers on AI news worth knowing about.",
 };
 
 export default function NewsPage() {

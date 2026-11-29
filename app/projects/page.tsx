@@ -11,6 +11,8 @@ import NewTabNote from "@/components/ui/NewTabNote";
 
 export const metadata: Metadata = {
   title: "Projects",
+  description:
+    "How student projects work in the Westwood AI Club, topic ideas from the officers, and projects members have built.",
 };
 
 const STATUS_LABELS = { active: "In progress", completed: "Completed", demo: "Demo" } as const;

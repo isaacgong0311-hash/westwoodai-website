@@ -12,6 +12,8 @@ const config = configData as SiteConfig;
 
 export const metadata = {
   title: "Leaderboard",
+  description:
+    "Westwood AI Club member standings for this school year, with points for meetings, projects, and competitions.",
 };
 
 // Standings come from the check-in sheet; regenerate every 15 minutes.
