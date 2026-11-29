@@ -20,6 +20,7 @@ export default function NewsPage() {
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-3xl mx-auto">
         <PageHeader
+        tone="blue"
           eyebrow="From the officers"
           title="News"
           description="Short write-ups from officers on AI news worth knowing about, and why it matters to the club."

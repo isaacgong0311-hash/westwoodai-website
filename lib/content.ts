@@ -97,3 +97,9 @@ export function speakerLine(t: Talk): string {
 export function talkPhotos(t: Talk) {
   return t.photos ? photos.events[t.photos] ?? [] : [];
 }
+
+/** A club or event photo found by a phrase in its alt text, so pages don't depend on array order. */
+export function photoByAlt(phrase: string) {
+  const all = [...photos.club, ...Object.values(photos.events).flat()];
+  return all.find((p) => p.alt.includes(phrase));
+}

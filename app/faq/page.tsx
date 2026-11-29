@@ -14,6 +14,7 @@ export default function FaqPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <PageHeader
+        tone="peach"
         eyebrow="FAQ"
         title="Questions people ask before their first meeting"
         description="The short answer to most of these: yes, you can join, and no, you don't need to know how to code yet."

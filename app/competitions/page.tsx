@@ -49,6 +49,7 @@ export default function CompetitionsPage() {
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-3xl mx-auto">
         <PageHeader
+        tone="peach"
           eyebrow="What we're entering"
           title="Competitions"
           description="Contests the club is entering this year. Teams usually come together at meetings, so if one sounds fun, tell an officer."

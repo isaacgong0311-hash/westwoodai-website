@@ -20,6 +20,7 @@ export default function PlaygroundPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <PageHeader
+        tone="blue"
         eyebrow="Playground"
         title="Machine learning you can poke at"
         description="Three ideas from our meetings that you can mess with in the browser. Click the plots and change the settings until something breaks. Nothing you do here leaves your computer."
