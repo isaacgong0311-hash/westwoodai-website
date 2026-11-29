@@ -4,7 +4,7 @@ import Image from "next/image";
 import SectionHeader from "@/components/ui/SectionHeader";
 import OfficerCards from "@/components/home/OfficerCards";
 import configData from "@/data/config.json";
-import { lessonYears, members, pastTeams, photos, sponsor, talks } from "@/lib/content";
+import { lessonYears, members, pastTeams, photos, sponsor, talks, photoByAlt } from "@/lib/content";
 import type { SiteConfig } from "@/lib/types";
 import { LINKS } from "@/lib/site";
 import NewTabNote from "@/components/ui/NewTabNote";
@@ -29,6 +29,8 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <PageHeader
+        tone="lilac"
+        photo={photoByAlt("lecture hall for an AI Club presentation")}
         eyebrow="About"
         title="About the club"
         description="We teach machine learning to anyone at Westwood who's curious about it, starting from zero. A typical meeting is a short lesson and then a demo or notebook to work through. Every so often a guest speaker takes over, or we spend the hour on competition prep and projects."

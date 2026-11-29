@@ -4,7 +4,7 @@ import Button from "@/components/ui/Button";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PageHeader from "@/components/ui/PageHeader";
 import Tag from "@/components/ui/Tag";
-import { projects, studentProjects } from "@/lib/content";
+import { projects, studentProjects, photoByAlt } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import { formatShortDate } from "@/lib/utils";
 import NewTabNote from "@/components/ui/NewTabNote";
@@ -34,6 +34,8 @@ export default async function ProjectsPage({
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-5xl mx-auto">
         <PageHeader
+        tone="lilac"
+        photo={photoByAlt("student presents slides to club members")}
           eyebrow="What members are building"
           title="Projects"
           description="Projects are optional. They're your chance to build whatever you want with AI, or dig into how something works, and then show the club at a meeting."

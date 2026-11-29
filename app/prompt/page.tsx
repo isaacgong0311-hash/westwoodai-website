@@ -27,6 +27,7 @@ export default function PromptPage() {
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-3xl mx-auto">
         <PageHeader
+        tone="lilac"
           eyebrow="Prompt of the week"
           title="Prompt of the Week"
           description="Each week an officer posts a prompt challenge. Members submit their best attempt and vote on the results."
