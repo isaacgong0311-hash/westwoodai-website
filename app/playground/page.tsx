@@ -22,7 +22,7 @@ export default function PlaygroundPage() {
       <PageHeader
         eyebrow="Playground"
         title="Machine learning you can poke at"
-        description="Three ideas from our meetings, running in your browser. Click the plots, change the settings, and see what breaks. Nothing you do here is sent anywhere."
+        description="Three ideas from our meetings that you can mess with in the browser. Click the plots and change the settings until something breaks. Nothing you do here leaves your computer."
       />
 
       <nav aria-label="Labs" className="-mt-4 mb-14 flex flex-wrap gap-x-8 gap-y-2 text-sm">

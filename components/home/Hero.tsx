@@ -24,9 +24,9 @@ export default function Hero() {
             Hey! We&apos;re Westwood&apos;s AI club.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
-            We&apos;re students who like figuring out how AI actually works. At each meeting we learn one new idea, try it out on
-            real code, and sometimes hear from people who build AI for a living. You don&apos;t need to know how to code, and
-            it&apos;s free.
+            We&apos;re a bunch of Westwood students who got curious about how AI works, so we meet after school to take it apart.
+            One week it&apos;s a lesson on neural networks; the next we&apos;re training a model to tell big cats apart. You
+            don&apos;t need to know how to code, and it&apos;s free.
           </p>
           <ul className="mt-7 flex flex-wrap gap-2 text-sm">
             {FACTS.map((f) => (

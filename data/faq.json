@@ -9,11 +9,11 @@
   },
   {
     "question": "Do I need previous experience in computer science or AI to join?",
-    "answer": "Not at all. The club is meant for every knowledge and experience level. We teach the programming and machine learning skills you need during our demos and projects."
+    "answer": "Nope. The club starts from zero, and we teach the coding and machine learning you need as we go, mostly through the demos."
   },
   {
     "question": "Do I need to install anything?",
-    "answer": "No. Most of our demos and projects run on Google Colab, which works like Google Docs: create a notebook from your own Drive and start coding for free. Everything runs on Google's servers."
+    "answer": "No. Most demos and projects run in Google Colab, which works a lot like Google Docs: make a notebook in your own Drive and start coding. The code runs on Google's servers, so a Chromebook is fine."
   },
   {
     "question": "Why do we use Python?",
@@ -29,11 +29,11 @@
   },
   {
     "question": "What is the student project?",
-    "answer": "Each year there's an optional (but highly recommended) student-led project on any topic you like. It can be research into an AI tool or application, or you can build your own model."
+    "answer": "It's an optional project you do during the year on any AI topic you like. You can build your own model or research a tool and explain how it works. You present it at a meeting, and the Projects page has a list of ideas."
   },
   {
     "question": "Where can we have discussions?",
-    "answer": "There's a discussion thread in the club's Schoology group for questions, comments, and interesting tools or resources. The Discord server is open for chat too.",
+    "answer": "Mostly on Discord. There's also a discussion thread in the club's Schoology group if you'd rather post there.",
     "link": {
       "label": "Join the Discord",
       "href": "https://tinyurl.com/aicord"
@@ -41,7 +41,7 @@
   },
   {
     "question": "I have a question that isn't listed here.",
-    "answer": "Email the officers and someone will get back to you.",
+    "answer": "Email the officers and one of us will write back.",
     "link": {
       "label": "wwhs.aiexploration@gmail.com",
       "href": "mailto:wwhs.aiexploration@gmail.com"
@@ -49,6 +49,6 @@
   },
   {
     "question": "How do I become an officer?",
-    "answer": "Officers are elected each spring for the next school year. To run, you need to have attended at least 60% of meetings, so fill out the attendance form at every meeting you come to."
+    "answer": "Officers are elected each spring for the next school year. To run, you need to have been at 60% of meetings, so fill out the attendance form every time you come. It closes at 11:59 PM that night."
   }
 ]

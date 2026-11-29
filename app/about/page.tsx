@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 };
 
 const CHANNELS = [
-  { label: "Interest form", detail: "Puts you on the mailing list for meeting dates, speakers, and competitions.", href: LINKS.interestForm },
-  { label: "Discord", detail: "Meeting reminders, and where members talk between meetings.", href: LINKS.discord },
+  { label: "Interest form", detail: "Gets you on the mailing list, which is how most people hear about meetings.", href: LINKS.interestForm },
+  { label: "Discord", detail: "Reminders go out here, and it's where people hang out between meetings.", href: LINKS.discord },
   { label: "Instagram, @warriorai", detail: "Reminders and meeting recaps.", href: LINKS.instagram },
-  { label: "GitHub, westwoodai", detail: "Code from demos and coding activities.", href: LINKS.github },
+  { label: "GitHub, westwoodai", detail: "Code from the demos we run at meetings.", href: LINKS.github },
   { label: "Email", detail: "wwhs.aiexploration@gmail.com, for questions or ideas.", href: "mailto:wwhs.aiexploration@gmail.com" },
 ];
 
@@ -31,7 +31,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="About the club"
-        description="The Westwood AI Club teaches machine learning to anyone at Westwood who's curious about it. Most meetings are a short lesson followed by a demo or a notebook to work through. Some are guest talks, and some are spent on competitions and student projects."
+        description="We teach machine learning to anyone at Westwood who's curious about it, starting from zero. A typical meeting is a short lesson and then a demo or notebook to work through. Every so often a guest speaker takes over, or we spend the hour on competition prep and projects."
         stats={[
           { value: String(pastTeams.length + 1), label: "years running" },
           { value: String(lessonYears.reduce((n, y) => n + y.lessons.length, 0)), label: "lessons posted" },

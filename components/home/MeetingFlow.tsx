@@ -5,22 +5,22 @@ import Link from "next/link";
 const STEPS = [
   {
     title: "Catch up",
-    text: "We start with what's coming up: competitions, guest speakers, and club events.",
+    text: "Announcements first. Usually that's a competition worth signing up for or a guest speaker who's coming in.",
     tone: "bg-blue-soft",
   },
   {
     title: "Learn one idea",
-    text: "An officer teaches a short lesson, like how neural networks learn or how computers recognize images.",
+    text: "An officer teaches one idea, like how a neural network learns or how a computer spots a cat in a photo.",
     tone: "bg-peach-soft",
   },
   {
     title: "Try it yourself",
-    text: "Then everyone gets hands-on: a Colab notebook, a demo like Teachable Machine, or a game of Hot and Cold that acts out reinforcement learning.",
+    text: "Then the laptops come out. Some weeks it's a Colab notebook or Teachable Machine. Once it was a game of Hot and Cold to act out reinforcement learning.",
     tone: "bg-lilac-soft",
   },
   {
     title: "Build your own",
-    text: "Through the year, members work on their own projects and team up for competitions, then present them at meetings.",
+    text: "Over the year, members build their own projects and form competition teams, then show what they made at a meeting.",
     tone: "bg-blue-soft",
   },
 ];
@@ -32,8 +32,8 @@ export default function MeetingFlow() {
         What happens at a meeting
       </h2>
       <p className="mt-3 max-w-2xl text-ink-muted">
-        Meetings run an hour after school. Come to any of them, even if you missed the last few. Every lesson&apos;s slides are on
-        the <Link href="/lessons" className="link">Lessons page</Link>.
+        Meetings are an hour long, right after school. Missed a few? Come anyway. The slides from every lesson are on the{" "}
+        <Link href="/lessons" className="link">Lessons page</Link>.
       </p>
       <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((s, i) => (

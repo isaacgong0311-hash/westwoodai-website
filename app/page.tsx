@@ -84,7 +84,7 @@ export default async function HomePage() {
       </div>
 
       <section aria-labelledby="photos-title" className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
-        <SectionHeader id="photos-title" title="Around the club" count="meetings, talks, and events" />
+        <SectionHeader id="photos-title" title="Around the club" count="from the last few years" />
         <PhotoGrid
           photos={photos.club.filter((p) => !p.alt.includes("pose together")).slice(0, 6)}
           className="lg:grid-cols-3"
@@ -99,7 +99,7 @@ export default async function HomePage() {
       <section aria-labelledby="officers-title" className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader id="officers-title" title="Meet the officers" count={`${thisYear.year} team`} />
         <p className="-mt-3 mb-6 max-w-2xl text-ink-muted">
-          Students run everything: the lessons, the competitions, the guest speakers, and this website. Say hi at a meeting.
+          Everything here is run by students, this website included. Come say hi at a meeting.
         </p>
         <OfficerCards officers={members} />
         <Link href="/about" className="mt-5 inline-block text-sm link">Past officers and how to reach us</Link>

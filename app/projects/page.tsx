@@ -36,7 +36,7 @@ export default async function ProjectsPage({
         <PageHeader
           eyebrow="What members are building"
           title="Projects"
-          description="Every member can do a project during the year: build an AI model, or research an AI concept and explain it. Projects are presented at meetings and posted here."
+          description="Projects are optional. They're your chance to build whatever you want with AI, or dig into how something works, and then show the club at a meeting."
         />
 
         <section aria-labelledby="how-title" className="mb-16">
