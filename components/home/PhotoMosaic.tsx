@@ -15,17 +15,17 @@ export default function PhotoMosaic({ photos, startAt = 1 }: { photos: Photo[]; 
   const [big, ...small] = photos;
   if (!big) return null;
   return (
-    <ul className="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4">
       {[big, ...small.slice(0, 4)].map((p, i) => (
         <li key={p.src} className={i === 0 ? "col-span-2 md:row-span-2" : ""}>
           <figure className="flex h-full flex-col">
-            <div className={`relative overflow-hidden rounded-lg border border-rule ${i === 0 ? "aspect-[4/3] md:aspect-auto md:flex-1" : "aspect-[4/3]"}`}>
+            <div className={`relative overflow-hidden rounded-lg shadow-card ${i === 0 ? "aspect-[4/3] md:aspect-auto md:flex-1" : "aspect-[4/3]"}`}>
               <Image
                 src={p.src}
                 alt=""
                 fill
                 sizes={i === 0 ? "(min-width: 768px) 560px, 100vw" : "(min-width: 768px) 270px, 50vw"}
-                className="object-cover"
+                className="photo object-cover"
               />
             </div>
             <figcaption className="mt-2 font-mono text-xs leading-snug text-ink-muted">

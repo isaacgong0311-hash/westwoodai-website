@@ -5,9 +5,9 @@ import { LINKS } from "@/lib/site";
 import type { SiteConfig } from "@/lib/types";
 
 const REMINDERS = [
-  { label: "Mailing list", text: "Fill out the interest form and meeting emails come to you.", href: LINKS.interestForm, tone: "bg-blue-soft" },
-  { label: "Discord", text: "Reminders go up here, and it's where people talk between meetings.", href: LINKS.discord, tone: "bg-peach-soft" },
-  { label: "Instagram", text: "Follow @warriorai for reminders and recaps.", href: LINKS.instagram, tone: "bg-lilac-soft" },
+  { label: "Mailing list", text: "Fill out the interest form and meeting emails come to you.", href: LINKS.interestForm },
+  { label: "Discord", text: "Reminders go up here, and it's where people talk between meetings.", href: LINKS.discord },
+  { label: "Instagram", text: "Follow @warriorai for reminders and recaps.", href: LINKS.instagram },
 ];
 
 /**
@@ -20,7 +20,7 @@ export default function NoDatesYet({ defaults }: { defaults: SiteConfig["nextMee
   return (
     <div className="space-y-12">
       <section aria-labelledby="when-title" className="grid gap-4 md:grid-cols-[1fr_1.4fr]">
-        <div className="rounded-lg border border-rule bg-night p-6 text-white">
+        <div className="rounded-lg bg-night shadow-card p-6 text-white">
           <h2 id="when-title" className="text-2xl font-bold tracking-tight text-white">When we meet</h2>
           <dl className="mt-5 space-y-3 text-sm">
             <div>
@@ -51,10 +51,10 @@ export default function NoDatesYet({ defaults }: { defaults: SiteConfig["nextMee
                   href={r.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group block h-full rounded-lg border border-rule p-4 transition-colors hover:border-ink ${r.tone}`}
+                  className="lift group block h-full rounded-lg bg-white p-4 shadow-card"
                 >
                   <span className="font-display text-lg font-bold text-ink group-hover:text-accent">{r.label}</span>
-                  <span className="mt-1 block text-sm leading-snug text-ink">{r.text}</span>
+                  <span className="mt-1 block text-sm leading-snug text-ink-muted">{r.text}</span>
                   <NewTabNote />
                 </a>
               </li>
@@ -70,7 +70,7 @@ export default function NoDatesYet({ defaults }: { defaults: SiteConfig["nextMee
         <p className="mt-1 text-sm text-ink-muted">Slides from every {thisYear.year} meeting, newest first.</p>
         <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[...thisYear.lessons].reverse().map((l) => (
-            <li key={l.url} className="rounded-lg border border-rule bg-white p-4">
+            <li key={l.url} className="rounded-lg bg-white shadow-card p-4">
               <p className="font-mono text-xs text-ink-muted">{l.number ? `Meeting ${l.number}` : "Meeting"}</p>
               <FileLink href={l.url} format={l.format} className="mt-1">
                 {l.title}

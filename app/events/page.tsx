@@ -9,7 +9,6 @@ import { outreach, speakerLine, talkPhotos, talks, photoByAlt } from "@/lib/cont
 import { formatShortDate } from "@/lib/utils";
 import JsonLd from "@/components/ui/JsonLd";
 
-const OUTREACH_TONES = ["bg-blue-soft", "bg-lilac-soft", "bg-peach-soft"];
 
 export const metadata: Metadata = {
   title: "Events",
@@ -37,9 +36,7 @@ export default function EventsPage() {
         }}
       />
       <PageHeader
-        tone="peach"
         photo={photoByAlt("Bryan Mishkin and AI Club students pose")}
-        eyebrow="Events"
         title="Guest speakers and outreach"
         description="A few times a year someone who works with AI comes to a meeting to talk about their job. Members have also taught intro AI sessions at elementary and middle schools."
         stats={[
@@ -50,18 +47,21 @@ export default function EventsPage() {
       />
 
       <section aria-labelledby="talks" className="mb-16">
-        <SectionHeader id="talks" title="Guest talks" count="newest first" />
+        <SectionHeader id="talks" title="Guest talks" />
         <ol className="grid gap-5">
-          {talks.map((t) => {
+          {talks.map((t, index) => {
             const [lead, ...more] = talkPhotos(t);
             return (
               <li
                 key={t.id}
                 id={t.id}
-                className={`scroll-mt-24 grid overflow-hidden rounded-lg border border-rule bg-white ${lead ? "md:grid-cols-[1fr_1.1fr]" : ""}`}
+                className={`scroll-mt-24 grid overflow-hidden rounded-lg bg-white shadow-card ${lead ? "md:grid-cols-[1fr_1.1fr] md:grid-rows-[auto_1fr]" : ""}`}
               >
-                <div className="flex flex-col p-6">
-                  <time dateTime={t.date} className="self-start rounded-full bg-peach-soft px-3 py-1 font-mono text-xs text-ink">
+                {/* Phones read title, then photo, then the extra shots. On wider
+                    screens the text and extra shots share the left column and
+                    the photo fills the right. */}
+                <div className="p-6 md:col-start-1 md:row-start-1">
+                  <time dateTime={t.date} className="inline-block rounded-full bg-paper px-3 py-1 font-mono text-xs text-ink">
                     {formatShortDate(t.date)}
                   </time>
                   <h3 className="mt-4 text-2xl font-bold leading-snug tracking-tight text-ink">{t.title}</h3>
@@ -71,21 +71,25 @@ export default function EventsPage() {
                       <FileLink href={t.slides.url} format={t.slides.format}>Slides from the talk</FileLink>
                     </p>
                   )}
-                  {more.length > 0 && (
-                    <PhotoGrid photos={more} className="mt-auto grid-cols-3 pt-6" sizes="(min-width: 768px) 140px, 30vw" />
-                  )}
                 </div>
                 {lead && (
-                  // The text sets the card's height; the photo fills whatever that is.
-                  <div className="relative order-first aspect-[16/10] md:order-none md:aspect-auto md:min-h-[18rem]">
+                  <div className="relative aspect-[16/10] md:col-start-2 md:row-span-2 md:row-start-1 md:aspect-auto md:min-h-[18rem]">
                     <Image
                       src={lead.src}
                       alt={lead.alt}
                       fill
                       sizes="(min-width: 1024px) 520px, (min-width: 768px) 50vw, 100vw"
-                      className="object-cover"
+                      loading={index === 0 ? "eager" : undefined}
+                      className="photo object-cover"
                     />
                   </div>
+                )}
+                {more.length > 0 && (
+                  <PhotoGrid
+                    photos={more}
+                    className="grid-cols-3 px-6 pb-6 pt-4 md:col-start-1 md:row-start-2 md:self-end md:pt-0"
+                    sizes="(min-width: 768px) 140px, 30vw"
+                  />
                 )}
               </li>
             );
@@ -99,11 +103,11 @@ export default function EventsPage() {
       </section>
 
       <section aria-labelledby="outreach">
-        <SectionHeader id="outreach" title="Outreach" count="teaching younger students" />
+        <SectionHeader id="outreach" title="Outreach" />
         <ol className="grid gap-4 md:grid-cols-3">
-          {outreach.map((e, i) => (
-            <li key={e.id} className={`flex flex-col rounded-lg border border-rule p-5 ${OUTREACH_TONES[i % OUTREACH_TONES.length]}`}>
-              <time dateTime={e.date} className="self-start rounded-full bg-white px-3 py-1 font-mono text-xs text-ink">
+          {outreach.map((e) => (
+            <li key={e.id} className="flex flex-col rounded-lg bg-white p-5 shadow-card">
+              <time dateTime={e.date} className="self-start rounded-full bg-paper px-3 py-1 font-mono text-xs text-ink">
                 {formatShortDate(e.date)}
               </time>
               <div className="mt-4">

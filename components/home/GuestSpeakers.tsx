@@ -18,7 +18,7 @@ export default function GuestSpeakers() {
           {talks.length} guest speakers since {talks[talks.length - 1].date.slice(0, 4)}
         </p>
       </div>
-      <ul className="mt-10 border-t-2 border-ink">
+      <ul className="mt-10 border-t border-ink/80">
         {featured.map((t) => {
           const photo = talkPhotos(t)[0];
           return (
@@ -44,9 +44,9 @@ export default function GuestSpeakers() {
                     )}
                   </p>
                 </div>
-                <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md border border-rule md:w-full">
+                <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md shadow-card md:w-full">
                   {/* The row's text names the talk, so the photo doesn't need to repeat it to a screen reader. */}
-                  <Image src={photo.src} alt="" fill sizes="(min-width: 768px) 144px, 96px" className="object-cover" />
+                  <Image src={photo.src} alt="" fill sizes="(min-width: 768px) 144px, 96px" className="photo object-cover" />
                 </div>
               </Link>
             </li>

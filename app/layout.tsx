@@ -25,6 +25,9 @@ const display = Archivo({
 const mono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
+  // Captions only, never the first thing on screen: don't let it compete
+  // with the headline and photos for bandwidth.
+  preload: false,
 });
 
 // The club wordmark and a few big numerals, to match the pixel art.
@@ -32,6 +35,7 @@ const pixel = Silkscreen({
   variable: "--font-silkscreen",
   subsets: ["latin"],
   weight: "400",
+  preload: false,
 });
 
 export const metadata: Metadata = {

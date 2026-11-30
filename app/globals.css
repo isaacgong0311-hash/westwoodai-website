@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
-/* Colors from the club logo: a copper and a cornflower blue swirl. Ink text
-   on paper for reading; copper and cornflower as big solid blocks (always
-   with ink text, both pass 4.5:1); the deep shades for text on paper. */
+/* Colors from the club logo, used 60/30/10: paper and white as the base,
+   navy for the header and at most two bands per page, copper as the single
+   accent (links, buttons, markers). Cornflower is only for data and the
+   model-drawn art. */
 @theme {
   --color-paper: #f8f6ef;
   --color-paper-raised: #ffffff;
   --color-ink: #111a33;
   --color-ink-muted: #536179;
   --color-rule: #dfe3ea;
-  --color-accent: #2458b8;
+  --color-accent: #a9541f;
   --color-accent-warm: #a84d25;
   --color-night: #111a33;
   --color-blue-soft: #e9eef9;
@@ -18,6 +19,10 @@
   --color-copper: #e0864f;
   --color-copper-deep: #a9541f;
   --color-cornflower: #7aa2ec;
+
+  /* One soft two-part shadow for raised surfaces, one bigger for hover. */
+  --shadow-card: 0 1px 2px rgb(17 26 51 / 0.06), 0 3px 10px rgb(17 26 51 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(17 26 51 / 0.06), 0 12px 28px rgb(17 26 51 / 0.1);
 
   --color-event-meeting: #a84d25;
   --color-event-speaker: #306d53;
@@ -42,25 +47,26 @@ body {
   font-feature-settings: "cv11";
 }
 
-/* Archivo is a variable font with a width axis: titles run wide (125%),
-   smaller headings a little less so they still fit in cards. */
+/* Archivo has a width axis. Wide type only works for short display text,
+   so headings stay close to normal width; the home headline opts into the
+   widest setting with .display-wide. */
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
-  font-stretch: 112%;
-}
-
-h1, h2, h3 {
   text-wrap: balance;
 }
 
-h1, h2 {
-  font-stretch: 125%;
+h1 {
+  font-stretch: 106%;
+  line-height: 1.05;
 }
 
-@layer base {
-  h1 {
-    font-weight: 800;
-  }
+h2 {
+  font-stretch: 103%;
+  line-height: 1.1;
+}
+
+.display-wide {
+  font-stretch: 125%;
 }
 
 :focus-visible {
@@ -72,7 +78,7 @@ h1, h2 {
   outline-color: #f0ad82;
 }
 
-/* Blue focus rings disappear on the copper and cornflower blocks. */
+/* Copper focus rings disappear on the copper and cornflower blocks. */
 .bg-copper :focus-visible,
 .bg-cornflower :focus-visible,
 .bg-copper:focus-visible,
@@ -91,6 +97,27 @@ h1, h2 {
   &:hover {
     text-decoration-color: var(--color-accent);
   }
+}
+
+/* Raised cards lift 2px on hover. Only transform and shadow animate, and
+   nothing moves when the visitor asks for reduced motion. */
+@utility lift {
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* One gentle treatment for every club photo, so phone shots from different
+   rooms and years sit together. */
+@utility photo {
+  filter: saturate(0.9) contrast(1.04);
 }
 
 /* Faint graph-paper texture for the few places that get one. */

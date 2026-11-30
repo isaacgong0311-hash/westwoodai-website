@@ -49,8 +49,6 @@ export default function CompetitionsPage() {
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-3xl mx-auto">
         <PageHeader
-        tone="peach"
-          eyebrow="What we're entering"
           title="Competitions"
           description="Contests the club is entering this year. Teams usually come together at meetings, so if one sounds fun, tell an officer."
         />
@@ -67,7 +65,7 @@ export default function CompetitionsPage() {
         ) : (
           <div className="space-y-4">
             {sorted.map((c) => (
-              <article key={c.id} className={`rounded-lg border border-rule bg-white p-6 ${c.status === "closed" ? "opacity-70" : ""}`}>
+              <article key={c.id} className={`rounded-lg bg-white shadow-card p-6 ${c.status === "closed" ? "opacity-70" : ""}`}>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <Tag tone={c.status === "open" ? "accent" : "muted"}>{STATUS[c.status].label}</Tag>
                   <Tag>{c.difficulty[0].toUpperCase() + c.difficulty.slice(1)}</Tag>

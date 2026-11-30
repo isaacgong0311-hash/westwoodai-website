@@ -20,8 +20,6 @@ export default function NewsPage() {
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-3xl mx-auto">
         <PageHeader
-        tone="blue"
-          eyebrow="From the officers"
           title="News"
           description="Short write-ups from officers on AI news worth knowing about, and why it matters to the club."
         />
@@ -35,7 +33,7 @@ export default function NewsPage() {
         ) : (
           <div className="space-y-4">
             {sorted.map((item) => (
-              <article key={item.id} className="rounded-lg border border-rule bg-white p-6 sm:p-8">
+              <article key={item.id} className="rounded-lg bg-white shadow-card p-6 sm:p-8">
                 <div className="font-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted mb-2">
                   <span>{formatShortDate(item.date)}</span>
                   <span>&middot;</span>

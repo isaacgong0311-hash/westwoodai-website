@@ -23,7 +23,7 @@ const STEPS = [
 
 export default function MeetingFlow() {
   return (
-    <section aria-labelledby="meeting-flow" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section aria-labelledby="meeting-flow" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-end">
         <h2 id="meeting-flow" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
           What happens at a meeting
@@ -35,8 +35,8 @@ export default function MeetingFlow() {
       </div>
       <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="border-t-2 border-ink pt-5">
-            <span aria-hidden="true" className="font-pixel text-6xl leading-none text-copper-deep">
+          <li key={s.title} className="border-t border-ink/80 pt-6">
+            <span aria-hidden="true" className="font-display text-5xl font-bold leading-none tracking-tight text-copper-deep tabular-nums">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-4 text-xl font-bold tracking-tight text-ink">{s.title}</h3>

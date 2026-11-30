@@ -11,27 +11,25 @@ export const metadata: Metadata = {
 
 // Where most people are actually trying to get to.
 const PLACES = [
-  { href: "/lessons", label: "Lessons", text: "Slides and notebooks from every meeting since 2019.", tone: "bg-blue-soft" },
-  { href: "/calendar", label: "Calendar", text: "When we meet and what's coming up.", tone: "bg-peach-soft" },
-  { href: "/events", label: "Events", text: "Guest speakers, their slides, and photos.", tone: "bg-lilac-soft" },
-  { href: "/playground", label: "Playground", text: "Train a tiny model right in your browser.", tone: "bg-blue-soft" },
+  { href: "/lessons", label: "Lessons", text: "Slides and notebooks from every meeting since 2019." },
+  { href: "/calendar", label: "Calendar", text: "When we meet and what's coming up." },
+  { href: "/events", label: "Events", text: "Guest speakers, their slides, and photos." },
+  { href: "/playground", label: "Playground", text: "Train a tiny model right in your browser." },
 ];
 
 export default function NotFound() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <PageHeader
-        eyebrow="404"
         title="Page not found"
         description="That page doesn't exist, or it moved. One of these is probably what you're after."
-        tone="peach"
         photo={photoByAlt("pose together")}
       />
       <nav aria-label="Main pages">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PLACES.map((p) => (
             <li key={p.href}>
-              <Link href={p.href} className={`group block h-full rounded-lg border border-rule p-5 ${p.tone}`}>
+              <Link href={p.href} className="lift group block h-full rounded-lg bg-white p-5 shadow-card">
                 <h2 className="text-lg font-bold tracking-tight text-ink group-hover:text-accent">{p.label}</h2>
                 <p className="mt-1 text-sm leading-relaxed text-ink">{p.text}</p>
               </Link>

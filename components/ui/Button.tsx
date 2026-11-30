@@ -11,9 +11,10 @@ interface ButtonProps {
 }
 
 const base = "inline-flex h-10 items-center justify-center gap-1.5 rounded-md px-4 text-sm font-medium transition-colors";
+// Copper is the site's one accent, so the main call to action is copper.
 const variants = {
-  primary: "bg-ink text-white hover:bg-accent",
-  secondary: "border border-rule bg-white text-ink hover:border-ink",
+  primary: "bg-copper font-semibold text-ink hover:bg-copper-deep hover:text-white",
+  secondary: "bg-white text-ink shadow-card ring-1 ring-ink/10 hover:ring-ink/30",
 };
 
 /** The primary/secondary call-to-action link, styled as a button. */

@@ -14,14 +14,14 @@ export default function PhotoGrid({ photos, className, sizes = "(min-width: 1024
   return (
     <ul className={cn("grid grid-cols-2 gap-2 sm:gap-3", className)}>
       {photos.map((p) => (
-        <li key={p.src} className="overflow-hidden rounded-md border border-rule bg-blue-soft">
+        <li key={p.src} className="overflow-hidden rounded-md bg-paper shadow-card">
           <Image
             src={p.src}
             alt={p.alt}
             width={p.width}
             height={p.height}
             sizes={sizes}
-            className="aspect-[4/3] h-full w-full object-cover"
+            className="photo aspect-[4/3] h-full w-full object-cover"
           />
         </li>
       ))}

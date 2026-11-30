@@ -12,7 +12,7 @@ export default function Tag({ children, tone = "muted" }: TagProps) {
     <span
       className={cn(
         "inline-flex items-center whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium",
-        tone === "accent" ? "bg-blue-soft text-accent" : "border border-rule bg-white text-ink-muted",
+        tone === "accent" ? "bg-ink text-white" : "border border-rule bg-white text-ink-muted",
       )}
     >
       {children}

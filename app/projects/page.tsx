@@ -34,9 +34,7 @@ export default async function ProjectsPage({
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-5xl mx-auto">
         <PageHeader
-        tone="lilac"
         photo={photoByAlt("student presents slides to club members")}
-          eyebrow="What members are building"
           title="Projects"
           description="Projects are optional. They're your chance to build whatever you want with AI, or dig into how something works, and then show the club at a meeting."
         />
@@ -106,7 +104,7 @@ export default async function ProjectsPage({
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {shown.map((p) => (
-                  <article key={p.id} className="flex flex-col rounded-lg border border-rule bg-white p-6">
+                  <article key={p.id} className="flex flex-col rounded-lg bg-white shadow-card p-6">
                     <div className="flex items-center justify-between gap-3 mb-3">
                       <p className="font-mono text-xs text-ink-muted">{p.category}</p>
                       <Tag tone={p.status === "active" ? "accent" : "muted"}>{STATUS_LABELS[p.status]}</Tag>

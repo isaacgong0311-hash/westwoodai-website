@@ -39,8 +39,6 @@ export default async function CalendarPage({
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-5xl mx-auto">
         <PageHeader
-          tone="lilac"
-          eyebrow={`${config.nextMeeting.time} · Room ${config.nextMeeting.room}`}
           title="Calendar"
           description="Meetings and everything else we have going on, posted once the officers lock in a date."
         />

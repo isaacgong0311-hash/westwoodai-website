@@ -15,8 +15,6 @@ export default function FaqPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <PageHeader
-        tone="peach"
-        eyebrow="FAQ"
         title="Questions people ask before their first meeting"
         description="The short answer to most of these: yes, you can join, and no, you don't need to know how to code yet."
       />
@@ -27,13 +25,13 @@ export default function FaqPage() {
             <details
               key={item.question}
               open={i === 0}
-              className="group rounded-lg border border-rule bg-white open:border-ink/30"
+              className="group rounded-lg bg-white shadow-card"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg font-semibold tracking-tight text-ink [&::-webkit-details-marker]:hidden">
                 <span className="font-display">{item.question}</span>
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-peach-soft text-xl leading-none text-ink transition-transform group-open:rotate-45"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper text-xl leading-none text-ink transition-transform group-open:rotate-45"
                 >
                   +
                 </span>
@@ -57,7 +55,7 @@ export default function FaqPage() {
             </details>
           ))}
         </div>
-        <aside className="self-start rounded-lg border border-rule bg-blue-soft p-6 lg:sticky lg:top-24">
+        <aside className="self-start rounded-lg bg-white p-6 shadow-card lg:sticky lg:top-24">
           <h2 className="text-xl font-bold tracking-tight text-ink">Ready to come to one?</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink">
             Fill out the interest form to get meeting reminders, then just show up to Room E1307. If you want a feel for what we

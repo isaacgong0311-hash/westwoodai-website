@@ -27,8 +27,6 @@ export default function PromptPage() {
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-3xl mx-auto">
         <PageHeader
-        tone="lilac"
-          eyebrow="Prompt of the week"
           title="Prompt of the Week"
           description="Each week an officer posts a prompt challenge. Members submit their best attempt and vote on the results."
         />
@@ -41,7 +39,7 @@ export default function PromptPage() {
           />
         ) : (
           <>
-            <article className="mb-12 rounded-lg border border-rule bg-white p-6 sm:p-8">
+            <article className="mb-12 rounded-lg bg-white shadow-card p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <Tag tone={closed ? "muted" : "accent"}>
                   {closed

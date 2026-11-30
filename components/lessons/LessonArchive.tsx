@@ -9,8 +9,6 @@ import { useHydrated } from "@/lib/useHydrated";
 
 export const yearId = (year: string) => `year-${year.replace("–", "-")}`;
 
-// One soft fill per school year, cycling, so the long archive has some rhythm.
-const YEAR_TONES = ["bg-blue-soft", "bg-peach-soft", "bg-lilac-soft"];
 
 function matches(lesson: Lesson, query: string, topic: TopicId | null) {
   if (topic && !topicsFor(lesson.title).includes(topic)) return false;
@@ -106,10 +104,10 @@ export default function LessonArchive({ years }: { years: LessonYear[] }) {
         </p>
       ) : (
         <div className="space-y-12">
-          {filtered.map((y, i) => (
+          {filtered.map((y) => (
             <section key={y.year} id={yearId(y.year)} aria-labelledby={`${yearId(y.year)}-title`} className="scroll-mt-24">
-              <div className={cn("mb-1 flex flex-wrap items-baseline justify-between gap-2 rounded-md border border-rule px-4 py-3", YEAR_TONES[i % YEAR_TONES.length])}>
-                <h3 id={`${yearId(y.year)}-title`} className="text-xl font-bold tracking-tight text-ink">{y.year}</h3>
+              <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/80 pb-3">
+                <h3 id={`${yearId(y.year)}-title`} className="text-2xl font-bold tracking-tight text-ink">{y.year}</h3>
                 <span className="font-mono text-xs text-ink-muted">
                   {y.lessons.length} {y.lessons.length === 1 ? "lesson" : "lessons"}
                   {y.code.length > 0 && `, ${y.code.length} notebooks and datasets`}
