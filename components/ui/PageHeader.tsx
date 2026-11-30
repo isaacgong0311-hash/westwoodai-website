@@ -1,11 +1,15 @@
 import Image from "next/image";
+import ModelField from "@/components/art/ModelField";
+import { hashSeed, type ArtDataset } from "@/lib/art";
 import type { Photo } from "@/lib/types";
 
+// Each tone picks the dataset behind the page's pixel strip. The seed comes
+// from the title, so every page gets its own strip and keeps it between builds.
 const TONES = {
-  blue: "bg-blue-soft",
-  peach: "bg-peach-soft",
-  lilac: "bg-lilac-soft",
-} as const;
+  blue: "circle",
+  peach: "moons",
+  lilac: "xor",
+} as const satisfies Record<string, ArtDataset>;
 
 interface PageHeaderProps {
   eyebrow: string;
@@ -14,49 +18,56 @@ interface PageHeaderProps {
   centered?: boolean;
   /** Plain facts shown under the description, e.g. "72 lessons". */
   stats?: { value: string; label: string }[];
-  /** Background fill for the header panel. */
+  /** Which model draws the pixel strip under the header. */
   tone?: keyof typeof TONES;
-  /** A club photo shown beside the text on wide screens. */
+  /** A club photo shown beside the text on wide screens, captioned like a figure. */
   photo?: Photo;
 }
 
-/** The colored panel every page opens with: label, h1, lede, optional stats and photo. */
+const caption = (alt: string) => alt.charAt(0).toLowerCase() + alt.slice(1).replace(/\.$/, "");
+
+/** Every page opens the same way: label, big title, lede, optional stats and photo, then a strip drawn by a model. */
 export default function PageHeader({ eyebrow, title, description, centered = false, stats, tone = "blue", photo }: PageHeaderProps) {
   return (
-    <header className={`mb-12 overflow-hidden rounded-lg border border-rule ${TONES[tone]}`}>
-      <div className={`grid items-stretch ${photo ? "lg:grid-cols-[1fr_22rem]" : ""}`}>
-        <div className={`px-6 py-9 sm:px-10 sm:py-12 ${centered ? "text-center" : ""}`}>
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-rule bg-white px-3 py-1 text-xs font-medium text-ink-muted">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-warm" />
+    <header className="mb-14">
+      <div className={`grid gap-10 ${photo ? "lg:grid-cols-[1fr_19rem] lg:items-end" : ""}`}>
+        <div className={centered ? "text-center" : ""}>
+          <p className={`flex items-center gap-2 font-mono text-xs text-ink-muted ${centered ? "justify-center" : ""}`}>
+            <span aria-hidden="true" className="h-2 w-2 bg-copper" />
             {eyebrow}
           </p>
-          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
+          <h1 className="mt-5 text-5xl font-bold leading-[1.02] tracking-tight text-ink sm:text-7xl">{title}</h1>
           {description && (
-            <p className={`mt-4 max-w-2xl text-lg leading-relaxed text-ink-muted ${centered ? "mx-auto" : ""}`}>{description}</p>
+            <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted ${centered ? "mx-auto" : ""}`}>{description}</p>
           )}
           {stats && stats.length > 0 && (
-            <dl className={`mt-8 flex flex-wrap gap-3 ${centered ? "justify-center" : ""}`}>
+            <dl className={`mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-ink pt-5 ${centered ? "justify-center" : ""}`}>
               {stats.map((s) => (
-                <div key={s.label} className="flex min-w-[7.5rem] flex-col-reverse rounded-lg border border-rule bg-white px-4 py-3">
+                <div key={s.label} className="flex flex-col-reverse">
                   <dt className="text-sm text-ink-muted">{s.label}</dt>
-                  <dd className="font-display text-3xl font-bold tabular-nums tracking-tight text-ink">{s.value}</dd>
+                  <dd className="font-display text-4xl font-bold tabular-nums tracking-tight text-ink">{s.value}</dd>
                 </div>
               ))}
             </dl>
           )}
         </div>
         {photo && (
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            priority
-            sizes="352px"
-            className="hidden h-full w-full border-l border-rule object-cover lg:block"
-          />
+          <figure className="hidden lg:block">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-rule">
+              <Image src={photo.src} alt="" fill priority sizes="304px" className="object-cover" />
+            </div>
+            <figcaption className="mt-2 font-mono text-xs leading-snug text-ink-muted">fig. 1, {caption(photo.alt)}</figcaption>
+          </figure>
         )}
       </div>
+      <ModelField
+        dataset={TONES[tone]}
+        seed={hashSeed(title)}
+        cols={64}
+        rows={5}
+        showPoints={false}
+        className="mt-10 h-12 w-full overflow-hidden rounded-md sm:h-16"
+      />
     </header>
   );
 }
