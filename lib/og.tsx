@@ -1,7 +1,7 @@
 // Shared renderer for the generated social share images (opengraph-image.tsx
 // files). Satori only understands flexbox, so every multi-child div sets
-// display: flex explicitly. It also can't read woff2, which is why the fonts
-// in assets/fonts are .woff and .ttf.
+// display: flex explicitly. It also can't read woff2 or variable fonts, which
+// is why assets/fonts holds static .ttf files (Archivo is the 125% width cut).
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { ImageResponse } from "next/og";
@@ -40,17 +40,18 @@ interface OgImageProps {
 }
 
 export async function renderOgImage({ eyebrow, title, subtitle, photo, photoPosition = "center" }: OgImageProps) {
-  const [logoSrc, photoSrc, display, regular, medium] = await Promise.all([
+  const [logoSrc, photoSrc, display, regular, medium, pixel] = await Promise.all([
     dataUri("logo.png"),
     photo ? dataUri(photo.src) : undefined,
-    font("BricolageGrotesque-Bold.woff"),
-    font("Geist-Regular.ttf"),
-    font("Geist-Medium.ttf"),
+    font("ArchivoExpanded-ExtraBold.ttf"),
+    font("Inter-Regular.ttf"),
+    font("Inter-Medium.ttf"),
+    font("Silkscreen-Regular.ttf"),
   ]);
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: PEACH, color: INK, fontFamily: "Geist" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: PEACH, color: INK, fontFamily: "Inter" }}>
         <div
           style={{
             flex: 1,
@@ -63,7 +64,7 @@ export async function renderOgImage({ eyebrow, title, subtitle, photo, photoPosi
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> only */}
             <img src={logoSrc} width={52} height={52} alt="" style={{ borderRadius: 9999, backgroundColor: INK }} />
-            <span style={{ fontFamily: "Bricolage", fontSize: 28 }}>Westwood AI Club</span>
+            <span style={{ fontFamily: "Silkscreen", fontSize: 24, letterSpacing: 1 }}>WESTWOOD AI CLUB</span>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -88,8 +89,8 @@ export async function renderOgImage({ eyebrow, title, subtitle, photo, photoPosi
             </div>
             <span
               style={{
-                fontFamily: "Bricolage",
-                fontSize: photo ? 68 : 80,
+                fontFamily: "Archivo",
+                fontSize: photo ? 54 : 68,
                 lineHeight: 1.04,
                 letterSpacing: -2,
                 marginTop: 24,
@@ -121,9 +122,10 @@ export async function renderOgImage({ eyebrow, title, subtitle, photo, photoPosi
     {
       ...ogSize,
       fonts: [
-        { name: "Bricolage", data: display, weight: 700, style: "normal" },
-        { name: "Geist", data: regular, weight: 400, style: "normal" },
-        { name: "Geist", data: medium, weight: 500, style: "normal" },
+        { name: "Archivo", data: display, weight: 800, style: "normal" },
+        { name: "Inter", data: regular, weight: 400, style: "normal" },
+        { name: "Inter", data: medium, weight: 500, style: "normal" },
+        { name: "Silkscreen", data: pixel, weight: 400, style: "normal" },
       ],
     },
   );

@@ -36,7 +36,7 @@ export default function PageHeader({ eyebrow, title, description, centered = fal
             <span aria-hidden="true" className="h-2 w-2 bg-copper" />
             {eyebrow}
           </p>
-          <h1 className="mt-5 text-5xl font-bold leading-[1.02] tracking-tight text-ink sm:text-7xl">{title}</h1>
+          <h1 className="mt-5 text-[clamp(2rem,8.5vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-ink hyphens-auto">{title}</h1>
           {description && (
             <p className={`mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted ${centered ? "mx-auto" : ""}`}>{description}</p>
           )}

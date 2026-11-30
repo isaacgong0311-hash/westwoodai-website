@@ -36,7 +36,7 @@ export default function MeetingFlow() {
       <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="border-t-2 border-ink pt-5">
-            <span aria-hidden="true" className="font-display text-6xl font-bold leading-none tracking-tight text-copper-deep">
+            <span aria-hidden="true" className="font-pixel text-6xl leading-none text-copper-deep">
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-4 text-xl font-bold tracking-tight text-ink">{s.title}</h3>

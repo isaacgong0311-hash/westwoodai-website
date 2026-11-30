@@ -3,7 +3,7 @@
 Built with Next.js 16, TypeScript, and Tailwind CSS. Deployed on Vercel.  
 Events come from the club's **Google Calendar**; everything else is in `/data/*.json` — no database needed.
 
-The visual direction (October 2026) is quiet and editorial: ink on off-white paper, Westwood blue for links and actions, rust only for small accents, one sans font (Geist) plus Geist Mono for small labels, flat bordered surfaces, and lists or tables rather than grids of cards. It replaced the earlier [maker-club redesign](docs/superpowers/specs/2026-10-08-maker-club-redesign-design.md), whose rotated badges, glows, and serif accents read as generated. The homepage picture is a neural network trained on the server with the Playground's code (`components/home/HeroArt.tsx`). Every page must stay usable without JavaScript.
+The visual direction (November 2026) comes from the club itself: the logo's copper and cornflower blue as bold blocks next to dark navy bands, pixel mosaics drawn by small neural networks that the site trains while it builds (`lib/art.ts`, `components/art/ModelField.tsx`), real photos with "fig." captions, and real club data such as the chart of every slide deck since 2019. Type: Archivo set wide and heavy for headings, Inter for body text, JetBrains Mono for small labels, and the Silkscreen pixel font for the club wordmark. The design rules live in `AGENTS.md`.
 
 ---
 
