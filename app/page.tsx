@@ -26,6 +26,9 @@ const config = configData as SiteConfig;
 export const revalidate = 900;
 
 const thisYear = lessonYears[0];
+// The hero already shows the group photo, the classroom meeting, and the agents lesson.
+const HERO_PHOTOS = ["pose together", "gather around tables", "explain AI agents"];
+const mosaicPhotos = photos.club.filter((p) => !HERO_PHOTOS.some((h) => p.alt.includes(h))).slice(0, 5);
 const latestLessons = [...thisYear.lessons].reverse().slice(0, 4);
 
 export default async function HomePage() {
@@ -56,7 +59,7 @@ export default async function HomePage() {
 
       <MeetingFlow />
 
-      <section className="mx-auto grid max-w-6xl gap-12 border-t border-rule px-4 py-16 sm:px-6 lg:grid-cols-[.8fr_1.2fr]">
+      <section className="mx-auto grid max-w-6xl gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-[.8fr_1.2fr]">
         <div>
           <NextMeetingCard event={cardEvent} defaults={config.nextMeeting} checkinUrl={config.checkinUrl} />
           {rest.length > 0 && (
@@ -68,7 +71,7 @@ export default async function HomePage() {
         </div>
         <div>
           <SectionHeader title={`This year's meetings`} count={thisYear.year} />
-          <ol className="border-t border-rule">
+          <ol className="border-t-2 border-ink">
             {latestLessons.map((l) => (
               <li key={l.url} className="flex items-baseline gap-4 border-b border-rule py-4">
                 <span className="w-8 shrink-0 font-mono text-xs text-ink-muted">{l.number ? `#${l.number}` : ""}</span>
@@ -86,22 +89,28 @@ export default async function HomePage() {
         <StartHere />
       </div>
 
-      <section aria-labelledby="photos-title" className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
-        <SectionHeader id="photos-title" title="Around the club" count="from the last few years" />
-        <PhotoMosaic photos={photos.club.filter((p) => !p.alt.includes("pose together")).slice(0, 5)} />
+      <section aria-labelledby="photos-title" className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="photos-title" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">Around the club</h2>
+          <p className="font-mono text-xs text-ink-muted">from the last few years</p>
+        </div>
+        <PhotoMosaic photos={mosaicPhotos} startAt={4} />
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
         <GuestSpeakers />
       </div>
 
-      <section aria-labelledby="officers-title" className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeader id="officers-title" title="Meet the officers" count={`${thisYear.year} team`} />
-        <p className="-mt-3 mb-6 max-w-2xl text-ink-muted">
-          Everything here is run by students, this website included. Come say hi at a meeting.
-        </p>
+      <section aria-labelledby="officers-title" className="mx-auto max-w-6xl px-4 pb-4 sm:px-6">
+        <div className="mb-10 grid gap-4 lg:grid-cols-[1fr_1.4fr] lg:items-end">
+          <h2 id="officers-title" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">Meet the officers</h2>
+          <p className="max-w-xl text-ink-muted lg:justify-self-end">
+            Everything here is run by students, this website included. The badges are made from each officer&apos;s name.
+            Come say hi at a meeting.
+          </p>
+        </div>
         <OfficerCards officers={members} />
-        <Link href="/about" className="mt-5 inline-block text-sm link">Past officers and how to reach us</Link>
+        <Link href="/about" className="mt-8 inline-block text-sm link">Past officers and how to reach us</Link>
       </section>
     </div>
   );

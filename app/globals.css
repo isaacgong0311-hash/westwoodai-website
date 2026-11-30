@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Westwood's blue/rust logo, used with restraint: ink text on paper, blue
-   for links and actions, rust only for small accents. */
+/* Colors from the club logo: a copper and a cornflower blue swirl. Ink text
+   on paper for reading; copper and cornflower as big solid blocks (always
+   with ink text, both pass 4.5:1); the deep shades for text on paper. */
 @theme {
   --color-paper: #f8f6ef;
   --color-paper-raised: #ffffff;
@@ -14,6 +15,9 @@
   --color-blue-soft: #e9eef9;
   --color-peach-soft: #fbece2;
   --color-lilac-soft: #eeeaff;
+  --color-copper: #e0864f;
+  --color-copper-deep: #a9541f;
+  --color-cornflower: #7aa2ec;
 
   --color-event-meeting: #a84d25;
   --color-event-speaker: #306d53;
@@ -49,6 +53,14 @@ h1, h2, h3 {
 
 .bg-night :focus-visible {
   outline-color: #f0ad82;
+}
+
+/* Blue focus rings disappear on the copper and cornflower blocks. */
+.bg-copper :focus-visible,
+.bg-cornflower :focus-visible,
+.bg-copper:focus-visible,
+.bg-cornflower:focus-visible {
+  outline-color: var(--color-ink);
 }
 
 /* Text links are underlined, not just colored, so they stand out from the

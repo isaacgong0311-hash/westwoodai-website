@@ -1,48 +1,59 @@
 import Image from "next/image";
 import Link from "next/link";
-import SectionHeader from "@/components/ui/SectionHeader";
 import { talkPhotos, talks } from "@/lib/content";
 import { formatShortDate } from "@/lib/utils";
 
-// The three newest talks that have photos get cards; everyone else is named below them.
-const featured = talks.filter((t) => talkPhotos(t).length > 0).slice(0, 3);
+// The four newest talks that have photos get a row each; everyone else is named below them.
+const featured = talks.filter((t) => talkPhotos(t).length > 0).slice(0, 4);
 const others = talks.filter((t) => !featured.includes(t));
 
 export default function GuestSpeakers() {
   return (
     <section id="speakers" aria-labelledby="speakers-title" className="scroll-mt-24">
-      <SectionHeader
-        id="speakers-title"
-        title="Who's come to talk"
-        count={`${talks.length} guest speakers since ${talks[talks.length - 1].date.slice(0, 4)}`}
-      />
-      <ul className="grid gap-4 md:grid-cols-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="speakers-title" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+          Who&apos;s come to talk
+        </h2>
+        <p className="font-mono text-xs text-ink-muted">
+          {talks.length} guest speakers since {talks[talks.length - 1].date.slice(0, 4)}
+        </p>
+      </div>
+      <ul className="mt-10 border-t-2 border-ink">
         {featured.map((t) => {
           const photo = talkPhotos(t)[0];
           return (
-            <li key={t.id}>
+            <li key={t.id} className="border-b border-rule">
               <Link
                 href={`/events#${t.id}`}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-rule bg-white transition-colors hover:border-ink"
+                className="group flex items-center gap-5 py-6 md:grid md:grid-cols-[7.5rem_1fr_13rem_9rem] md:gap-8"
               >
-                <div className="relative aspect-[4/3]">
-                  {/* The card's text names the talk, so the photo doesn't need to repeat it to a screen reader. */}
-                  <Image src={photo.src} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <time dateTime={t.date} className="font-mono text-xs text-ink-muted">{formatShortDate(t.date)}</time>
-                  <h3 className="mt-2 text-lg font-bold leading-snug tracking-tight text-ink group-hover:text-accent">{t.title}</h3>
-                  <p className="mt-1 text-sm text-ink-muted">
-                    {t.speaker}
-                    {t.org && `, ${t.org}`}
+                <div className="min-w-0 flex-1 md:contents">
+                  <time dateTime={t.date} className="block font-mono text-xs text-ink-muted">
+                    {formatShortDate(t.date)}
+                  </time>
+                  <h3 className="mt-1 text-xl font-bold leading-snug tracking-tight text-ink group-hover:text-accent md:mt-0 md:text-2xl">
+                    {t.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-muted md:mt-0">
+                    <span className="font-medium text-ink">{t.speaker}</span>
+                    {t.org && (
+                      <>
+                        <span className="md:hidden">, </span>
+                        <span className="md:block">{t.org}</span>
+                      </>
+                    )}
                   </p>
+                </div>
+                <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-md border border-rule md:w-full">
+                  {/* The row's text names the talk, so the photo doesn't need to repeat it to a screen reader. */}
+                  <Image src={photo.src} alt="" fill sizes="(min-width: 768px) 144px, 96px" className="object-cover" />
                 </div>
               </Link>
             </li>
           );
         })}
       </ul>
-      <p className="mt-5 text-sm leading-relaxed text-ink-muted">
+      <p className="mt-6 text-sm leading-relaxed text-ink-muted">
         Also:{" "}
         {others.map((t, i) => (
           <span key={t.id}>
