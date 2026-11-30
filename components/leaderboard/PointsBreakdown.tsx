@@ -4,7 +4,7 @@ import { POINTS_BREAKDOWN } from "@/lib/points";
 export default function PointsBreakdown() {
   return (
     <div className="rounded-lg border border-rule bg-white p-5 sm:p-6">
-      <h2 className="text-lg font-semibold tracking-tight text-ink border-b border-rule pb-4 mb-2">
+      <h2 className="text-lg font-bold tracking-tight text-ink border-b border-rule pb-4 mb-2">
         How points work
       </h2>
       <div className="divide-y divide-rule">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useHydrated } from "@/lib/useHydrated";
 
 interface LabFrameProps {
   id: string;
@@ -17,16 +18,17 @@ interface LabFrameProps {
 
 /**
  * Shared shell for a playground lab: copy on top, plot and controls side by
- * side. Everything here is static markup, so with JavaScript off a visitor
- * still gets the explanation and the starting picture.
+ * side. With JavaScript off a visitor still gets the explanation, the
+ * starting picture, and its numbers; the controls wait until they can work.
  */
 export default function LabFrame({ id, index, kicker, title, description, plot, controls, stats, lesson }: LabFrameProps) {
+  const hydrated = useHydrated();
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t-2 border-ink pt-6">
       <p className="font-mono text-xs text-ink-muted">
         {index} · {kicker}
       </p>
-      <h2 id={`${id}-title`} className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h2>
+      <h2 id={`${id}-title`} className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
       <div className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-muted">{description}</div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10">
@@ -40,7 +42,7 @@ export default function LabFrame({ id, index, kicker, title, description, plot, 
               </div>
             ))}
           </dl>
-          {controls}
+          {hydrated && controls}
           <Link href={lesson.href} className="text-sm link">
             {lesson.label}
           </Link>

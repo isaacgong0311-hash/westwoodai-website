@@ -47,7 +47,7 @@ export default function PlaygroundPage() {
       </div>
 
       <aside className="mt-20 rounded-lg border border-rule bg-white p-6">
-        <h2 className="font-semibold text-ink">Want to see the code?</h2>
+        <h2 className="font-bold tracking-tight text-ink">Want to see the code?</h2>
         <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink-muted">
           Each lab is a few dozen lines of TypeScript with no libraries. If you&apos;d rather work in Python, the{" "}
           <Link href="/lessons" className="link">lessons archive</Link> has Colab notebooks from past meetings covering

@@ -32,7 +32,7 @@ export default function MonthGrid({ month, today, events }: MonthGridProps) {
         >
           &larr;&nbsp;{formatMonth(prev, { year: false })}
         </Link>
-        <h2 id="month-heading" className="text-2xl font-semibold tracking-tight text-ink">
+        <h2 id="month-heading" className="text-2xl font-bold tracking-tight text-ink">
           {formatMonth(month)}
         </h2>
         <Link

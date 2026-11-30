@@ -54,7 +54,7 @@ export default function PromptPage() {
                 </Tag>
                 <Tag>{challenge.difficulty[0].toUpperCase() + challenge.difficulty.slice(1)}</Tag>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink leading-tight mb-2">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink leading-tight mb-2">
                 {challenge.title}
               </h2>
               <p className="text-sm text-ink-muted mb-6">

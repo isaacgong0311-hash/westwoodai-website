@@ -73,7 +73,7 @@ export default function CompetitionsPage() {
                   <Tag>{c.difficulty[0].toUpperCase() + c.difficulty.slice(1)}</Tag>
                   <Tag>{c.type === "internal" ? "Club-run" : "External"}</Tag>
                 </div>
-                <h2 className="text-2xl font-semibold tracking-tight text-ink leading-tight">{c.name}</h2>
+                <h2 className="text-2xl font-bold tracking-tight text-ink leading-tight">{c.name}</h2>
                 <p className="text-sm text-ink-muted mt-0.5 mb-3">
                   {c.organizer}
                   {c.prize && <> &middot; Prize: {c.prize}</>}
