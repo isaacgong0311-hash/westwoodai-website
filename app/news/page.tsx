@@ -42,7 +42,7 @@ export default function NewsPage() {
                   <span>{item.category}</span>
                   {item.hot && <Tag tone="accent">Hot</Tag>}
                 </div>
-                <h2 className="text-2xl font-semibold tracking-tight text-ink leading-tight mb-1">
+                <h2 className="text-2xl font-bold tracking-tight text-ink leading-tight mb-1">
                   <a
                     href={item.sourceUrl}
                     target="_blank"

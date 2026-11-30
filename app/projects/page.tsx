@@ -48,7 +48,7 @@ export default async function ProjectsPage({
               <li key={step.title} className="flex gap-4 border-b border-rule py-5">
                 <span className="font-mono text-xs leading-6 text-ink-muted">{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3 className="font-semibold tracking-tight text-ink">{step.title}</h3>
+                  <h3 className="font-bold tracking-tight text-ink">{step.title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-ink-muted">{step.body}</p>
                 </div>
               </li>
@@ -111,7 +111,7 @@ export default async function ProjectsPage({
                       <p className="font-mono text-xs text-ink-muted">{p.category}</p>
                       <Tag tone={p.status === "active" ? "accent" : "muted"}>{STATUS_LABELS[p.status]}</Tag>
                     </div>
-                    <h3 className="text-2xl font-semibold tracking-tight text-ink leading-tight mb-1">{p.title}</h3>
+                    <h3 className="text-2xl font-bold tracking-tight text-ink leading-tight mb-1">{p.title}</h3>
                     <p className="text-sm text-ink-muted mb-3">
                       {p.author} &middot; {formatShortDate(p.date)}
                     </p>

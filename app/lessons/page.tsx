@@ -27,10 +27,10 @@ export default function LessonsPage() {
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <PageHeader
         tone="blue"
-        photo={photoByAlt("presenter explains diagrams")}
+        photo={photoByAlt("gather around tables during a classroom meeting")}
         eyebrow="Lessons"
         title="Every meeting, since 2019"
-        description="Every deck we've presented since 2019, plus the Colab notebooks and datasets that went with them. It all opens in your browser through Google Drive or Colab."
+        description="Every deck we've presented, plus the Colab notebooks and datasets that went with them. It all opens in your browser through Google Drive or Colab."
         stats={[
           { value: String(totalLessons), label: "slide decks" },
           { value: String(totalCode), label: "notebooks and datasets" },
@@ -93,7 +93,7 @@ export default function LessonsPage() {
       <LessonArchive years={past} />
 
       <aside className="mt-16 rounded-lg border border-rule bg-white p-6">
-        <h2 className="font-semibold text-ink">More reading</h2>
+        <h2 className="font-bold tracking-tight text-ink">More reading</h2>
         <p className="mt-1 text-sm leading-relaxed text-ink-muted">
           The officers keep a Google Doc of AI tools, tutorials, and articles, split into technical and non-technical sections.{" "}
           <a href={resourcesDoc} target="_blank" rel="noopener noreferrer" className={linkClass}>Open the resources doc<NewTabNote /></a>

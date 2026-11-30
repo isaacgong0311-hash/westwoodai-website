@@ -10,12 +10,20 @@ The visual direction (October 2026) is quiet and editorial: ink on off-white pap
 ## Running locally
 
 ```bash
-cd westwood-ai
+cd westwoodai-website
 npm install
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+Before you push, run the same checks GitHub runs on every pull request (`.github/workflows/ci.yml`):
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
 ---
 
