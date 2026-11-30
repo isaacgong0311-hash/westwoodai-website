@@ -22,7 +22,7 @@ function Chip({ children, className = "" }: { children: React.ReactNode; classNa
   return (
     <span
       aria-hidden="true"
-      className={`relative mx-[0.06em] inline-block h-[0.74em] w-[1.35em] -translate-y-[0.04em] overflow-hidden rounded-lg align-baseline ${className}`}
+      className={`relative mx-[0.06em] inline-block h-[0.76em] w-[1.55em] -translate-y-[0.04em] overflow-hidden rounded-lg align-baseline ${className}`}
     >
       {children}
     </span>

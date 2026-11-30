@@ -19,8 +19,8 @@ export default function Footer() {
       <SeeYouThere />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="flex items-center gap-3 font-display text-lg font-bold text-ink">
-            <Image src="/logo.png" alt="" width={40} height={40} className="rounded-full bg-night" />
+          <p className="flex items-center gap-3 font-pixel text-base uppercase tracking-wide text-ink">
+            <Image src="/logo.png" alt="" width={40} height={40} className="rounded-full bg-white" />
             Westwood AI Club
           </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-muted">

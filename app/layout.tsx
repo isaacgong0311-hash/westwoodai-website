@@ -1,26 +1,37 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Inter, JetBrains_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/layout/Nav";
+import ModelField from "@/components/art/ModelField";
 import Footer from "@/components/layout/Footer";
 import { SITE_URL } from "@/lib/site";
 import { siteLinks } from "@/lib/content";
 
-const geist = Geist({
-  variable: "--font-geist-sans",
+// Body text: Inter, plain and easy to read at any size.
+const body = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-// Headings only: rounder and friendlier than Geist, so the site reads like a
-// student club rather than a company.
-const display = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Headings: Archivo with its width axis, set wide and heavy in globals.css
+// so titles read like a team poster.
+const display = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+// Small labels, figure captions, and code-ish bits.
+const mono = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// The club wordmark and a few big numerals, to match the pixel art.
+const pixel = Silkscreen({
+  variable: "--font-silkscreen",
   subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -47,7 +58,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${display.variable} h-full`}
+      className={`${body.variable} ${mono.variable} ${display.variable} ${pixel.variable} h-full`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <a
@@ -56,7 +67,10 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Nav links={siteLinks().filter((l) => l.primary)} />
+        <Nav
+          links={siteLinks().filter((l) => l.primary)}
+          ribbon={<ModelField dataset="spiral" seed={11} cols={160} rows={1} tone="dark" showPoints={false} className="h-2 w-full" />}
+        />
         <main id="main" className="flex-1 relative z-10">
           {children}
         </main>
