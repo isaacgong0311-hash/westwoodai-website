@@ -17,7 +17,6 @@ export const metadata: Metadata = {
   description: "What the Westwood AI Club does, who runs it, and how to stay in the loop.",
 };
 
-const CHANNEL_TONES = ["bg-blue-soft", "bg-peach-soft", "bg-lilac-soft"];
 
 const CHANNELS = [
   { label: "Interest form", detail: "Gets you on the mailing list, which is how most people hear about meetings.", href: LINKS.interestForm },
@@ -31,9 +30,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <PageHeader
-        tone="lilac"
         photo={photoByAlt("lecture hall for an AI Club presentation")}
-        eyebrow="About"
         title="About the club"
         description="We teach machine learning to anyone at Westwood who's curious about it, starting from zero. A typical meeting is a short lesson and then a demo or notebook to work through. Every so often a guest speaker takes over, or we spend the hour on competition prep and projects."
         stats={[
@@ -58,14 +55,14 @@ export default function AboutPage() {
             width={meetingPhoto.width}
             height={meetingPhoto.height}
             sizes="(min-width: 768px) 400px, 100vw"
-            className="mt-6 aspect-[4/3] w-full rounded-lg border border-rule object-cover"
+            className="photo mt-6 aspect-[4/3] w-full rounded-lg object-cover shadow-card"
           />
         </div>
         <div>
           <h2 className="mb-6 text-2xl font-bold tracking-tight text-ink">Stay in the loop</h2>
           <ul className="space-y-3">
-            {CHANNELS.map((c, i) => (
-              <li key={c.label} className={`rounded-lg border border-rule px-4 py-3 ${CHANNEL_TONES[i % CHANNEL_TONES.length]}`}>
+            {CHANNELS.map((c) => (
+              <li key={c.label} className="rounded-lg bg-white px-4 py-3 shadow-card">
                 <a href={c.href} {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })} className="text-sm font-medium link">
                   {c.label}
                   {c.href.startsWith("http") && <NewTabNote />}
@@ -86,7 +83,7 @@ export default function AboutPage() {
         <SectionHeader id="past-officers" title="Past officers" count={`back to ${pastTeams[pastTeams.length - 1].year}`} />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pastTeams.map((team) => (
-            <section key={team.year} aria-label={`${team.year} officers`} className="rounded-lg border border-rule bg-white p-5">
+            <section key={team.year} aria-label={`${team.year} officers`} className="rounded-lg bg-white shadow-card p-5">
               <h3 className="font-display text-2xl font-bold tracking-tight text-ink">{team.year}</h3>
               <dl className="mt-3">
                 {team.officers.map((o) => {

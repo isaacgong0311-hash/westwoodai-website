@@ -27,8 +27,6 @@ export default async function LeaderboardPage() {
     <div className="px-4 sm:px-6 py-16">
       <div className="max-w-5xl mx-auto">
         <PageHeader
-        tone="blue"
-          eyebrow="2026–27 season"
           title="Leaderboard"
           description="Members earn points for showing up, building things, and placing in competitions. The board resets at the start of every school year."
         />

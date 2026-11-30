@@ -20,10 +20,9 @@ const NUMBERS = [
 export default function ClubNumbers() {
   return (
     <section aria-labelledby="numbers-title" className="bg-night text-white">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:items-end lg:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:items-end lg:gap-16 lg:py-24">
         <div>
-          <p className="font-mono text-xs text-white/70">One square per slide deck</p>
-          <h2 id="numbers-title" className="mt-3 text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 id="numbers-title" className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
             {lessons} slide decks since 2019, all still online.
           </h2>
           <p className="mt-4 max-w-md leading-relaxed text-white/75">

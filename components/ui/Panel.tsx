@@ -6,10 +6,10 @@ interface PanelProps {
   raised?: boolean;
 }
 
-/** The bordered box used for callouts (next meeting, notices). */
+/** The raised box used for callouts (next meeting, notices). */
 export default function Panel({ children, className = "", raised = false }: PanelProps) {
   return (
-    <div className={`rounded-lg border border-rule ${raised ? "bg-paper-raised" : "bg-paper"} ${className}`}>
+    <div className={`rounded-lg shadow-card ${raised ? "bg-paper-raised" : "bg-white"} ${className}`}>
       {children}
     </div>
   );
