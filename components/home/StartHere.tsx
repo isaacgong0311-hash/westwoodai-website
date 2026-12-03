@@ -9,7 +9,7 @@ const WAYS = [
   {
     href: "/playground",
     title: "Playground",
-    text: "Three small labs from our meetings. Fit a line, find clusters, and train a neural network right in your browser.",
+    text: "Four small labs from our meetings. Fit a line, find clusters, train a neural network, and see how chatbots read, right in your browser.",
   },
   {
     href: "/events",

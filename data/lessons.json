@@ -39,7 +39,8 @@
       "title": "How chatbots read",
       "blurb": "Tokens, attention, and the transformer architecture that language models are built on.",
       "lesson": "https://docs.google.com/presentation/d/1t5WgU2_m9CTIY6mfysemrI7ENBNbOCQcAhgJXT8q7oA/edit",
-      "format": "slides"
+      "format": "slides",
+      "lab": "/playground#read-like-a-chatbot"
     }
   ],
   "years": [

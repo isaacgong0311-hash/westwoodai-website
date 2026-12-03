@@ -1,0 +1,28 @@
+# Weekly check that every slide deck, notebook, and club link still opens for
+# someone who isn't signed in. A failed run means a link is broken or a Google
+# file was un-shared; the run summary lists which ones and where they live.
+name: Link check
+
+on:
+  schedule:
+    # Mondays at 13:17 UTC (7:17 AM in Austin), before the week's meetings.
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "data/**"
+      - "lib/site.ts"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-links.mjs
