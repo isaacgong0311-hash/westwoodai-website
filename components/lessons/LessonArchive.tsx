@@ -5,10 +5,22 @@ import { CodeList, LessonRow } from "@/components/lessons/LessonList";
 import { TOPICS, topicsFor, type TopicId } from "@/lib/topics";
 import type { Lesson, LessonYear } from "@/lib/types";
 import { cn } from "@/lib/cn";
+import { chipClass } from "@/components/ui/buttonStyles";
 import { useHydrated } from "@/lib/useHydrated";
 
 export const yearId = (year: string) => `year-${year.replace("–", "-")}`;
 
+
+/** ", 1 notebook" or ", 5 notebooks, 3 datasets" after a year's lesson count. */
+function codeCount(code: Lesson[]) {
+  const notebooks = code.filter((c) => c.format === "notebook").length;
+  const datasets = code.length - notebooks;
+  const parts = [
+    notebooks > 0 && `${notebooks} ${notebooks === 1 ? "notebook" : "notebooks"}`,
+    datasets > 0 && `${datasets} ${datasets === 1 ? "dataset" : "datasets"}`,
+  ].filter(Boolean);
+  return parts.length > 0 ? `, ${parts.join(", ")}` : null;
+}
 
 function matches(lesson: Lesson, query: string, topic: TopicId | null) {
   if (topic && !topicsFor(lesson.title).includes(topic)) return false;
@@ -64,7 +76,7 @@ export default function LessonArchive({ years }: { years: LessonYear[] }) {
               value={rawQuery}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by topic, like neural, titanic, or ethics"
-              className="h-11 w-full rounded-md border border-rule bg-white px-4 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+              className="h-11 w-full rounded-full border border-rule bg-white px-5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
             />
 
             <div role="group" aria-label="Filter by topic" className="mt-3 flex flex-wrap gap-1.5">
@@ -74,10 +86,7 @@ export default function LessonArchive({ years }: { years: LessonYear[] }) {
                   type="button"
                   aria-pressed={topic === t.id}
                   onClick={() => setTopic(topic === t.id ? null : t.id)}
-                  className={cn(
-                    "rounded-md border px-2.5 py-1 text-xs transition-colors",
-                    topic === t.id ? "border-ink bg-ink text-white" : "border-rule bg-white text-ink-muted hover:border-ink hover:text-ink",
-                  )}
+                  className={chipClass(topic === t.id)}
                 >
                   {t.label}
                 </button>
@@ -110,7 +119,7 @@ export default function LessonArchive({ years }: { years: LessonYear[] }) {
                 <h3 id={`${yearId(y.year)}-title`} className="text-2xl font-bold tracking-tight text-ink">{y.year}</h3>
                 <span className="font-mono text-xs text-ink-muted">
                   {y.lessons.length} {y.lessons.length === 1 ? "lesson" : "lessons"}
-                  {y.code.length > 0 && `, ${y.code.length} notebooks and datasets`}
+                  {codeCount(y.code)}
                 </span>
               </div>
               {y.lessons.length > 0 && (

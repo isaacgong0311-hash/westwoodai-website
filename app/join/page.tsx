@@ -30,7 +30,7 @@ export default function JoinPage() {
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <PageHeader
         title="Join the club"
-        description="It's free, you don't need to know how to code, and you can start any time in the year. Here's all it takes."
+        description="It's free, and you don't need to know how to code. People join all through the year, so it isn't too late to start."
       />
 
       <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">

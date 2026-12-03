@@ -4,6 +4,8 @@ import { EVENT_TYPES, eventStartKey, formatEventTime, formatEventWhen } from "@/
 import { daysUntil, formatDate } from "@/lib/utils";
 import { eventHref } from "@/components/calendar/EventChip";
 import NewTabNote from "@/components/ui/NewTabNote";
+import { ButtonIcon } from "@/components/ui/Button";
+import { buttonClass } from "@/components/ui/buttonStyles";
 
 interface NextMeetingCardProps {
   event: ClubEvent | null;
@@ -45,8 +47,9 @@ export default function NextMeetingCard({ event, defaults, checkinUrl }: NextMee
 
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-rule pt-4 text-sm">
         {days === 0 && checkinUrl && (
-          <a href={checkinUrl} target="_blank" rel="noopener noreferrer" className="rounded-md bg-copper px-3 py-1.5 font-semibold text-ink hover:bg-copper-deep hover:text-white">
+          <a href={checkinUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "sm")}>
             Check in
+            <ButtonIcon kind="external" />
             <NewTabNote />
           </a>
         )}

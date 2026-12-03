@@ -31,7 +31,7 @@ export default function StartHere() {
         <h2 id="ways-in" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
           Poke around
         </h2>
-        <p className="mt-4 max-w-sm text-ink-muted">Everything the club has made is on this site. Here&apos;s where to start.</p>
+        <p className="mt-4 max-w-sm text-ink-muted">Everything the club has made is on this site. If you&apos;re new, start with one of these four.</p>
       </div>
       <ul className="border-t border-ink/80">
         {WAYS.map((w) => (

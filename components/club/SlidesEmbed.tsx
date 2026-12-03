@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/ui/buttonStyles";
 import { useHydrated } from "@/lib/useHydrated";
 
 // Shows a meeting's deck on the page instead of only linking out. It starts as
@@ -81,9 +82,9 @@ export default function SlidesEmbed({ url, title, className = "" }: SlidesEmbedP
             <button
               type="button"
               onClick={() => setLive(true)}
-              className="group absolute inset-0 flex items-end p-4 focus-visible:outline-offset-[-6px] sm:p-5"
+              className="group/slides absolute inset-0 flex items-end p-4 focus-visible:outline-offset-[-6px] sm:p-5"
             >
-              <span className="inline-flex h-10 items-center gap-2 rounded-md bg-ink px-4 text-sm font-semibold text-white shadow-card transition-colors group-hover:bg-copper-deep">
+              <span className={buttonClass("primary", "md", "group-hover/slides:bg-ink-soft group-active/slides:scale-[0.97] motion-reduce:group-active/slides:scale-100")}>
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current">
                   <path d="M4 2.5v11l9-5.5z" />
                 </svg>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Member } from "@/lib/types";
-import { cn } from "@/lib/cn";
+import { chipClass } from "@/components/ui/buttonStyles";
 
 type SortKey = "points" | "attendance" | "projects" | "competitions";
 
@@ -47,10 +47,7 @@ export default function LeaderboardTable({ members, preview = false }: Leaderboa
             type="button"
             onClick={() => setSortBy(key)}
             aria-pressed={sortBy === key}
-            className={cn(
-              "rounded-md border px-2.5 py-1 text-xs transition-colors",
-              sortBy === key ? "border-ink bg-ink text-white" : "border-rule bg-white text-ink-muted hover:border-ink hover:text-ink",
-            )}
+            className={chipClass(sortBy === key)}
           >
             {label}
           </button>

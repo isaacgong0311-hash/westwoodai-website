@@ -21,7 +21,7 @@ export default function SeeYouThere() {
           </p>
           <p className="mt-6 text-sm text-ink-muted">Your Westwood AI Club Officers</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/join">Join the club</Button>
+            <Button href="/join" icon="arrow">Join the club</Button>
             <Button href={LINKS.instagram} external variant="secondary">
               Instagram
             </Button>

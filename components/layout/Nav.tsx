@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import type { SiteLink } from "@/lib/content";
 import { cn } from "@/lib/cn";
+import { buttonClass } from "@/components/ui/buttonStyles";
 
 // The join page embeds the interest form, so people sign up without leaving the site.
 const JOIN_URL = "/join";
@@ -38,7 +39,7 @@ export default function Nav({ links }: { links: SiteLink[] }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm transition-colors",
+                  "inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-sm transition-colors",
                   active ? "bg-copper/15 font-medium text-ink" : "text-ink-muted hover:bg-sand hover:text-ink",
                 )}
               >
@@ -49,15 +50,14 @@ export default function Nav({ links }: { links: SiteLink[] }) {
           })}
         </nav>
 
-        <Link
-          href={JOIN_URL}
-          className="hidden h-9 items-center rounded-md bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-copper-deep lg:inline-flex"
-        >
-          Join the club
-        </Link>
+        <div className="hidden lg:block">
+          <Link href={JOIN_URL} className={buttonClass("primary", "sm")}>
+            Join the club
+          </Link>
+        </div>
 
         <details className="group shrink-0 lg:hidden">
-          <summary className="flex cursor-pointer list-none items-center gap-2 rounded-md border border-rule bg-white px-3 py-2 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+          <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-full bg-white px-4 text-sm font-medium text-ink shadow-[0_1px_2px_rgb(17_26_51/0.06)] ring-1 ring-inset ring-ink/15 transition-[scale] duration-150 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 [&::-webkit-details-marker]:hidden">
             <span aria-hidden="true" className="grid grid-cols-2 gap-[3px]">
               <span className="h-1.5 w-1.5 bg-copper" />
               <span className="h-1.5 w-1.5 bg-cornflower" />
@@ -85,7 +85,7 @@ export default function Nav({ links }: { links: SiteLink[] }) {
             <Link
               href={JOIN_URL}
               onClick={closeMenu}
-              className="mt-3 rounded-md bg-ink px-3 py-3 text-center text-sm font-semibold text-white"
+              className={buttonClass("primary", "md", "mt-3 w-full")}
             >
               Join the club
             </Link>
