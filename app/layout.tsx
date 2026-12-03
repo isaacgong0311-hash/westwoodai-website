@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Archivo, Inter, JetBrains_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/layout/Nav";
-import ModelField from "@/components/art/ModelField";
 import Footer from "@/components/layout/Footer";
 import { SITE_URL } from "@/lib/site";
 import { siteLinks } from "@/lib/content";
@@ -71,10 +70,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Nav
-          links={siteLinks().filter((l) => l.primary)}
-          ribbon={<ModelField dataset="spiral" seed={11} cols={160} rows={1} tone="dark" showPoints={false} className="h-2 w-full" />}
-        />
+        <Nav links={siteLinks().filter((l) => l.primary)} />
         <main id="main" className="flex-1 relative z-10">
           {children}
         </main>

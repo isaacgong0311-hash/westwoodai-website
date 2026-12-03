@@ -81,6 +81,7 @@ export function siteLinks(): SiteLink[] {
     { href: "/faq", label: "FAQ", primary: false, show: true },
     { href: "/news", label: "News", primary: false, show: news.length > 0 },
     { href: "/prompt", label: "Prompt of the Week", primary: false, show: promptChallenge !== null },
+    { href: "/join", label: "Join", primary: false, show: true },
     { href: "/flyer", label: "Printable flyer", primary: false, show: true },
     { href: "/accessibility", label: "Accessibility", primary: false, show: true },
   ];

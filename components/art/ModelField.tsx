@@ -9,6 +9,13 @@ const PALETTES = {
     blue: "#244f9e",
     stroke: "#f8f6ef",
   },
+  // Pastel version for calm pages: same picture, a third of the intensity.
+  soft: {
+    bins: ["#eec3a5", "#f2d3be", "#f6e3d6", "#f6f1ea", "#dfe7f6", "#cad8f3", "#b5c9ef"],
+    copper: "#a3501d",
+    blue: "#2f5fc4",
+    stroke: "#ffffff",
+  },
   dark: {
     bins: ["#e0864f", "#b0623a", "#5e3b2c", "#1a2340", "#2f4478", "#4c6cb6", "#7aa2ec"],
     copper: "#ffd9bf",

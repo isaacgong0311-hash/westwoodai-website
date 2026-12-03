@@ -57,7 +57,7 @@ export default function Hero() {
               ))}
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button href={LINKS.interestForm} external>Join the club</Button>
+              <Button href="/join">Join the club</Button>
               <Button href={LINKS.discord} external variant="secondary">Say hi on Discord</Button>
             </div>
           </div>
@@ -72,10 +72,10 @@ export default function Hero() {
           <figcaption className="mt-2 font-mono text-xs text-ink-muted">fig. 1, a meeting in full swing</figcaption>
         </figure>
         <figure className="lg:col-span-3">
-          <div className="overflow-hidden rounded-lg bg-night shadow-card">
+          <div className="overflow-hidden rounded-lg bg-white shadow-card">
             <ModelField
               {...ART}
-              tone="dark"
+              tone="soft"
               label="A grid of colored pixels: a small neural network's guesses for two interleaved spiral arms, copper and blue, with the training points on top."
               className="aspect-square w-full lg:aspect-auto lg:h-80"
             />

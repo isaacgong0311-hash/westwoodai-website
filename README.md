@@ -267,7 +267,8 @@ Everything from sites.google.com/view/westwoodaiclub is already on this site. Th
 
    Keep the Google Site published for a few weeks so old links still land somewhere, then unpublish it.
 4. **Update the email signature and Schoology/Classroom posts** so the "Website" link points to the new address.
-5. **Check the Discord link.** The site uses `tinyurl.com/aicord` (set in `lib/site.ts`). If the officers' current invite is different, update that tinyurl or `LINKS.discord`.
+5. **Discord link (checked December 2026).** `tinyurl.com/aicord` (`LINKS.discord` in `lib/site.ts`) opens the club server, WWHS AI Club. The live member count on the site reads the invite code in `DISCORD_INVITE`, so if the officers ever make a new invite, update both.
+6. **Update the interest form's description.** The Google Form still says "Website: sites.google.com/view/westwoodaiclub/home". In the form editor, change that line to the new address. The form is embedded on `/join`, so people see that text right on the site.
 
 ---
 

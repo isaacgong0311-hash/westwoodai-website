@@ -5,7 +5,7 @@ import { LINKS } from "@/lib/site";
 import type { SiteConfig } from "@/lib/types";
 
 const REMINDERS = [
-  { label: "Mailing list", text: "Fill out the interest form and meeting emails come to you.", href: LINKS.interestForm },
+  { label: "Mailing list", text: "Fill out the interest form and meeting emails come to you.", href: "/join" },
   { label: "Discord", text: "Reminders go up here, and it's where people talk between meetings.", href: LINKS.discord },
   { label: "Instagram", text: "Follow @warriorai for reminders and recaps.", href: LINKS.instagram },
 ];
@@ -20,19 +20,19 @@ export default function NoDatesYet({ defaults }: { defaults: SiteConfig["nextMee
   return (
     <div className="space-y-12">
       <section aria-labelledby="when-title" className="grid gap-4 md:grid-cols-[1fr_1.4fr]">
-        <div className="rounded-lg bg-night shadow-card p-6 text-white">
-          <h2 id="when-title" className="text-2xl font-bold tracking-tight text-white">When we meet</h2>
+        <div className="rounded-lg bg-sand p-6">
+          <h2 id="when-title" className="text-2xl font-bold tracking-tight text-ink">When we meet</h2>
           <dl className="mt-5 space-y-3 text-sm">
             <div>
-              <dt className="font-mono text-xs text-white/70">Days</dt>
+              <dt className="font-mono text-xs text-ink-muted">Days</dt>
               <dd className="mt-0.5 text-base">Mondays or Wednesdays, alternating</dd>
             </div>
             <div>
-              <dt className="font-mono text-xs text-white/70">Time</dt>
+              <dt className="font-mono text-xs text-ink-muted">Time</dt>
               <dd className="mt-0.5 text-base">{defaults.time} to 5:30 PM</dd>
             </div>
             <div>
-              <dt className="font-mono text-xs text-white/70">Where</dt>
+              <dt className="font-mono text-xs text-ink-muted">Where</dt>
               <dd className="mt-0.5 text-base">
                 Room {defaults.room}, {defaults.teacher}&apos;s room
               </dd>
@@ -49,13 +49,12 @@ export default function NoDatesYet({ defaults }: { defaults: SiteConfig["nextMee
               <li key={r.label}>
                 <a
                   href={r.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="lift group block h-full rounded-lg bg-white p-4 shadow-card"
                 >
                   <span className="font-display text-lg font-bold text-ink group-hover:text-accent">{r.label}</span>
                   <span className="mt-1 block text-sm leading-snug text-ink-muted">{r.text}</span>
-                  <NewTabNote />
+                  {r.href.startsWith("http") && <NewTabNote />}
                 </a>
               </li>
             ))}

@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
-/* Colors from the club logo, used 60/30/10: paper and white as the base,
-   navy for the header and at most two bands per page, copper as the single
-   accent (links, buttons, markers). Cornflower is only for data and the
-   model-drawn art. */
+/* Colors from the club logo, kept calm: paper, white, and a soft sand tint
+   for the base; navy for text and the main buttons; copper as the single
+   accent (links and small markers); cornflower only for data and the
+   model-drawn art. No dark bands: contrast comes from type and photos. */
 @theme {
   --color-paper: #f8f6ef;
   --color-paper-raised: #ffffff;
   --color-ink: #111a33;
   --color-ink-muted: #536179;
   --color-rule: #dfe3ea;
-  --color-accent: #a9541f;
+  --color-accent: #a3501d;
   --color-accent-warm: #a84d25;
   --color-night: #111a33;
   --color-blue-soft: #e9eef9;
   --color-peach-soft: #fbece2;
   --color-lilac-soft: #eeeaff;
   --color-copper: #e0864f;
-  --color-copper-deep: #a9541f;
+  --color-copper-deep: #a3501d;
   --color-cornflower: #7aa2ec;
+  --color-sand: #f1ece3;
 
   /* One soft two-part shadow for raised surfaces, one bigger for hover. */
   --shadow-card: 0 1px 2px rgb(17 26 51 / 0.06), 0 3px 10px rgb(17 26 51 / 0.06);
@@ -43,6 +44,7 @@ body {
   min-height: 100vh;
   background: var(--color-paper);
   color: var(--color-ink);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "cv11";
 }
@@ -55,14 +57,19 @@ h1, h2, h3, .font-display {
   text-wrap: balance;
 }
 
+/* Calmer headings: a semibold weight and close to normal width. These sit
+   outside any layer, so they win over the font-bold utility on headings. */
 h1 {
-  font-stretch: 106%;
-  line-height: 1.05;
+  font-stretch: 104%;
+  font-weight: 700;
+  line-height: 1.06;
 }
 
-h2 {
-  font-stretch: 103%;
-  line-height: 1.1;
+h2,
+h3 {
+  font-stretch: 100%;
+  font-weight: 600;
+  line-height: 1.15;
 }
 
 .display-wide {

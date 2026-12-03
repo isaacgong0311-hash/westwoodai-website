@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LessonArchive from "@/components/lessons/LessonArchive";
+import SlidesEmbed from "@/components/club/SlidesEmbed";
 import { CodeList } from "@/components/lessons/LessonList";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PageHeader from "@/components/ui/PageHeader";
@@ -19,6 +20,7 @@ const linkClass = "link";
 
 export default function LessonsPage() {
   const [current, ...past] = lessonYears;
+  const newest = current.lessons[current.lessons.length - 1];
   const totalLessons = lessonYears.reduce((n, y) => n + y.lessons.length, 0);
   const totalCode = lessonYears.reduce((n, y) => n + y.code.length, 0);
 
@@ -71,6 +73,14 @@ export default function LessonsPage() {
 
       <section aria-labelledby="current-year" className="mb-16">
         <SectionHeader id="current-year" title={`This year, ${current.year}`} />
+        {newest && (
+          <figure className="mb-8">
+            <SlidesEmbed url={newest.url} title={newest.title} className="max-w-4xl" />
+            <figcaption className="mt-2 font-mono text-xs text-ink-muted">
+              fig. 2, the latest meeting&apos;s slides{newest.number ? ` (meeting ${newest.number})` : ""}. The links for every deck are below.
+            </figcaption>
+          </figure>
+        )}
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[...current.lessons].reverse().map((l, i) => (
             <li key={l.url} className="flex flex-col rounded-lg bg-white shadow-card p-5">
