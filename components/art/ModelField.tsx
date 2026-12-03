@@ -10,11 +10,13 @@ const PALETTES = {
     stroke: "#f8f6ef",
   },
   // Pastel version for calm pages: same picture, a third of the intensity.
+  // Its colors are CSS variables (--art-* in app/globals.css), so it follows
+  // the visitor's light or dark mode.
   soft: {
-    bins: ["#eec3a5", "#f2d3be", "#f6e3d6", "#f6f1ea", "#dfe7f6", "#cad8f3", "#b5c9ef"],
-    copper: "#a3501d",
-    blue: "#2f5fc4",
-    stroke: "#ffffff",
+    bins: ["var(--art-0)", "var(--art-1)", "var(--art-2)", "var(--art-3)", "var(--art-4)", "var(--art-5)", "var(--art-6)"],
+    copper: "var(--art-copper)",
+    blue: "var(--art-blue)",
+    stroke: "var(--art-stroke)",
   },
   dark: {
     bins: ["#e0864f", "#b0623a", "#5e3b2c", "#1a2340", "#2f4478", "#4c6cb6", "#7aa2ec"],
@@ -62,13 +64,14 @@ export default function ModelField({ dataset, seed, cols, rows, tone = "light", 
       className={`block ${className}`}
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
-      {paths.map((d, bin) => d.length > 0 && <path key={bin} d={d.join("")} fill={palette.bins[bin]} />)}
+      {/* Colors go through `style`, since CSS variables don't work in SVG presentation attributes everywhere. */}
+      {paths.map((d, bin) => d.length > 0 && <path key={bin} d={d.join("")} style={{ fill: palette.bins[bin] }} />)}
       {showPoints &&
         art.points.map((p, i) =>
           p.label === 1 ? (
-            <circle key={i} cx={r2(p.x)} cy={r2(p.y)} r=".3" fill={palette.blue} stroke={palette.stroke} strokeWidth=".1" />
+            <circle key={i} cx={r2(p.x)} cy={r2(p.y)} r=".3" strokeWidth=".1" style={{ fill: palette.blue, stroke: palette.stroke }} />
           ) : (
-            <rect key={i} x={r2(p.x - 0.28)} y={r2(p.y - 0.28)} width=".56" height=".56" fill={palette.copper} stroke={palette.stroke} strokeWidth=".1" />
+            <rect key={i} x={r2(p.x - 0.28)} y={r2(p.y - 0.28)} width=".56" height=".56" strokeWidth=".1" style={{ fill: palette.copper, stroke: palette.stroke }} />
           ),
         )}
     </svg>

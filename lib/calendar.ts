@@ -1,30 +1,30 @@
 // Reads the club's public Google Calendar (plus competition deadlines from
 // data/competitions.json, so they show up without double entry). Officers edit events in Google
 // Calendar; the site picks changes up within 15 minutes. See README
-// "Adding events" for the description conventions parsed below.
+// "Events & meetings" for the description conventions parsed below.
+//
+// Two ways in. With just the calendar's ID (CLUB_CALENDAR_ID in lib/site.ts
+// or the GOOGLE_CALENDAR_ID env var), the site reads the calendar's public
+// iCal feed (lib/ics.ts). With a GOOGLE_CALENDAR_API_KEY too, it uses the
+// Calendar API, which adds an "Open in Google Calendar" link per event.
 //
 // Server-only: the API key is read from a non-NEXT_PUBLIC env var, so it's
-// never bundled for the browser. Any failure (missing env, Google down,
-// bad key) logs and returns no events — pages fall back to empty states
-// instead of failing the build.
+// never bundled for the browser. Any failure (no calendar ID, Google down,
+// bad key, calendar not public) logs and returns no events. Pages fall back
+// to empty states instead of failing the build.
 import { competitions } from "@/lib/content";
 import type { ClubEvent } from "@/lib/types";
 import { isEventType, isPast } from "@/lib/events";
+import { eventsFromIcs, type GoogleEvent } from "@/lib/ics";
+import { CLUB_CALENDAR_ID } from "@/lib/site";
 import { dateKey } from "@/lib/utils";
 
 const API = "https://www.googleapis.com/calendar/v3/calendars";
 const REVALIDATE_SECONDS = 900;
 
-interface GoogleEvent {
-  id: string;
-  status?: string;
-  visibility?: string;
-  summary?: string;
-  description?: string;
-  location?: string;
-  htmlLink?: string;
-  start: { date?: string; dateTime?: string };
-  end: { date?: string; dateTime?: string };
+/** The env var if it's set, otherwise the ID in lib/site.ts. */
+function calendarId(): string | null {
+  return process.env.GOOGLE_CALENDAR_ID?.trim() || CLUB_CALENDAR_ID;
 }
 
 /**
@@ -136,30 +136,13 @@ export async function getAllEvents(): Promise<ClubEvent[]> {
 }
 
 async function fetchCalendarEvents(): Promise<ClubEvent[]> {
-  const calendarId = process.env.GOOGLE_CALENDAR_ID;
+  const id = calendarId();
+  if (!id) return [];
   const key = process.env.GOOGLE_CALENDAR_API_KEY;
-  if (!calendarId || !key) return [];
-
-  const params = new URLSearchParams({
-    key,
-    ...seasonWindow(),
-    singleEvents: "true", // expands recurring series into individual meetings
-    orderBy: "startTime",
-    maxResults: "2500",
-  });
 
   try {
-    const res = await fetch(`${API}/${encodeURIComponent(calendarId)}/events?${params}`, {
-      next: { revalidate: REVALIDATE_SECONDS, tags: ["calendar"] },
-    });
-    if (!res.ok) {
-      // Don't log the URL — it carries the API key.
-      const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
-      console.error(`[calendar] Google Calendar API returned ${res.status}: ${body?.error?.message ?? "no details"}`);
-      return [];
-    }
-    const data = (await res.json()) as { items?: GoogleEvent[] };
-    return (data.items ?? [])
+    const items = key ? await fromApi(id, key) : await fromFeed(id);
+    return items
       .filter((e) => e.status !== "cancelled" && e.visibility !== "private" && e.start && e.end)
       .map(toClubEvent);
   } catch (err) {
@@ -167,6 +150,41 @@ async function fetchCalendarEvents(): Promise<ClubEvent[]> {
     return [];
   }
 }
+
+async function fromApi(calendarId: string, key: string): Promise<GoogleEvent[]> {
+  const params = new URLSearchParams({
+    key,
+    ...seasonWindow(),
+    singleEvents: "true", // expands recurring series into individual meetings
+    orderBy: "startTime",
+    maxResults: "2500",
+  });
+  const res = await fetch(`${API}/${encodeURIComponent(calendarId)}/events?${params}`, {
+    next: { revalidate: REVALIDATE_SECONDS, tags: ["calendar"] },
+  });
+  if (!res.ok) {
+    // Don't log the URL. It carries the API key.
+    const body = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+    console.error(`[calendar] Google Calendar API returned ${res.status}: ${body?.error?.message ?? "no details"}`);
+    return [];
+  }
+  const data = (await res.json()) as { items?: GoogleEvent[] };
+  return data.items ?? [];
+}
+
+async function fromFeed(calendarId: string): Promise<GoogleEvent[]> {
+  const res = await fetch(icsUrl(calendarId), {
+    next: { revalidate: REVALIDATE_SECONDS, tags: ["calendar"] },
+  });
+  if (!res.ok) {
+    console.error(`[calendar] The public calendar feed returned ${res.status}. Is the calendar set to public?`);
+    return [];
+  }
+  return eventsFromIcs(await res.text(), seasonWindow());
+}
+
+const icsUrl = (calendarId: string) =>
+  `https://calendar.google.com/calendar/ical/${encodeURIComponent(calendarId)}/public/basic.ics`;
 
 export async function getUpcomingEvents(): Promise<ClubEvent[]> {
   const now = new Date();
@@ -179,11 +197,10 @@ export async function getEvent(id: string): Promise<ClubEvent | null> {
 
 /** Subscribe links for the whole calendar, or null if it isn't configured. */
 export function getSubscribeLinks(): { google: string; ical: string } | null {
-  const calendarId = process.env.GOOGLE_CALENDAR_ID;
-  if (!calendarId) return null;
-  const id = encodeURIComponent(calendarId);
+  const id = calendarId();
+  if (!id) return null;
   return {
-    google: `https://calendar.google.com/calendar/render?cid=${id}`,
-    ical: `webcal://calendar.google.com/calendar/ical/${id}/public/basic.ics`,
+    google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(id)}`,
+    ical: icsUrl(id).replace(/^https:/, "webcal:"),
   };
 }

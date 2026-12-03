@@ -1,10 +1,18 @@
 [
   {
     "question": "Is there an official registry I have to fill out to become a member?",
-    "answer": "No. Fill out the interest form and you'll be added to the mailing list and counted as a member of the club.",
+    "answer": "No separate sign-up. Fill out the interest form and you'll be added to the mailing list and counted as a member of the club.",
     "link": {
       "label": "Interest form",
       "href": "https://forms.gle/m1a5LrzEBHhacpbg6"
+    }
+  },
+  {
+    "question": "Does a parent need to sign anything?",
+    "answer": "Yes. Texas requires a parent's permission for every school club, so a parent fills out the club's consent form once. It takes a couple of minutes, and the sponsor keeps it on file.",
+    "link": {
+      "label": "Parent consent form",
+      "href": "https://docs.google.com/forms/d/e/1FAIpQLSdx3DUS8EL3zvzib4dvC3s_LaDPe1AegItcsDUN4Vvt6yc8_A/viewform"
     }
   },
   {

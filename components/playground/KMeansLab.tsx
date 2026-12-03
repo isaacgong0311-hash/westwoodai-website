@@ -5,7 +5,8 @@ import LabFrame, { ControlGroup, LabButton } from "@/components/playground/LabFr
 import { pointerToUnit, px, useLoop } from "@/components/playground/useLoop";
 import { assign, blobPoints, inertia, moveCenters, pickCenters, seededRandom, type Point } from "@/lib/ml";
 
-const COLORS = ["#2458b8", "#a84d25", "#306d53", "#7052a4", "#82600e", "#a33a2a"];
+// The event colors from app/globals.css, so clusters follow light or dark mode.
+const COLORS = ["workshop", "meeting", "speaker", "competition", "social", "deadline"].map((c) => `var(--color-event-${c})`);
 const START_K = 3;
 // Seed whose starting centers are spread out, so the first picture shows three distinct diamonds.
 const START_SEED = 3;
@@ -84,11 +85,11 @@ export default function KMeansLab() {
                 ) : null,
               )}
             {points.map((p, i) => (
-              <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.5" fill={assignment?.[i] !== undefined ? COLORS[assignment[i]] : "#8a94a8"} stroke="white" strokeWidth=".4" />
+              <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.5" fill={assignment?.[i] !== undefined ? COLORS[assignment[i]] : "#8a94a8"} stroke="var(--color-white)" strokeWidth=".4" />
             ))}
             {centers.map((c, i) => (
               <g key={`c${i}`} transform={`translate(${px(c.x * 100)} ${px((1 - c.y) * 100)})`} style={{ transition: "transform 450ms cubic-bezier(.2,.8,.2,1)" }}>
-                <rect x="-3" y="-3" width="6" height="6" rx="1" transform="rotate(45)" fill={COLORS[i]} stroke="white" strokeWidth="1" />
+                <rect x="-3" y="-3" width="6" height="6" rx="1" transform="rotate(45)" fill={COLORS[i]} stroke="var(--color-white)" strokeWidth="1" />
               </g>
             ))}
           </svg>

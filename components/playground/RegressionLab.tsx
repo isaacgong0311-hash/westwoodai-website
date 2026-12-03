@@ -91,7 +91,7 @@ export default function RegressionLab() {
               ))}
             {drawable && <line x1={0} y1={px((1 - y0) * 100)} x2={100} y2={px((1 - y1) * 100)} stroke="var(--color-accent)" strokeWidth="1.4" strokeLinecap="round" />}
             {points.map((p, i) => (
-              <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.7" fill="var(--color-night)" stroke="white" strokeWidth=".5" />
+              <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.7" fill="var(--color-ink)" stroke="var(--color-white)" strokeWidth=".5" />
             ))}
           </svg>
         </div>

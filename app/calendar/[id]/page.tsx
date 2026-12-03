@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TypeDot } from "@/components/calendar/EventChip";
 import Button from "@/components/ui/Button";
 import Panel from "@/components/ui/Panel";
+import SlidesEmbed from "@/components/club/SlidesEmbed";
 import configData from "@/data/config.json";
 import { getEvent } from "@/lib/calendar";
 import { EVENT_TYPES, formatEventWhen, googleAddLink, isPast } from "@/lib/events";
@@ -99,6 +100,10 @@ export default async function EventPage({ params }: Props) {
           </dl>
           {past && <p className="text-sm text-ink-muted mt-4 pt-4 border-t border-rule">This event has passed.</p>}
         </Panel>
+
+        {event.slidesUrl && (
+          <SlidesEmbed url={event.slidesUrl} title={event.title} className="mb-8" />
+        )}
 
         {event.description && (
           <div className="mb-10">

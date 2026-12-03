@@ -1,15 +1,39 @@
-import FileLink from "@/components/ui/FileLink";
+import Link from "next/link";
+import FileLink, { FORMAT_LABEL } from "@/components/ui/FileLink";
+import { cn } from "@/lib/cn";
 import type { Lesson } from "@/lib/types";
 import { formatShortDate } from "@/lib/utils";
+
+/**
+ * A deck's title, linking to its page on this site (the slide viewer and a
+ * link to Google). Falls back to the Google link for a deck without a page.
+ * Styled like FileLink so the two sit together in lists.
+ */
+export function LessonLink({ lesson, className = "" }: { lesson: Lesson; className?: string }) {
+  if (!lesson.href) {
+    return (
+      <FileLink href={lesson.url} format={lesson.format} className={className}>
+        {lesson.title}
+      </FileLink>
+    );
+  }
+  return (
+    <Link href={lesson.href} className={cn("group inline-flex items-baseline gap-2 text-ink", className)}>
+      <span className="font-medium underline decoration-rule decoration-1 underline-offset-[5px] group-hover:text-accent group-hover:decoration-accent">
+        {lesson.title}
+      </span>
+      <span className="sr-only">, </span>
+      <span className="shrink-0 font-mono text-[11px] text-ink-muted">{FORMAT_LABEL[lesson.format]}</span>
+    </Link>
+  );
+}
 
 export function LessonRow({ lesson }: { lesson: Lesson }) {
   return (
     <li className="flex break-inside-avoid items-baseline gap-4 border-b border-rule py-3">
       {lesson.number !== undefined && <span className="w-7 shrink-0 font-mono text-xs text-ink-muted">#{lesson.number}</span>}
       <div className="min-w-0">
-        <FileLink href={lesson.url} format={lesson.format} className="flex-wrap">
-          {lesson.title}
-        </FileLink>
+        <LessonLink lesson={lesson} className="flex-wrap" />
         {lesson.date && <p className="mt-0.5 font-mono text-[11px] text-ink-muted">{formatShortDate(lesson.date)}</p>}
       </div>
     </li>

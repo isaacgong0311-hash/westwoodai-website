@@ -3,6 +3,12 @@
 // the next day.
 export const CLUB_TZ = "America/Chicago";
 
+/** "2026–27" becomes "2026-27", for URLs and page anchors. */
+export const yearSlug = (year: string) => year.replace(/[–—]/g, "-");
+
+/** The Lessons page anchor for one school year's section. */
+export const yearId = (year: string) => `year-${yearSlug(year)}`;
+
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
