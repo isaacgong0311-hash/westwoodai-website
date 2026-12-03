@@ -25,6 +25,8 @@ npm run typecheck
 npm run build
 ```
 
+`npm run check-links` checks that every slide deck, notebook, and club link still opens for someone who isn't signed in. GitHub runs it every Monday (`.github/workflows/links.yml`) and emails the repo owner if a link breaks or a Google file gets un-shared.
+
 ---
 
 ## How to edit content

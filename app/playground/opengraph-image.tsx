@@ -9,7 +9,7 @@ export default function Image() {
   return renderOgImage({
     eyebrow: "Playground",
     title: "Machine learning you can poke at",
-    subtitle: "Fit a line, cluster points, and train a neural network in your browser.",
+    subtitle: "Fit a line, cluster points, train a neural network, and see how chatbots read text.",
     photo: photoByAlt("working at classroom computers"),
   });
 }

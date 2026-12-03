@@ -107,7 +107,13 @@ h2 {
     transform: translateY(-2px);
     box-shadow: var(--shadow-lift);
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media print {
+  body {
+    background: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
     &:hover {
       transform: none;
     }
@@ -126,6 +132,12 @@ h2 {
     linear-gradient(rgba(17,26,51,.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(17,26,51,.045) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

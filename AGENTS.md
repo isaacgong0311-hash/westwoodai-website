@@ -11,6 +11,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Pages must render fully with JS disabled; animation is progressive enhancement only. Buttons and inputs that need JS wait for `useHydrated()` (`lib/useHydrated.ts`) so nobody gets a control that does nothing.
 - Current roadmap: `docs/superpowers/plans/2026-09-25-calendar-and-full-site.md` (all three phases built; going live needs the Google setup steps in README).
 - Latest polish pass: `docs/superpowers/plans/2026-11-29-site-polish.md` (share images, no-JS controls, CI). Share images are drawn by `lib/og.tsx` with fonts from `assets/fonts/`; run `npm run lint`, `npm run typecheck`, and `npm run build` before pushing.
+- Webmaster backlog: `docs/superpowers/plans/2026-12-03-webmaster-ideas.md` (what's built, what's ready, what needs a decision). Tools from it:
+  - `/flyer` is the printable flyer. Its QR codes are drawn on the server with `qrcode`, and the site header and footer are `print:hidden`.
+  - `/accessibility` is the accessibility statement. Keep its claims true.
+  - `lib/tokenizer.ts` is the BPE tokenizer behind the fourth Playground lab. It's trained in `app/playground/page.tsx`.
+  - `npm run check-links` (`scripts/check-links.mjs`) runs weekly in `.github/workflows/links.yml`.
 - Design rules (November 2026, identity plus the refinement pass in `docs/superpowers/plans/2026-11-30-refinement.md`). The site should feel like this particular student AI club, built with restraint:
   - **Color, 60/30/10:** paper and white as the base, navy (`bg-night`) for the header and at most two bands per page, and copper as the single accent. `--color-accent` is copper-deep, used for links, buttons (`Button` primary is `bg-copper`), and small markers. Cornflower is only for data and the model art. No pastel card fills.
   - **Surfaces:** white cards with `shadow-card` (add `lift` for a hover rise), no borders on cards or photos. Borders are only for inputs, controls, plots, and hairline rules in lists.

@@ -28,7 +28,7 @@ export default function Nav({ links, ribbon }: { links: SiteLink[]; ribbon?: Rea
   const closeMenu = (event: React.MouseEvent<HTMLAnchorElement>) => event.currentTarget.closest("details")?.removeAttribute("open");
 
   return (
-    <header className="sticky top-0 z-50 bg-night text-white">
+    <header className="sticky top-0 z-50 bg-night text-white print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <Image src="/logo.png" alt="" width={36} height={36} className="h-8 w-8 shrink-0 rounded-full bg-white sm:h-9 sm:w-9" />
