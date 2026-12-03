@@ -20,6 +20,24 @@ export function toDate(value: string): Date {
   return DATE_ONLY.test(value) ? new Date(`${value}T12:00:00Z`) : new Date(value);
 }
 
+/**
+ * A club-time date and clock time ("2026-12-14", "16:30") as a UTC
+ * timestamp, with Austin's daylight saving offset for that day.
+ */
+export function clubTime(date: string, time: string): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const [h, min] = time.split(":").map(Number);
+  const guess = Date.UTC(y, m - 1, d, h, min);
+  const zone =
+    new Intl.DateTimeFormat("en-US", { timeZone: CLUB_TZ, timeZoneName: "longOffset" })
+      .formatToParts(new Date(guess))
+      .find((p) => p.type === "timeZoneName")?.value ?? "GMT";
+  // "GMT-06:00" in winter, "GMT-05:00" in summer.
+  const [, sign = "+", hh = "0", mm = "0"] = zone.match(/GMT([+-])(\d{2}):(\d{2})/) ?? [];
+  const offset = (sign === "-" ? -1 : 1) * (Number(hh) * 60 + Number(mm));
+  return new Date(guess - offset * 60_000).toISOString();
+}
+
 /** "YYYY-MM-DD" of the given instant, in club time. */
 export function dateKey(date: Date): string {
   return new Intl.DateTimeFormat("en-CA", {

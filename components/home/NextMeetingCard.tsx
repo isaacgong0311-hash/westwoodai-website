@@ -20,9 +20,9 @@ export default function NextMeetingCard({ event, defaults, checkinUrl }: NextMee
   return (
     <div className="rounded-lg bg-white p-6 shadow-card">
       <div className="mb-4 flex items-baseline justify-between gap-3">
-        <p className="text-sm font-semibold text-copper-deep">Next meeting</p>
+        <p className="text-sm font-semibold text-copper-deep">{event && event.type !== "meeting" ? "Coming up" : "Next meeting"}</p>
         {days !== null && days >= 0 && (
-          <span className="rounded-sm bg-copper px-1.5 py-0.5 font-mono text-xs text-ink">{days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}</span>
+          <span className="rounded-sm bg-copper px-1.5 py-0.5 font-mono text-xs text-night">{days === 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`}</span>
         )}
       </div>
 

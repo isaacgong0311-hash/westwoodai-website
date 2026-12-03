@@ -12,12 +12,13 @@
 // never bundled for the browser. Any failure (no calendar ID, Google down,
 // bad key, calendar not public) logs and returns no events. Pages fall back
 // to empty states instead of failing the build.
-import { competitions } from "@/lib/content";
-import type { ClubEvent } from "@/lib/types";
+import configData from "@/data/config.json";
+import { competitions, speakerLine, talks, upcomingTalks } from "@/lib/content";
+import type { ClubEvent, SiteConfig, Talk } from "@/lib/types";
 import { isEventType, isPast } from "@/lib/events";
 import { eventsFromIcs, type GoogleEvent } from "@/lib/ics";
 import { CLUB_CALENDAR_ID } from "@/lib/site";
-import { dateKey } from "@/lib/utils";
+import { clubTime, dateKey } from "@/lib/utils";
 
 const API = "https://www.googleapis.com/calendar/v3/calendars";
 const REVALIDATE_SECONDS = 900;
@@ -124,14 +125,48 @@ function competitionDeadlines(): ClubEvent[] {
   });
 }
 
+const config = configData as SiteConfig;
+
+/**
+ * A guest talk from data/special-events.json as a "speaker" event, so it's on
+ * the calendar as soon as it's announced, even before it's in Google
+ * Calendar. Null for talks without a time.
+ */
+export function talkEvent(t: Talk): ClubEvent | null {
+  if (!t.time) return null;
+  return {
+    id: `talk-${t.id}`,
+    title: t.title,
+    type: "speaker",
+    start: clubTime(t.date, t.time.start),
+    end: clubTime(t.date, t.time.end),
+    allDay: false,
+    location: `Room ${t.room ?? config.nextMeeting.room}`,
+    presenter: speakerLine(t),
+    slidesUrl: t.slides?.url,
+    description: t.about,
+    related: { label: "All guest talks", href: "/events" },
+  };
+}
+
+const overlaps = (a: ClubEvent, b: ClubEvent) =>
+  Date.parse(a.start) < Date.parse(b.end) && Date.parse(b.start) < Date.parse(a.end);
+
 /** Sort key: all-day events sort from the start of their day (05:00 UTC ≈ midnight in Austin). */
 function sortKey(e: ClubEvent): number {
   return e.allDay ? Date.parse(`${e.start}T05:00:00Z`) : Date.parse(e.start);
 }
 
-/** Every event this season (calendar + competition deadlines), oldest first. */
+/** Every event this season (calendar, guest talks with a time, and competition deadlines), oldest first. */
 export async function getAllEvents(): Promise<ClubEvent[]> {
-  const events = [...(await fetchCalendarEvents()), ...competitionDeadlines()];
+  const calendar = await fetchCalendarEvents();
+  const { timeMin, timeMax } = seasonWindow();
+  const inSeason = (e: ClubEvent) => e.start >= timeMin && e.start < timeMax;
+  // This season's talks. Once a talk is also on Google Calendar, that copy wins.
+  const talkEvents = [...upcomingTalks, ...talks]
+    .map(talkEvent)
+    .filter((t): t is ClubEvent => t !== null && inSeason(t) && !calendar.some((e) => !e.allDay && overlaps(e, t)));
+  const events = [...calendar, ...talkEvents, ...competitionDeadlines()];
   return events.sort((a, b) => sortKey(a) - sortKey(b));
 }
 

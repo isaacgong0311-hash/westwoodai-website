@@ -5,30 +5,47 @@ import FileLink from "@/components/ui/FileLink";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PhotoGrid from "@/components/ui/PhotoGrid";
-import { outreach, speakerLine, talkPhotos, talks, photoByAlt } from "@/lib/content";
+import { outreach, speakerLine, talkPhotos, talks, photoByAlt, upcomingTalks } from "@/lib/content";
+import { talkEvent } from "@/lib/calendar";
+import { formatEventWhen, googleAddLink, isPast } from "@/lib/events";
+import { eventHref } from "@/components/calendar/EventChip";
 import { formatShortDate } from "@/lib/utils";
 import JsonLd from "@/components/ui/JsonLd";
 import Button from "@/components/ui/Button";
 import { LINKS } from "@/lib/site";
-
+import type { Talk } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Events",
   description: "Guest speakers from industry and research, and the club's outreach to younger students.",
 };
 
+// Rebuilt hourly, so an announced talk leaves "Coming up" once it's over.
+export const revalidate = 3600;
+
+/** Exact start and end for talks with a time, else just the day. */
+function dates(t: Talk) {
+  const event = talkEvent(t);
+  return event ? { startDate: event.start, endDate: event.end } : { startDate: t.date };
+}
+
 export default function EventsPage() {
   const firstYear = Math.min(...[...talks, ...outreach].map((e) => Number(e.date.slice(0, 4))));
+  const now = new Date();
+  const next = upcomingTalks.flatMap((talk) => {
+    const event = talkEvent(talk);
+    return event && !isPast(event, now) ? [{ talk, event }] : [];
+  });
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@graph": talks.map((t) => ({
+          "@graph": [...next.map((n) => n.talk), ...talks].map((t) => ({
             "@type": "EducationEvent",
             name: t.title,
-            startDate: t.date,
+            ...dates(t),
             eventStatus: "https://schema.org/EventScheduled",
             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
             location: { "@type": "Place", name: "Westwood High School", address: "Austin, TX" },
@@ -47,6 +64,33 @@ export default function EventsPage() {
           { value: String(firstYear), label: "first event" },
         ]}
       />
+
+      {next.length > 0 && (
+        <section aria-labelledby="coming-up" className="mb-16">
+          <SectionHeader id="coming-up" title="Coming up" />
+          <ol className="grid gap-5">
+            {next.map(({ talk: t, event }) => (
+              <li key={t.id} id={t.id} className="scroll-mt-24 rounded-lg bg-white p-6 shadow-card sm:p-8">
+                <p className="font-mono text-xs text-ink-muted">
+                  <time dateTime={event.start}>{formatEventWhen(event)}</time> &middot; {event.location}
+                </p>
+                <h3 className="mt-3 text-2xl font-bold leading-snug tracking-tight text-ink sm:text-3xl">
+                  <Link href={eventHref(event)} className="hover:text-accent">
+                    {t.title}
+                  </Link>
+                </h3>
+                <p className="mt-1 text-sm text-ink-muted">{speakerLine(t)}</p>
+                {t.about && <p className="mt-4 max-w-prose whitespace-pre-line leading-relaxed text-ink-muted">{t.about}</p>}
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button href={googleAddLink(event)} external>
+                    Add to my calendar
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <section aria-labelledby="talks" className="mb-16">
         <SectionHeader id="talks" title="Guest talks" />
