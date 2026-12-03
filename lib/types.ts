@@ -116,6 +116,8 @@ export interface Lesson {
   url: string;
   format: FileFormat;
   date?: string;
+  /** This deck's page on the site, like /lessons/2026-27/3. Added by lib/content.ts, not set in lessons.json. */
+  href?: string;
 }
 
 export interface LessonYear {

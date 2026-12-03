@@ -75,11 +75,14 @@ Events marked **Private** in Google Calendar are hidden from the site.
 
 **One-time setup** (already done if the calendar shows events):
 
-1. From the club Gmail, create a calendar named "Westwood AI Club". In its settings, tick **Make available to public**, and share it with officers ("Make changes to events").
-2. In [Google Cloud Console](https://console.cloud.google.com/) (free): create a project → enable the **Google Calendar API** → Credentials → **Create API key** → restrict it to the Calendar API.
-3. In Vercel → Project → Settings → Environment Variables, add `GOOGLE_CALENDAR_ID` (calendar settings → "Integrate calendar" → Calendar ID) and `GOOGLE_CALENDAR_API_KEY`. Redeploy once. For local dev: `vercel env pull .env.local` (see `.env.example`).
+1. From the club Gmail, create a calendar named "Westwood AI Club". In its settings, under "Access permissions for events", tick **Make available to public** and choose **See all event details**. Share it with officers ("Make changes to events").
+2. Copy the calendar's ID (settings → "Integrate calendar" → Calendar ID, which looks like `abc123@group.calendar.google.com`) into `CLUB_CALENDAR_ID` in `lib/site.ts` and push. That's it: the site reads the calendar's public feed (`lib/ics.ts`), so there's no API key or Vercel setting to add.
 
-If those variables are missing or Google is unreachable, the site still builds and shows "Schedule coming soon".
+The calendar ID isn't a secret. It's in the subscribe links on the Calendar page, which is how those links work.
+
+**Optional: an API key.** With a Google Calendar API key the site reads events through the API instead, which adds an "Open in Google Calendar" button to each event. In [Google Cloud Console](https://console.cloud.google.com/) (free): create a project → enable the **Google Calendar API** → Credentials → **Create API key** → restrict it to the Calendar API. Then in Vercel → Project → Settings → Environment Variables, add `GOOGLE_CALENDAR_API_KEY` (and `GOOGLE_CALENDAR_ID` if you'd rather keep the ID out of the code; it wins over `CLUB_CALENDAR_ID`). Redeploy once. For local dev: `vercel env pull .env.local` (see `.env.example`).
+
+If there's no calendar ID, the calendar isn't public, or Google is unreachable, the site still builds and the Calendar page says no dates are listed yet.
 
 ### Meeting defaults — `data/config.json`
 
@@ -261,7 +264,7 @@ The app is at the repo root, so there's no Root Directory to set.
 Everything from sites.google.com/view/westwoodaiclub is already on this site. The Member Attendance sheet was left out on purpose because it lists students by name. These last steps need someone with the club's accounts:
 
 1. **Point the short link at the new site.** `tinyurl.com/whsaiweb` is printed on every meeting deck and still goes to the Google Site. In the TinyURL account that owns it, change its destination to `https://westwoodai-website2.vercel.app`.
-2. **Turn on the live calendar and leaderboard** (optional but recommended). In Vercel → `westwoodai-website2` → Settings → Environment Variables, add `GOOGLE_CALENDAR_ID`, `GOOGLE_CALENDAR_API_KEY`, `LEADERBOARD_SHEET_ID`, and `GOOGLE_SERVICE_ACCOUNT_KEY` (setup steps are in "Events & meetings" and "Leaderboard" above), then redeploy. Until then the Calendar shows "No dates listed yet", and the Leaderboard stays out of the menu.
+2. **Turn on the live calendar and leaderboard** (optional but recommended). For the calendar, make the club calendar public and put its ID in `CLUB_CALENDAR_ID` in `lib/site.ts` (steps in "Events & meetings" above). For the leaderboard, in Vercel → `westwoodai-website2` → Settings → Environment Variables, add `LEADERBOARD_SHEET_ID` and `GOOGLE_SERVICE_ACCOUNT_KEY` (steps in "Leaderboard" above), then redeploy. Until then the Calendar shows "No dates listed yet", and the Leaderboard stays out of the menu.
 3. **Leave a pointer on the Google Site.** Replace its home page text with:
    > This site has moved! The Westwood AI Club website is now at westwoodai-website2.vercel.app, with every meeting's slides, guest talks, and how to join.
 

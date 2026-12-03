@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Inter, JetBrains_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/layout/Nav";
@@ -36,6 +36,15 @@ const pixel = Silkscreen({
   weight: "400",
   preload: false,
 });
+
+// Phones tint their browser bar to match the page, in light and dark mode.
+// Same values as --color-paper in app/globals.css.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1526" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

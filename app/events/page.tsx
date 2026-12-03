@@ -8,6 +8,8 @@ import PhotoGrid from "@/components/ui/PhotoGrid";
 import { outreach, speakerLine, talkPhotos, talks, photoByAlt } from "@/lib/content";
 import { formatShortDate } from "@/lib/utils";
 import JsonLd from "@/components/ui/JsonLd";
+import Button from "@/components/ui/Button";
+import { LINKS } from "@/lib/site";
 
 
 export const metadata: Metadata = {
@@ -95,11 +97,20 @@ export default function EventsPage() {
             );
           })}
         </ol>
-        <p className="mt-6 text-sm leading-relaxed text-ink-muted">
-          If you know someone who works with AI and would talk to students, email{" "}
-          <a href="mailto:wwhs.aiexploration@gmail.com" className="link">wwhs.aiexploration@gmail.com</a>. Upcoming
-          speakers are posted on the <Link href="/calendar" className="link">calendar</Link>.
-        </p>
+        <div className="mt-8 flex flex-col gap-5 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="text-lg font-semibold tracking-tight text-ink">Give a talk at a meeting</h3>
+            <p className="mt-1 max-w-prose text-sm leading-relaxed text-ink-muted">
+              If you work with AI, fill out the speaker form with what you&apos;d like to talk about and when you&apos;re free, and an
+              officer will get back to you. Students who know someone can send them the form or email{" "}
+              <a href="mailto:wwhs.aiexploration@gmail.com" className="link">wwhs.aiexploration@gmail.com</a>. Upcoming speakers are
+              posted on the <Link href="/calendar" className="link">calendar</Link>.
+            </p>
+          </div>
+          <Button href={LINKS.speakerForm} external variant="secondary">
+            Speaker form
+          </Button>
+        </div>
       </section>
 
       <section aria-labelledby="outreach">

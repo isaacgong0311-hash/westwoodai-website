@@ -52,7 +52,7 @@ export default async function FlyerPage() {
       <div className="flex justify-center">
         <article
           aria-label="Flyer preview"
-          className="flex h-[11in] w-[8.5in] shrink-0 flex-col bg-white p-[0.55in] text-ink shadow-card [print-color-adjust:exact] [zoom:0.34] min-[420px]:[zoom:0.45] sm:[zoom:0.68] md:[zoom:0.8] lg:[zoom:1] print:h-[10.2in] print:w-[7.7in] print:p-0 print:shadow-none print:[zoom:1]"
+          className="scheme-light flex h-[11in] w-[8.5in] shrink-0 flex-col bg-white p-[0.55in] text-ink shadow-card [print-color-adjust:exact] [zoom:0.34] min-[420px]:[zoom:0.45] sm:[zoom:0.68] md:[zoom:0.8] lg:[zoom:1] print:h-[10.2in] print:w-[7.7in] print:p-0 print:shadow-none print:[zoom:1]"
         >
           <div className="flex items-center gap-3">
             <Image src="/logo.png" alt="" width={44} height={44} className="rounded-full" />

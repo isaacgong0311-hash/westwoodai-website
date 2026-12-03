@@ -11,10 +11,11 @@ export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
 // Same values as the tokens in app/globals.css.
-const PEACH = "#fbece2";
+// The misty blue band color (--color-sand), so link previews match the site.
+const MIST = "#ebf0f7";
 const INK = "#111a33";
 const MUTED = "#536179";
-const RULE = "#dfe3ea";
+const RULE = "#dbe2ec";
 const WARM = "#a84d25";
 
 const PHOTO_WIDTH = 440;
@@ -51,7 +52,7 @@ export async function renderOgImage({ eyebrow, title, subtitle, photo, photoPosi
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: PEACH, color: INK, fontFamily: "Inter" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", backgroundColor: MIST, color: INK, fontFamily: "Inter" }}>
         <div
           style={{
             flex: 1,

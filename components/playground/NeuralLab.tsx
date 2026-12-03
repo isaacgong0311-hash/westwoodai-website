@@ -28,27 +28,37 @@ const STEPS_PER_MS = 6 / 16;
 const MAX_STEPS_PER_TICK = 240;
 
 // Class 1 is blue circles, class 0 is rust squares, so shape carries the class as well as color.
+// The tints are the workshop and meeting colors from app/globals.css, read at
+// draw time so the plot follows light or dark mode. These are the fallbacks.
 const BLUE = [36, 88, 184];
 const RUST = [168, 77, 37];
+
+function cssColor(el: Element, name: string, fallback: number[]): number[] {
+  const hex = /^#([0-9a-f]{6})$/i.exec(getComputedStyle(el).getPropertyValue(name).trim());
+  return hex ? [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16)) : fallback;
+}
 
 function drawBoundary(canvas: HTMLCanvasElement, net: Network) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
+  const blue = cssColor(canvas, "--color-event-workshop", BLUE);
+  const rust = cssColor(canvas, "--color-event-meeting", RUST);
   const image = ctx.createImageData(GRID, GRID);
   for (let row = 0; row < GRID; row++) {
     for (let col = 0; col < GRID; col++) {
       const x = (col + 0.5) / GRID * 2 - 1;
       const y = 1 - (row + 0.5) / GRID * 2;
       const p = predict(net, x, y);
-      const tint = p >= 0.5 ? BLUE : RUST;
+      const tint = p >= 0.5 ? blue : rust;
       const strength = Math.abs(p - 0.5) * 2; // 0 at the boundary, 1 when sure
       const alpha = 0.12 + strength * 0.38;
       const i = (row * GRID + col) * 4;
-      // Blend the tint over white.
-      image.data[i] = Math.round(255 + (tint[0] - 255) * alpha);
-      image.data[i + 1] = Math.round(255 + (tint[1] - 255) * alpha);
-      image.data[i + 2] = Math.round(255 + (tint[2] - 255) * alpha);
-      image.data[i + 3] = 255;
+      // A see-through tint, so the plot's own background (white, or deep navy
+      // in dark mode) shows through where the network isn't sure.
+      image.data[i] = tint[0];
+      image.data[i + 1] = tint[1];
+      image.data[i + 2] = tint[2];
+      image.data[i + 3] = Math.round(alpha * 255);
     }
   }
   ctx.putImageData(image, 0, 0);
@@ -72,12 +82,12 @@ function NetworkDiagram({ net }: { net: Network }) {
         {net.w2.map((w, j) => <line key={`b${j}`} x1="50" y1={hy(j)} x2="88" y2="50" stroke={color(w)} strokeWidth={width(w)} strokeOpacity=".75" />)}
         {[35, 65].map((iy, k) => (
           <g key={k}>
-            <circle cx="12" cy={iy} r="5" fill="white" stroke="var(--color-night)" strokeWidth="1" />
-            <text x="12" y={iy + 1.6} textAnchor="middle" fontSize="5" fontWeight="700" fill="var(--color-night)">{k === 0 ? "x" : "y"}</text>
+            <circle cx="12" cy={iy} r="5" fill="var(--color-white)" stroke="var(--color-ink)" strokeWidth="1" />
+            <text x="12" y={iy + 1.6} textAnchor="middle" fontSize="5" fontWeight="700" fill="var(--color-ink)">{k === 0 ? "x" : "y"}</text>
           </g>
         ))}
-        {net.w1.map((_, j) => <circle key={j} cx="50" cy={hy(j)} r="3.6" fill="var(--color-night)" />)}
-        <circle cx="88" cy="50" r="5" fill="white" stroke="var(--color-night)" strokeWidth="1" />
+        {net.w1.map((_, j) => <circle key={j} cx="50" cy={hy(j)} r="3.6" fill="var(--color-ink)" />)}
+        <circle cx="88" cy="50" r="5" fill="var(--color-white)" stroke="var(--color-ink)" strokeWidth="1" />
       </svg>
     </figure>
   );
@@ -147,9 +157,9 @@ export default function NeuralLab() {
               const cx = px((p.x + 1) * 50);
               const cy = px((1 - p.y) * 50);
               return p.label === 1 ? (
-                <circle key={i} cx={cx} cy={cy} r="1.5" fill="rgb(36,88,184)" stroke="white" strokeWidth=".5" />
+                <circle key={i} cx={cx} cy={cy} r="1.5" fill="var(--color-event-workshop)" stroke="var(--color-white)" strokeWidth=".5" />
               ) : (
-                <rect key={i} x={px(cx - 1.3)} y={px(cy - 1.3)} width="2.6" height="2.6" fill="rgb(168,77,37)" stroke="white" strokeWidth=".5" />
+                <rect key={i} x={px(cx - 1.3)} y={px(cy - 1.3)} width="2.6" height="2.6" fill="var(--color-event-meeting)" stroke="var(--color-white)" strokeWidth=".5" />
               );
             })}
           </svg>

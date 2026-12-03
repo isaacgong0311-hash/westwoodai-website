@@ -7,9 +7,7 @@ import type { Lesson, LessonYear } from "@/lib/types";
 import { cn } from "@/lib/cn";
 import { chipClass } from "@/components/ui/buttonStyles";
 import { useHydrated } from "@/lib/useHydrated";
-
-export const yearId = (year: string) => `year-${year.replace("–", "-")}`;
-
+import { yearId } from "@/lib/utils";
 
 /** ", 1 notebook" or ", 5 notebooks, 3 datasets" after a year's lesson count. */
 function codeCount(code: Lesson[]) {

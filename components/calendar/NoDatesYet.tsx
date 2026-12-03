@@ -1,4 +1,4 @@
-import FileLink from "@/components/ui/FileLink";
+import { LessonLink } from "@/components/lessons/LessonList";
 import NewTabNote from "@/components/ui/NewTabNote";
 import { lessonYears } from "@/lib/content";
 import { LINKS } from "@/lib/site";
@@ -71,9 +71,7 @@ export default function NoDatesYet({ defaults }: { defaults: SiteConfig["nextMee
           {[...thisYear.lessons].reverse().map((l) => (
             <li key={l.url} className="rounded-lg bg-white shadow-card p-4">
               <p className="font-mono text-xs text-ink-muted">{l.number ? `Meeting ${l.number}` : "Meeting"}</p>
-              <FileLink href={l.url} format={l.format} className="mt-1">
-                {l.title}
-              </FileLink>
+              <LessonLink lesson={l} className="mt-1" />
             </li>
           ))}
         </ol>

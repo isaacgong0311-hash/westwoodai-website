@@ -16,8 +16,13 @@ export const revalidate = 3600;
 
 const config = configData as SiteConfig;
 
-const STEPS = [
+const STEPS: { title: string; text: string; link?: { href: string; label: string } }[] = [
   { title: "Fill out the form", text: "It puts you on the mailing list, so meeting reminders come straight to your email." },
+  {
+    title: "Get a parent's OK",
+    text: "Texas requires a parent's permission for every school club. A parent fills out the club's consent form once, and the sponsor keeps it on file.",
+    link: { href: LINKS.consentForm, label: "Parent consent form" },
+  },
   {
     title: "Come to a meeting",
     text: `Mondays or Wednesdays, ${config.nextMeeting.time} to 5:30 PM, in Room ${config.nextMeeting.room}. Missed the first few? Come anyway.`,
@@ -69,6 +74,12 @@ export default function JoinPage() {
                   <div>
                     <h3 className="font-semibold text-ink">{s.title}</h3>
                     <p className="mt-1 leading-relaxed text-ink-muted">{s.text}</p>
+                    {s.link && (
+                      <a href={s.link.href} target="_blank" rel="noopener noreferrer" className="link mt-1 inline-block text-sm">
+                        {s.link.label}
+                        <NewTabNote />
+                      </a>
+                    )}
                   </div>
                 </li>
               ))}

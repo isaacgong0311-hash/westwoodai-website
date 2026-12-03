@@ -27,13 +27,28 @@ import type {
   PromptChallenge,
   Talk,
 } from "@/lib/types";
+import { yearSlug } from "@/lib/utils";
 
 export const members = membersData as Member[];
 export const projects = projectsData as Project[];
 export const competitions = competitionsData as Competition[];
 export const news = newsData as NewsItem[];
 export const promptChallenge = (promptData.current as PromptChallenge | null) ?? null;
-export const lessonYears = lessonsData.years as LessonYear[];
+// Every deck gets a page on the site (app/lessons/[year]/[n]) with the slide
+// viewer, numbered by its place in that year's list.
+export const lessonYears: LessonYear[] = (lessonsData.years as LessonYear[]).map((y) => ({
+  ...y,
+  lessons: y.lessons.map((l, i) => ({ ...l, href: `/lessons/${yearSlug(y.year)}/${i + 1}` })),
+}));
+
+/** One deck by its URL parts, with the decks before and after it that year. */
+export function findLesson(yearParam: string, nParam: string) {
+  const year = lessonYears.find((y) => yearSlug(y.year) === yearParam);
+  const index = Number(nParam) - 1;
+  const lesson = year && Number.isInteger(index) ? year.lessons[index] : undefined;
+  if (!year || !lesson) return null;
+  return { year, lesson, prev: year.lessons[index - 1] ?? null, next: year.lessons[index + 1] ?? null };
+}
 export const resourcesDoc = lessonsData.resourcesDoc;
 export const learningPath = lessonsData.path as PathStep[];
 export const talks = specialEventsData.talks as Talk[];

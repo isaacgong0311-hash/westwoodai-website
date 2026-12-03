@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LessonArchive from "@/components/lessons/LessonArchive";
 import SlidesEmbed from "@/components/club/SlidesEmbed";
-import { CodeList } from "@/components/lessons/LessonList";
+import { CodeList, LessonLink } from "@/components/lessons/LessonList";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PageHeader from "@/components/ui/PageHeader";
-import FileLink from "@/components/ui/FileLink";
 import { learningPath, lessonYears, resourcesDoc, photoByAlt } from "@/lib/content";
 import NewTabNote from "@/components/ui/NewTabNote";
 
@@ -77,7 +76,7 @@ export default function LessonsPage() {
           <figure className="mb-8">
             <SlidesEmbed url={newest.url} title={newest.title} className="max-w-4xl" />
             <figcaption className="mt-2 font-mono text-xs text-ink-muted">
-              fig. 2, the latest meeting&apos;s slides{newest.number ? ` (meeting ${newest.number})` : ""}. The links for every deck are below.
+              fig. 2, the latest meeting&apos;s slides{newest.number ? ` (meeting ${newest.number})` : ""}. Every deck below opens in the same viewer.
             </figcaption>
           </figure>
         )}
@@ -88,9 +87,7 @@ export default function LessonsPage() {
                 {l.number ? `Meeting ${l.number}` : "Meeting"}
                 {i === 0 && <span className="rounded-full bg-accent px-2 py-0.5 font-sans text-[11px] font-medium text-white">Latest</span>}
               </p>
-              <FileLink href={l.url} format={l.format} className="mt-2 text-lg leading-snug">
-                {l.title}
-              </FileLink>
+              <LessonLink lesson={l} className="mt-2 text-lg leading-snug" />
             </li>
           ))}
         </ol>
