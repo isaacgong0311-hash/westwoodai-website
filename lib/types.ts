@@ -152,6 +152,12 @@ export interface Talk {
   slides?: { url: string; format: FileFormat };
   /** Key into data/photos.json `events`. */
   photos?: string;
+  /** Start and end in club time ("16:30"). A talk with a time goes on the calendar. */
+  time?: { start: string; end: string };
+  /** Only if it isn't the usual room in data/config.json. */
+  room?: string;
+  /** A few sentences about the talk and the speaker for its calendar page. Paragraphs split on a blank line. */
+  about?: string;
 }
 
 export interface OutreachEvent {

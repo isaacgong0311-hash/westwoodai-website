@@ -150,6 +150,8 @@ Colab notebooks and datasets go in that year's `"code"` list in the same shape. 
 
 ### Special events — `data/special-events.json`
 
+`"upcoming"` is for talks that are booked but haven't happened yet. Each one takes the same fields as a talk, plus `time: { "start": "16:30", "end": "17:30" }` in club time, an optional `room` (if it isn't the usual one in `data/config.json`), and an optional `about` (a few sentences about the talk and the speaker, with paragraphs split by `\n\n`). A talk with a time shows up right away on the Calendar with its own event page, in the homepage "Coming up" card, and at the top of the Events page, even before anyone puts it in Google Calendar. If it's in Google Calendar too, that copy wins, so it never shows twice. After the talk, move the entry into `"talks"` (keep `time` so it stays on this season's calendar) and add its `slides` and `photos`.
+
 `"talks"` (newest first) feeds both the Events page and the homepage speaker cards: `id`, `date`, `speaker`, `role`, `org`, `topic` (short, for the homepage), `title` (the talk's full title), and optional `slides: { url, format }`, and optional `photos` (a key into `data/photos.json`). `org` can be `""` for speakers without one. `"outreach"` lists booths and presentations for younger students: `id`, `date`, `title`, `description`, optional `files: [{ label, url, format }]`.
 
 ### Photos — `public/photos/` and `data/photos.json`

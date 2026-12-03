@@ -1,4 +1,17 @@
 {
+  "upcoming": [
+    {
+      "id": "rajani-boyapati-2026",
+      "date": "2026-12-14",
+      "time": { "start": "16:30", "end": "17:30" },
+      "speaker": "Rajani Boyapati",
+      "role": "Gemini Enterprise Lead",
+      "org": "Google",
+      "topic": "AI in Healthcare & Life Sciences",
+      "title": "Google AI in Healthcare + Life Sciences",
+      "about": "How teams at Google are helping hospitals and life sciences companies use AI to improve patient care.\n\nRajani Boyapati is a Gemini Enterprise lead at Google with more than six years in healthcare and life sciences cloud. She has also worked at Oracle and IBM, and served in the Indian Air Force."
+    }
+  ],
   "talks": [
     {
       "id": "bryan-mishkin-2026",

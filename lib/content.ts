@@ -52,6 +52,8 @@ export function findLesson(yearParam: string, nParam: string) {
 export const resourcesDoc = lessonsData.resourcesDoc;
 export const learningPath = lessonsData.path as PathStep[];
 export const talks = specialEventsData.talks as Talk[];
+/** Announced talks that haven't happened yet. After a talk, move it into `talks` and add its slides and photos. */
+export const upcomingTalks = specialEventsData.upcoming as Talk[];
 export const outreach = specialEventsData.outreach as OutreachEvent[];
 export const faq = faqData as FaqItem[];
 export const photos = photosData as PhotosData;

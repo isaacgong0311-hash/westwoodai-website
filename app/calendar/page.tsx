@@ -45,8 +45,10 @@ export default async function CalendarPage({
 
         {subscribe && <SubscribeLinks links={subscribe} />}
 
-        {events.length === 0 ? (
-          <NoDatesYet defaults={config.nextMeeting} />
+        {/* Until the club's Google Calendar is connected, the page shows the
+            usual schedule, plus anything already announced on the site. */}
+        {!subscribe || events.length === 0 ? (
+          <NoDatesYet defaults={config.nextMeeting} upcoming={upcoming} />
         ) : (
           <>
             {/* The grid needs ~700px to be legible; phones get the agenda below instead. */}
