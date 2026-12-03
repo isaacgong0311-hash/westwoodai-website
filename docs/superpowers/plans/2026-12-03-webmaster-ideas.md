@@ -16,6 +16,11 @@ A running list of things the webmaster can build or set up for the Westwood AI C
   - It checks every link in `data/*.json` and `lib/site.ts` every Monday, and on any PR that touches data.
   - A Google file that was un-shared shows up as "private", and the run fails so GitHub emails the repo owner.
 - [x] **Accessibility page** (`/accessibility`): what we aim for (WCAG 2.2 AA), how we check, known limits, and how to report a problem.
+- [x] **Calmer look** (December 3): a light header, soft sand bands instead of navy ones, navy buttons, lighter heading weights, and pastel model art.
+- [x] **Club integrations:**
+  - `/join` has the interest form right on the page, next to what happens after you sign up. Every "Join the club" button goes there.
+  - The home and Lessons pages show the latest meeting's slides. It's the first slide until you click, then Google's viewer, so visitors get no Google cookies unless they ask for the deck.
+  - A Discord card with the live member and online counts sits on `/join` and at the bottom of every page.
 
 ## Ready to build (no accounts or money needed)
 

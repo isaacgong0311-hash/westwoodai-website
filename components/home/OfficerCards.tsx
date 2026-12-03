@@ -23,7 +23,7 @@ function Badge({ name }: { name: string }) {
     }
   }
   return (
-    <svg viewBox={`-1 -1 ${SIZE + 2} ${SIZE + 2}`} aria-hidden="true" className="h-14 w-14 shrink-0 rounded-md bg-night">
+    <svg viewBox={`-1 -1 ${SIZE + 2} ${SIZE + 2}`} aria-hidden="true" className="h-14 w-14 shrink-0 rounded-md bg-sand">
       {cells.map((c) => (
         <rect key={`${c.x}-${c.y}`} x={c.x + 0.06} y={c.y + 0.06} width=".88" height=".88" rx=".1" fill={c.fill} />
       ))}

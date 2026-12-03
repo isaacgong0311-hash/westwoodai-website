@@ -11,3 +11,12 @@ export const LINKS = {
   instagram: "https://www.instagram.com/warriorai/",
   github: "https://github.com/westwoodai",
 } as const;
+
+// The interest form's full Google Forms address (what forms.gle/m1a5... redirects
+// to), with Google's own `embedded=true` flag so it can sit inside /join.
+export const INTEREST_FORM_EMBED =
+  "https://docs.google.com/forms/d/e/1FAIpQLScVownpznHQZP9kS-z0X2KWWf4wYDh0z3I3H0fJQSi47thYFA/viewform?embedded=true";
+
+// The invite code behind tinyurl.com/aicord. Discord's public invite endpoint
+// returns the server's member and online counts for it, no login needed.
+export const DISCORD_INVITE = "zDWTaUjtFm";

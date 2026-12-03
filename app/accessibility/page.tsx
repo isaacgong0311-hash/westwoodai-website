@@ -37,6 +37,7 @@ const CHECKS = [
 
 const LIMITS = [
   "Meeting slides, notebooks, and docs open in Google Slides, Docs, Drive, and Colab. Those pages belong to Google, and how accessible each file is depends on how it was made. If you can't use one, email us and we'll send it in another format.",
+  "The slide viewer you can open on the home and Lessons pages and the interest form on the Join page are Google's too, shown inside this site. Each one also has a plain link that opens it in a new tab.",
   "The Playground labs are visual. Each one shows its numbers as text next to the picture, but some actions, like adding points to a plot, need a mouse or a touch screen.",
 ];
 

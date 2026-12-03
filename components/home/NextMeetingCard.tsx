@@ -3,7 +3,6 @@ import type { ClubEvent, SiteConfig } from "@/lib/types";
 import { EVENT_TYPES, eventStartKey, formatEventTime, formatEventWhen } from "@/lib/events";
 import { daysUntil, formatDate } from "@/lib/utils";
 import { eventHref } from "@/components/calendar/EventChip";
-import { LINKS } from "@/lib/site";
 import NewTabNote from "@/components/ui/NewTabNote";
 
 interface NextMeetingCardProps {
@@ -52,10 +51,9 @@ export default function NextMeetingCard({ event, defaults, checkinUrl }: NextMee
           </a>
         )}
         {!event && (
-          <a href={LINKS.interestForm} target="_blank" rel="noopener noreferrer" className="link">
+          <Link href="/join" className="link">
             Get meeting emails
-            <NewTabNote />
-          </a>
+          </Link>
         )}
         <Link href="/calendar" className="link">
           Full calendar

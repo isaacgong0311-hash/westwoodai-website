@@ -16,15 +16,20 @@ This version has breaking changes — APIs, conventions, and file structure may 
   - `/accessibility` is the accessibility statement. Keep its claims true.
   - `lib/tokenizer.ts` is the BPE tokenizer behind the fourth Playground lab. It's trained in `app/playground/page.tsx`.
   - `npm run check-links` (`scripts/check-links.mjs`) runs weekly in `.github/workflows/links.yml`.
-- Design rules (November 2026, identity plus the refinement pass in `docs/superpowers/plans/2026-11-30-refinement.md`). The site should feel like this particular student AI club, built with restraint:
-  - **Color, 60/30/10:** paper and white as the base, navy (`bg-night`) for the header and at most two bands per page, and copper as the single accent. `--color-accent` is copper-deep, used for links, buttons (`Button` primary is `bg-copper`), and small markers. Cornflower is only for data and the model art. No pastel card fills.
+- Design rules (November 2026 identity, the refinement pass in `docs/superpowers/plans/2026-11-30-refinement.md`, and the December calm pass). The site should feel like this particular student AI club, built with restraint and easy on the eyes:
+  - **Color, calm 60/30/10:** paper and white as the base, soft `bg-sand` for at most two bands per page (no dark bands), navy ink for text and the main button (`Button` primary is `bg-ink`, copper-deep on hover), and copper as the single accent. `--color-accent` is copper-deep (`#a3501d`, at least 4.5:1 on sand, paper, and white), used for links and small markers. Cornflower is only for data and the model art. No pastel card fills.
+  - **Header:** light (`bg-paper/90` with a hairline rule), the active page in a soft copper pill, and a navy "Join the club" button that goes to `/join`.
   - **Surfaces:** white cards with `shadow-card` (add `lift` for a hover rise), no borders on cards or photos. Borders are only for inputs, controls, plots, and hairline rules in lists.
-  - **Signature art:** `components/art/ModelField.tsx` (pixel mosaics drawn by small networks trained at build time in `lib/art.ts`). Use it once per page plus the header ribbon, not as wallpaper.
+  - **Signature art:** `components/art/ModelField.tsx` (pixel mosaics drawn by small networks trained at build time in `lib/art.ts`). Use it once per page, not as wallpaper. On light pages use `tone="soft"`; the dark tone is only for the printed flyer.
   - **Real content:** club photos with the `photo` treatment and short "fig. N" captions, the per-year lesson chart, and name-seeded officer badges.
-  - **Type:** Archivo for headings (`--font-display`; h1 106%, h2 103% width; `.display-wide` 125% only for the home headline) at `font-bold tracking-tight`; Inter for body. `font-mono` (JetBrains Mono) only for captions, dates, and data. `font-pixel` (Silkscreen) only in the wordmark.
+  - **Type:** Archivo for headings (`--font-display`; h1 104% width at weight 700, h2 and h3 100% width at weight 600, set in `app/globals.css`; `.display-wide` 125% only for the home headline) with `tracking-tight`; Inter for body at line-height 1.65. `font-mono` (JetBrains Mono) only for captions, dates, and data. `font-pixel` (Silkscreen) only in the wordmark.
   - **Labels:** no eyebrow labels above headings and no decorative count labels.
   - **Layout:** editorial layouts (ruled lists, numbered timelines) over grids of identical cards.
   - **Motion:** transform and opacity only, about 200ms ease-out, and nothing moves under reduced motion.
   - **Still banned:** rotated stickers, floating animation, blur glows, gradient blobs, italic serif accent words, 3D button shadows, and `rounded-2xl`+ cards. Reuse `components/ui/*`.
+- Club integrations (December 2026). Keep each one working with JS off and when Google or Discord is down:
+  - `/join` embeds the Google interest form (`INTEREST_FORM_EMBED` in `lib/site.ts`) next to a plain link to it. Every "Join the club" button goes to `/join`.
+  - `components/club/SlidesEmbed.tsx` shows the latest deck on the home and Lessons pages. It starts as the first slide (Drive's thumbnail, resized by `next/image`; the pattern is in `next.config.ts`) and loads Google's viewer only when someone clicks, so no Google cookies are set until then.
+  - `components/club/DiscordCard.tsx` shows live member and online counts from Discord's public invite API (`lib/discord.ts`, `DISCORD_INVITE`), refreshed hourly, and falls back to a plain invite.
 - Copy rules: plain sentences, no slogans, no em dashes in prose. Page titles are just the page name; `app/layout.tsx` adds " | Westwood AI Club".
 - Lessons, events, officers, and FAQ live in `data/lessons.json`, `data/special-events.json`, `data/officers.json`, and `data/faq.json` (see README "How to edit content"). The Playground math is `lib/ml.ts`; keep any data rendered on the server seeded so hydration matches.

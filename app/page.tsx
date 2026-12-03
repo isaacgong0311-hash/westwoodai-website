@@ -5,9 +5,9 @@ import GuestSpeakers from "@/components/home/GuestSpeakers";
 import StartHere from "@/components/home/StartHere";
 import MeetingFlow from "@/components/home/MeetingFlow";
 import OfficerCards from "@/components/home/OfficerCards";
-import SectionHeader from "@/components/ui/SectionHeader";
 import AgendaList from "@/components/calendar/AgendaList";
 import FileLink from "@/components/ui/FileLink";
+import SlidesEmbed from "@/components/club/SlidesEmbed";
 import { getUpcomingEvents } from "@/lib/calendar";
 import configData from "@/data/config.json";
 import type { SiteConfig } from "@/lib/types";
@@ -36,7 +36,7 @@ const MOSAIC = [
   "speaker presents AI slides",
 ];
 const mosaicPhotos = MOSAIC.map((phrase) => photos.club.find((p) => p.alt.includes(phrase))).filter((p) => p !== undefined);
-const latestLessons = [...thisYear.lessons].reverse().slice(0, 4);
+const [latest, ...earlier] = [...thisYear.lessons].reverse().slice(0, 4);
 
 export default async function HomePage() {
   const upcoming = await getUpcomingEvents();
@@ -66,29 +66,49 @@ export default async function HomePage() {
 
       <MeetingFlow />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-4 pb-20 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:pb-24">
-        <div>
-          <NextMeetingCard event={cardEvent} defaults={config.nextMeeting} checkinUrl={config.checkinUrl} />
-          {rest.length > 0 && (
-            <div className="mt-6">
-              <p className="mb-1 font-mono text-xs text-ink-muted">Also coming up</p>
-              <AgendaList events={rest} groupByMonth={false} />
-            </div>
-          )}
-        </div>
-        <div>
-          <SectionHeader title={`This year's meetings`} count={thisYear.year} />
-          <ol className="border-t border-ink/80">
-            {latestLessons.map((l) => (
-              <li key={l.url} className="flex items-baseline gap-4 border-b border-rule py-4">
-                <span className="w-8 shrink-0 font-mono text-xs text-ink-muted">{l.number ? `#${l.number}` : ""}</span>
-                <FileLink href={l.url} format={l.format}>{l.title}</FileLink>
-              </li>
-            ))}
-          </ol>
-          <Link href="/lessons" className="mt-4 inline-block text-sm link">
-            All {lessonYears.reduce((n, y) => n + y.lessons.length, 0)} lessons since 2019
+      <section aria-labelledby="latest-title" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:pb-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <h2 id="latest-title" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+            From the latest meeting
+          </h2>
+          <Link href="/lessons" className="text-sm link">
+            All {lessonYears.reduce((n, y) => n + y.lessons.length, 0)} slide decks since 2019
           </Link>
+        </div>
+        <div className="grid gap-10 lg:grid-cols-[1.55fr_1fr] lg:gap-12">
+          <figure>
+            {/* The real deck, embedded from Google Slides, so you can flip through it here. */}
+            <SlidesEmbed url={latest.url} title={latest.title} />
+            <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <span className="font-display text-lg font-semibold tracking-tight text-ink">
+                {latest.number ? `Meeting ${latest.number}: ` : ""}
+                {latest.title}
+              </span>
+              <FileLink href={latest.url} format={latest.format}>Open the slides</FileLink>
+            </figcaption>
+          </figure>
+          <div className="space-y-8">
+            <NextMeetingCard event={cardEvent} defaults={config.nextMeeting} checkinUrl={config.checkinUrl} />
+            {rest.length > 0 && (
+              <div>
+                <p className="mb-1 font-mono text-xs text-ink-muted">Also coming up</p>
+                <AgendaList events={rest} groupByMonth={false} />
+              </div>
+            )}
+            {earlier.length > 0 && (
+              <div>
+                <h3 className="text-lg font-semibold tracking-tight text-ink">Earlier this year</h3>
+                <ol className="mt-2 border-t border-rule">
+                  {earlier.map((l) => (
+                    <li key={l.url} className="flex items-baseline gap-3 border-b border-rule py-3">
+                      <span className="w-7 shrink-0 font-mono text-xs text-ink-muted">{l.number ? `#${l.number}` : ""}</span>
+                      <FileLink href={l.url} format={l.format}>{l.title}</FileLink>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 

@@ -19,21 +19,21 @@ const NUMBERS = [
  */
 export default function ClubNumbers() {
   return (
-    <section aria-labelledby="numbers-title" className="bg-night text-white">
+    <section aria-labelledby="numbers-title" className="bg-sand">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:items-end lg:gap-16 lg:py-24">
         <div>
-          <h2 id="numbers-title" className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h2 id="numbers-title" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
             {lessons} slide decks since 2019, all still online.
           </h2>
-          <p className="mt-4 max-w-md leading-relaxed text-white/75">
+          <p className="mt-4 max-w-md leading-relaxed text-ink-muted">
             Each square is one meeting&apos;s slides. Missed one? It&apos;s on the{" "}
-            <Link href="/lessons" className="font-medium text-white underline underline-offset-4">Lessons page</Link>.
+            <Link href="/lessons" className="link">Lessons page</Link>.
           </p>
-          <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
+          <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-ink/15 pt-6">
             {NUMBERS.map((n) => (
               <div key={n.label} className="flex flex-col-reverse">
-                <dt className="mt-1 text-sm leading-snug text-white/70">{n.label}</dt>
-                <dd className="font-display text-4xl font-bold tracking-tight text-white">{n.value}</dd>
+                <dt className="mt-1 text-sm leading-snug text-ink-muted">{n.label}</dt>
+                <dd className="font-display text-4xl font-bold tracking-tight text-ink">{n.value}</dd>
               </div>
             ))}
           </dl>
@@ -45,13 +45,13 @@ export default function ClubNumbers() {
               const current = i === years.length - 1;
               return (
                 <div key={y.year} className="flex flex-1 flex-col items-center">
-                  <span className="mb-2 font-mono text-xs text-white/70">{y.lessons.length}</span>
+                  <span className="mb-2 font-mono text-xs text-ink-muted">{y.lessons.length}</span>
                   <div className="grid w-full max-w-[2.25rem] grid-cols-2 gap-[3px]">
                     {y.lessons.map((l) => (
                       <span key={l.url + l.title} className={`aspect-square rounded-[2px] ${current ? "bg-copper" : "bg-cornflower"}`} />
                     ))}
                   </div>
-                  <span className="mt-3 font-mono text-[11px] text-white/70">
+                  <span className="mt-3 font-mono text-[11px] text-ink-muted">
                     <span className="hidden sm:inline">{y.year.slice(0, 2)}</span>
                     {y.year.slice(2)}
                   </span>
@@ -59,7 +59,7 @@ export default function ClubNumbers() {
               );
             })}
           </div>
-          <p className="mt-5 flex items-center gap-4 font-mono text-xs text-white/70" aria-hidden="true">
+          <p className="mt-5 flex items-center gap-4 font-mono text-xs text-ink-muted" aria-hidden="true">
             <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[2px] bg-cornflower" />past years</span>
             <span className="inline-flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[2px] bg-copper" />this year, so far</span>
           </p>
