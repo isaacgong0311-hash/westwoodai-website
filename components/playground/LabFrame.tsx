@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { buttonClass } from "@/components/ui/buttonStyles";
 import { useHydrated } from "@/lib/useHydrated";
 
 interface LabFrameProps {
@@ -76,14 +77,11 @@ export function LabButton({ onClick, children, variant = "plain", pressed, disab
       onClick={onClick}
       aria-pressed={pressed}
       disabled={disabled}
-      className={cn(
-        "h-9 rounded-md px-3 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-40",
-        variant === "primary"
-          ? "bg-ink font-medium text-white hover:bg-accent"
-          : pressed
-            ? "border border-ink bg-ink text-white"
-            : "border border-rule bg-white text-ink hover:border-ink",
-      )}
+      className={
+        variant === "primary" || pressed
+          ? buttonClass("primary", "sm", "px-3.5")
+          : buttonClass("secondary", "sm", "px-3.5 font-medium")
+      }
     >
       {children}
     </button>

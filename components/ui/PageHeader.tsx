@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Photo } from "@/lib/types";
+import { figCaption } from "@/lib/utils";
 
 interface PageHeaderProps {
   title: string;
@@ -11,7 +12,6 @@ interface PageHeaderProps {
   photo?: Photo;
 }
 
-const caption = (alt: string) => alt.charAt(0).toLowerCase() + alt.slice(1).replace(/\.$/, "");
 
 /** Every page opens the same way: big title, lede, optional stats, and a captioned photo on wide screens. */
 export default function PageHeader({ title, description, centered = false, stats, photo }: PageHeaderProps) {
@@ -40,7 +40,7 @@ export default function PageHeader({ title, description, centered = false, stats
               {/* Not priority: it's hidden on phones, and a preload there would steal bandwidth from what's on screen. */}
               <Image src={photo.src} alt="" fill sizes="304px" className="photo object-cover" />
             </div>
-            <figcaption className="mt-2 font-mono text-xs leading-snug text-ink-muted">fig. 1, {caption(photo.alt)}</figcaption>
+            <figcaption className="mt-2 font-mono text-xs leading-snug text-ink-muted">fig. 1, {figCaption(photo.alt)}</figcaption>
           </figure>
         )}
       </div>

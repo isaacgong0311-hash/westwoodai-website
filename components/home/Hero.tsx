@@ -57,7 +57,7 @@ export default function Hero() {
               ))}
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button href="/join">Join the club</Button>
+              <Button href="/join" icon="arrow">Join the club</Button>
               <Button href={LINKS.discord} external variant="secondary">Say hi on Discord</Button>
             </div>
           </div>

@@ -17,7 +17,7 @@
   },
   {
     "question": "Why do we use Python?",
-    "answer": "It's easy to pick up (Westwood's intro computer science classes teach it), and almost every machine learning library we use is written for it. University researchers and engineers at Google use it for the same reason."
+    "answer": "It's easy to pick up (Westwood's intro computer science classes teach it), and almost every machine learning library we use is written for it. Most machine learning tutorials and research code are in Python too, so what you learn here carries over."
   },
   {
     "question": "Do I need to be good at Python already?",

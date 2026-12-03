@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ClubEvent } from "@/lib/types";
 import { eventsByDay, formatMonth, isPast, monthWeeks, shiftMonth } from "@/lib/events";
 import { cn } from "@/lib/cn";
+import { buttonClass } from "@/components/ui/buttonStyles";
 import EventChip from "@/components/calendar/EventChip";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -28,7 +29,7 @@ export default function MonthGrid({ month, today, events }: MonthGridProps) {
         <Link
           href={`/calendar?month=${prev}`}
           scroll={false}
-          className="rounded-md border border-rule bg-white px-3 py-1.5 text-sm text-ink hover:border-ink"
+          className={buttonClass("secondary", "sm", "px-3.5 font-medium")}
         >
           &larr;&nbsp;{formatMonth(prev, { year: false })}
         </Link>
@@ -38,7 +39,7 @@ export default function MonthGrid({ month, today, events }: MonthGridProps) {
         <Link
           href={`/calendar?month=${next}`}
           scroll={false}
-          className="rounded-md border border-rule bg-white px-3 py-1.5 text-sm text-ink hover:border-ink"
+          className={buttonClass("secondary", "sm", "px-3.5 font-medium")}
         >
           {formatMonth(next, { year: false })}&nbsp;&rarr;
         </Link>

@@ -77,7 +77,7 @@ export default async function ProjectsPage({
           <SectionHeader id="posted-title" title="Member projects" count={projects.length > 0 ? `${projects.length} posted` : undefined} />
           {projects.length === 0 ? (
             <p className="border-y border-rule py-6 text-sm leading-relaxed text-ink-muted">
-              None posted yet this year. Finished projects go up here after they&rsquo;re presented at a meeting.
+              None posted yet this year. Finished projects go up here after they&apos;re presented at a meeting.
             </p>
           ) : (
             <>

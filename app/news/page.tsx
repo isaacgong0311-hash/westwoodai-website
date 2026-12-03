@@ -27,7 +27,7 @@ export default function NewsPage() {
         {news.length === 0 ? (
           <EmptyState
             title="Nothing posted yet"
-            description="There are no officer-written news notes yet. Check back for stories the club chooses to discuss."
+            description="When an officer writes up an AI story the club talked about at a meeting, it will show up here."
             cta={{ label: "Follow club updates", href: LINKS.instagram, external: true }}
           />
         ) : (

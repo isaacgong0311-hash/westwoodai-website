@@ -58,3 +58,17 @@ export function daysUntil(dateStr: string): number {
   // Both keys parse as UTC midnight, so the difference is an exact day count.
   return Math.round((Date.parse(target) - Date.parse(today)) / 86400000);
 }
+
+/**
+ * Turns a photo's alt text into a "fig. N" caption: no final period, and a
+ * lowercase first letter so it reads on after "fig. 1, ". Names stay as they
+ * are. "Bryan Mishkin speaks" and "Dr. C. J. Paul explains" keep their
+ * capitals because the second word is capitalized too, while "Students sit"
+ * becomes "students sit".
+ */
+export function figCaption(alt: string): string {
+  const text = alt.trim().replace(/\.$/, "");
+  const [first = "", second = ""] = text.split(/\s+/);
+  const isName = /^[A-Z]/.test(second) || /^[A-Z]{2,}/.test(first) || first.endsWith(".");
+  return isName ? text : text.charAt(0).toLowerCase() + text.slice(1);
+}

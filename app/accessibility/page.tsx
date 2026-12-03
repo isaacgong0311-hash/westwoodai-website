@@ -11,7 +11,7 @@ const EMAIL = "wwhs.aiexploration@gmail.com";
 const CHECKS = [
   {
     title: "Automated checks",
-    text: "Pages are tested with axe-core, an automated accessibility checker, at desktop, tablet, and phone widths when we change them.",
+    text: "We test pages with axe-core, an automated accessibility checker, at desktop, tablet, and phone widths whenever we change them.",
   },
   {
     title: "Keyboard",
@@ -27,7 +27,7 @@ const CHECKS = [
   },
   {
     title: "Motion",
-    text: "Nothing on the site moves on its own, and the small hover effects turn off if your device is set to reduce motion.",
+    text: "Nothing on the site moves on its own. Buttons shrink slightly when you press them and cards rise a little on hover, and both effects turn off if your device is set to reduce motion.",
   },
   {
     title: "Pictures",

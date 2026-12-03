@@ -1,10 +1,10 @@
 import Image from "next/image";
 import type { Photo } from "@/lib/types";
+import { figCaption } from "@/lib/utils";
 
 // "Students sit in a lecture hall for an AI Club presentation." becomes
 // "students sit in a lecture hall for an AI Club presentation", which reads
 // as a figure caption.
-const caption = (alt: string) => alt.charAt(0).toLowerCase() + alt.slice(1).replace(/\.$/, "");
 
 /**
  * One big photo and four small ones, each with a "fig." caption like the
@@ -29,7 +29,7 @@ export default function PhotoMosaic({ photos, startAt = 1 }: { photos: Photo[]; 
               />
             </div>
             <figcaption className="mt-2 font-mono text-xs leading-snug text-ink-muted">
-              fig. {startAt + i}, {caption(p.alt)}
+              fig. {startAt + i}, {figCaption(p.alt)}
             </figcaption>
           </figure>
         </li>

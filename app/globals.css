@@ -8,6 +8,8 @@
   --color-paper: #f8f6ef;
   --color-paper-raised: #ffffff;
   --color-ink: #111a33;
+  /* A lighter navy for hovering over navy buttons. White on it is 14:1. */
+  --color-ink-soft: #1f2b4d;
   --color-ink-muted: #536179;
   --color-rule: #dfe3ea;
   --color-accent: #a3501d;
@@ -114,14 +116,15 @@ h3 {
     transform: translateY(-2px);
     box-shadow: var(--shadow-lift);
   }
-  @media print {
-  body {
-    background: #ffffff;
+  /* Pressing settles the card back down, so a tap feels answered. */
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-card);
+    transition-duration: 80ms;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    &:hover {
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
       transform: none;
     }
   }

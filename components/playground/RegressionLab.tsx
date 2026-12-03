@@ -72,7 +72,7 @@ export default function RegressionLab() {
       description={
         <p>
           The model guesses <span className="font-mono text-ink">y = m·x + b</span>. Each step measures how wrong it is (the dashed
-          lines), then nudges <span className="font-mono text-ink">m</span> and <span className="font-mono text-ink">b</span> downhill.
+          lines), then nudges <span className="font-mono text-ink">m</span> and <span className="font-mono text-ink">b</span>{" "}downhill.
           Tap the plot to add your own points, and try a learning rate that&apos;s too big.
         </p>
       }

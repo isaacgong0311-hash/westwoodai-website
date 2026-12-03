@@ -60,7 +60,7 @@ export default function FaqPage() {
             Fill out the interest form to get meeting reminders, then just show up to Room E1307. If you want a feel for what we
             cover first, try the <Link href="/playground" className="link">playground</Link>.
           </p>
-          <Button href="/join" className="mt-5 w-full">
+          <Button href="/join" icon="arrow" className="mt-5 w-full">
             Join the club
           </Button>
           <Link href="/calendar" className="mt-3 block text-center text-sm link">
