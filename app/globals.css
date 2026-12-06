@@ -36,6 +36,7 @@
   --color-event-competition: #7052a4;
   --color-event-social: #82600e;
   --color-event-deadline: #a33a2a;
+  --color-event-hackathon: #1d6b74;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -93,6 +94,7 @@
     --color-event-competition: #b9a2e6;
     --color-event-social: #e0c060;
     --color-event-deadline: #f08a7a;
+    --color-event-hackathon: #6cc6cf;
 
     --art-0: #5c3b2f;
     --art-1: #4a3430;

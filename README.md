@@ -67,7 +67,7 @@ Bring questions! We'll have pizza.
 
 | Key | Values | Default |
 |---|---|---|
-| `type` | `meeting` · `speaker` · `workshop` · `competition` · `social` · `deadline` | `meeting` |
+| `type` | `meeting` · `speaker` · `workshop` · `competition` · `social` · `deadline` · `hackathon` | `meeting` |
 | `presenter` | any text | — |
 | `slides` | a link — shows a "Slides" button (add it after the meeting too) | — |
 
@@ -205,6 +205,21 @@ The top of the Projects page: the four steps, the project idea form (`ideasForm`
 ```
 
 Each competition's `deadline` also shows up on the Calendar automatically, so don't add it to Google Calendar too. Leave `deadline` out until there's a real date and use `timing` instead.
+
+---
+
+### Hackathon — `data/hackathon.json`
+
+The `/hackathon` page for WarriorHacks, the club's online hackathon, is built from this one file. Change the file and the page, the home page note, and the calendar all update.
+
+- **`dates`**: `start` is Day 1 of building, `lastBuildDay` is the last building day, `submissionsClose` is the end of the grace period, and `winners` is when winners are announced. The page works out "Day 3 of 12", the countdown, and the day strip from these, in club time.
+- **`devpost`** and **`discord`**: the Devpost page and the Discord invite. Leave `discord` as `null` until there's an invite; the page says it's coming. A `discord.gg/...` link also shows the server's live member count.
+- **`final`**: leave it `false` while the officers are still settling the tracks, rules, and judging. The page marks those parts as drafts. Set it to `true` once they're final.
+- **`tracks`**, **`rules`**, **`judging`**, **`faq`**: plain text. FAQ entries take the same fields as `data/faq.json`.
+- **`prizes`** (`{ "place", "prize" }`), **`judges`** (`{ "name", "role" }`), and **`sponsors`** (`{ "name", "url"? }`) say "To be announced" until they have entries.
+- **`sessions`**: workshops, livestreams, or office hours during the 12 days, as `{ "date", "title", "text"?, "time"?: { "start": "19:00", "end": "20:00" }, "where"? }` with times in club time. Each one goes in the page's schedule and on the Calendar.
+
+The building days, the submission deadline, and winners day go on the Calendar automatically, so don't add them to Google Calendar too. The hackathon has the Competitions spot in the header until winners day; after that both pages are in the footer, and the home page note goes away.
 
 ---
 

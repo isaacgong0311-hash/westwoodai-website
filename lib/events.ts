@@ -11,6 +11,7 @@ export const EVENT_TYPES: Record<EventType, { label: string; dot: string }> = {
   competition: { label: "Comp Prep", dot: "bg-event-competition" },
   social: { label: "Social", dot: "bg-event-social" },
   deadline: { label: "Deadline", dot: "bg-event-deadline" },
+  hackathon: { label: "Hackathon", dot: "bg-event-hackathon" },
 };
 
 export function isEventType(value: string): value is EventType {

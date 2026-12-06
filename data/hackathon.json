@@ -1,0 +1,73 @@
+{
+  "name": "WarriorHacks 2.0",
+  "theme": "12 Days of AI",
+  "summary": "The club's second hackathon is 12 Days of AI. It runs online over winter break, so you can join from anywhere, and you get 12 days to build something with AI that helps people.",
+  "dates": {
+    "start": "2026-12-26",
+    "lastBuildDay": "2027-01-06",
+    "submissionsClose": "2027-01-10",
+    "winners": "2027-01-11"
+  },
+  "devpost": "https://warriorhacks-2-0.devpost.com/",
+  "discord": null,
+  "eligibility": "High school students and recent graduates, from anywhere in the world.",
+  "final": false,
+  "challenge": "It runs over the holidays, so the theme is giving back: use AI to help with a real problem in your community, county, state, or country. Pick one track for your project.",
+  "tracks": [
+    {
+      "name": "Education",
+      "text": "Help people learn. A study tool, a tutor for a hard subject, or a way to make class material easier to use for students who need it."
+    },
+    {
+      "name": "Environment",
+      "text": "Help your city or the planet. Energy use, recycling, air and water quality, wildlife, or getting ready for floods and heat."
+    },
+    {
+      "name": "Health",
+      "text": "Help people stay healthy. First aid, mental health, accessibility, or making it easier to find care."
+    }
+  ],
+  "sessions": [],
+  "rules": [
+    "Open to high school students and recent graduates, from anywhere.",
+    "Work alone or in a team of up to 4.",
+    "It's free to enter.",
+    "Start building on or after December 26. Planning and forming a team before then is fine.",
+    "Use any AI models, tools, or APIs you like, and list them in your write-up.",
+    "Each project enters one track.",
+    "Submit on Devpost with a short demo video, a write-up, and a link to your code."
+  ],
+  "judging": [
+    { "name": "Impact", "text": "Does it help with a real problem, and could people actually use it?" },
+    { "name": "Use of AI", "text": "Does AI do real work in the project, and is it the right tool for the job?" },
+    { "name": "Execution", "text": "Does it work, and how well is it built?" },
+    { "name": "Presentation", "text": "Do the demo and write-up explain the problem, your idea, and what you learned?" }
+  ],
+  "prizes": [],
+  "judges": [],
+  "lastYearJudges": "Last year's judges came from UT Austin, Bank of America, and ISRO.",
+  "sponsors": [],
+  "faq": [
+    {
+      "question": "Do I have to go to Westwood or be in the club?",
+      "answer": "No. High school students and recent graduates can enter from anywhere."
+    },
+    {
+      "question": "I've never built anything with AI. Can I still enter?",
+      "answer": "Yes. Pick a small problem you care about and build the simplest thing that helps. The club's slides from every meeting are a good place to start.",
+      "link": { "label": "Lessons", "href": "/lessons" }
+    },
+    {
+      "question": "Do I need a team?",
+      "answer": "No. You can work alone or with a team. The Discord is the place to find teammates."
+    },
+    {
+      "question": "Where does it happen?",
+      "answer": "Online. You build wherever you are, ask questions in the Discord, and submit on Devpost."
+    },
+    {
+      "question": "Does it cost anything?",
+      "answer": "No. It's free to enter."
+    }
+  ]
+}

@@ -159,7 +159,8 @@ export async function getLeaderboard(): Promise<Member[] | null> {
     const token = await getServiceAccountToken(SCOPE);
     if (!token) return null;
     const [sheet, events] = await Promise.all([fetchSheet(sheetId, token), getAllEvents()]);
-    const gatheringDays = new Set(events.filter((e) => e.type !== "deadline").flatMap(eventDayKeys));
+    // The hackathon is online over break, so its days don't count as meetings.
+    const gatheringDays = new Set(events.filter((e) => e.type !== "deadline" && e.type !== "hackathon").flatMap(eventDayKeys));
     return scoreLeaderboard(sheet, gatheringDays);
   } catch (err) {
     console.error("[leaderboard] Falling back to data/members.json:", err instanceof Error ? err.message : err);

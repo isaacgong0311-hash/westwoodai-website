@@ -27,6 +27,7 @@ import type {
   PromptChallenge,
   Talk,
 } from "@/lib/types";
+import { hackathonPhase } from "@/lib/hackathon";
 import { yearSlug } from "@/lib/utils";
 
 export const members = membersData as Member[];
@@ -83,14 +84,18 @@ export interface SiteLink {
 }
 
 export function siteLinks(): SiteLink[] {
+  // The hackathon is in the header until winners day, then just in the footer.
+  // It borrows the Competitions spot meanwhile, so the header still fits on a laptop.
+  const hackathonInHeader = hackathonPhase().phase !== "over";
   const links: (SiteLink & { show: boolean })[] = [
     { href: "/", label: "Home", primary: true, show: true },
     { href: "/calendar", label: "Calendar", primary: true, show: true },
     { href: "/lessons", label: "Lessons", primary: true, show: true },
     { href: "/playground", label: "Playground", primary: true, show: true },
     { href: "/events", label: "Events", primary: true, show: true },
+    { href: "/hackathon", label: "Hackathon", primary: hackathonInHeader, show: true },
     { href: "/projects", label: "Projects", primary: true, show: true },
-    { href: "/competitions", label: "Competitions", primary: true, show: competitions.length > 0 },
+    { href: "/competitions", label: "Competitions", primary: !hackathonInHeader, show: competitions.length > 0 },
     // Only linked once live scoring is set up (see README "Leaderboard"); until then the page
     // shows a zero-point preview that would look broken to visitors.
     { href: "/leaderboard", label: "Leaderboard", primary: true, show: leaderboardConfigured },

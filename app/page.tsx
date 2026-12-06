@@ -14,6 +14,7 @@ import type { SiteConfig } from "@/lib/types";
 import JsonLd from "@/components/ui/JsonLd";
 import PhotoMosaic from "@/components/home/PhotoMosaic";
 import ClubNumbers from "@/components/home/ClubNumbers";
+import HackathonNotice from "@/components/home/HackathonNotice";
 import { lessonYears, members, photos } from "@/lib/content";
 import { SITE_URL, LINKS } from "@/lib/site";
 
@@ -40,8 +41,8 @@ const [latest, ...earlier] = [...thisYear.lessons].reverse().slice(0, 4);
 
 export default async function HomePage() {
   const upcoming = await getUpcomingEvents();
-  // The card is for the next time the club meets; deadlines go in the list below it.
-  const cardEvent = upcoming.find((e) => e.type !== "deadline") ?? null;
+  // The card is for the next time the club meets; deadlines and the (online) hackathon go in the list below it.
+  const cardEvent = upcoming.find((e) => e.type !== "deadline" && e.type !== "hackathon") ?? null;
   const rest = upcoming.filter((e) => e !== cardEvent).slice(0, 3);
 
   return (
@@ -61,6 +62,8 @@ export default async function HomePage() {
         }}
       />
       <Hero />
+
+      <HackathonNotice />
 
       <ClubNumbers />
 
