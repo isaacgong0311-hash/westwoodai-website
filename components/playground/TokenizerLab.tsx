@@ -43,7 +43,7 @@ export default function TokenizerLab({ merges, titles, alphabet }: TokenizerLabP
             by gluing together whichever pair of pieces showed up most often, over and over.
           </p>
           <p className="mt-2">
-            Drag the slider to zero to see plain letters, then slide it back and watch pieces like &ldquo;tion&rdquo; and
+            Move the slider to zero to see plain letters, then move it back and watch pieces like &ldquo;tion&rdquo; and
             &ldquo;·neural&rdquo; form. Misspelled words cost more tokens, which is one reason typos confuse models.
           </p>
         </>
@@ -85,7 +85,7 @@ export default function TokenizerLab({ merges, titles, alphabet }: TokenizerLabP
               maxLength={400}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="w-full resize-y rounded-md border border-rule bg-white p-3 text-sm text-ink focus:border-ink focus:outline-none"
+              className="w-full resize-y rounded-md border border-field bg-white p-3 text-sm text-ink"
             />
           </div>
           <div>

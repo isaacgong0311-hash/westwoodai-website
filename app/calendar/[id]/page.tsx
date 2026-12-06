@@ -74,7 +74,7 @@ export default async function EventPage({ params }: Props) {
         </Link>
 
         <p className="font-mono flex items-center gap-2 text-xs text-ink-muted mt-8 mb-2">
-          <TypeDot event={event} className="size-2" />
+          <TypeDot type={event.type} />
           {EVENT_TYPES[event.type].label}
         </p>
         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-ink mb-8">

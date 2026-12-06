@@ -19,7 +19,7 @@ export function LessonLink({ lesson, className = "" }: { lesson: Lesson; classNa
   }
   return (
     <Link href={lesson.href} className={cn("group inline-flex items-baseline gap-2 text-ink", className)}>
-      <span className="font-medium underline decoration-rule decoration-1 underline-offset-[5px] group-hover:text-accent group-hover:decoration-accent">
+      <span className="font-medium underline decoration-field decoration-1 underline-offset-[5px] group-hover:text-accent group-hover:decoration-accent">
         {lesson.title}
       </span>
       <span className="sr-only">, </span>

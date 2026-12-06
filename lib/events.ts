@@ -4,13 +4,17 @@
 import type { ClubEvent, EventType } from "@/lib/types";
 import { CLUB_TZ, dateKey, formatDate, formatShortDate, formatTime, toDate } from "@/lib/utils";
 
-export const EVENT_TYPES: Record<EventType, { label: string; dot: string }> = {
-  meeting: { label: "Meeting", dot: "bg-event-meeting" },
-  speaker: { label: "Guest Speaker", dot: "bg-event-speaker" },
-  workshop: { label: "Workshop", dot: "bg-event-workshop" },
-  competition: { label: "Comp Prep", dot: "bg-event-competition" },
-  social: { label: "Social", dot: "bg-event-social" },
-  deadline: { label: "Deadline", dot: "bg-event-deadline" },
+/**
+ * Each type has a color and a shape, so the calendar never tells types apart
+ * by color alone (WCAG 1.4.1). The shapes are drawn by TypeDot.
+ */
+export const EVENT_TYPES: Record<EventType, { label: string; color: string }> = {
+  meeting: { label: "Meeting", color: "text-event-meeting" },
+  speaker: { label: "Guest Speaker", color: "text-event-speaker" },
+  workshop: { label: "Workshop", color: "text-event-workshop" },
+  competition: { label: "Comp Prep", color: "text-event-competition" },
+  social: { label: "Social", color: "text-event-social" },
+  deadline: { label: "Deadline", color: "text-event-deadline" },
 };
 
 export function isEventType(value: string): value is EventType {

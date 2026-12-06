@@ -22,6 +22,18 @@ export default function Nav({ links }: { links: SiteLink[] }) {
 
   const closeMenu = (event: React.MouseEvent<HTMLAnchorElement>) => event.currentTarget.closest("details")?.removeAttribute("open");
 
+  // The open menu covers the top of the page, so it closes when focus leaves
+  // it (Tab past the last link, or a click elsewhere) and on Escape. Otherwise
+  // a keyboard user could tab onto a link hidden underneath it (WCAG 2.4.11).
+  function closeOnLeave(event: React.FocusEvent<HTMLDetailsElement>) {
+    if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.removeAttribute("open");
+  }
+  function closeOnEscape(event: React.KeyboardEvent<HTMLDetailsElement>) {
+    if (event.key !== "Escape" || !event.currentTarget.open) return;
+    event.currentTarget.removeAttribute("open");
+    event.currentTarget.querySelector("summary")?.focus();
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
@@ -56,7 +68,7 @@ export default function Nav({ links }: { links: SiteLink[] }) {
           </Link>
         </div>
 
-        <details className="group shrink-0 lg:hidden">
+        <details className="group shrink-0 lg:hidden" onBlur={closeOnLeave} onKeyDown={closeOnEscape}>
           <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-full bg-white px-4 text-sm font-medium text-ink shadow-[0_1px_2px_rgb(17_26_51/0.06)] ring-1 ring-inset ring-ink/15 transition-[scale] duration-150 ease-out active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100 [&::-webkit-details-marker]:hidden">
             <span aria-hidden="true" className="grid grid-cols-2 gap-[3px]">
               <span className="h-1.5 w-1.5 bg-copper" />

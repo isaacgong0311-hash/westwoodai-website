@@ -70,7 +70,7 @@ export default function EventsPage() {
           <SectionHeader id="coming-up" title="Coming up" />
           <ol className="grid gap-5">
             {next.map(({ talk: t, event }) => (
-              <li key={t.id} id={t.id} className="scroll-mt-24 rounded-lg bg-white p-6 shadow-card sm:p-8">
+              <li key={t.id} id={t.id} className="rounded-lg bg-white p-6 shadow-card sm:p-8">
                 <p className="font-mono text-xs text-ink-muted">
                   <time dateTime={event.start}>{formatEventWhen(event)}</time> &middot; {event.location}
                 </p>
@@ -101,7 +101,7 @@ export default function EventsPage() {
               <li
                 key={t.id}
                 id={t.id}
-                className={`scroll-mt-24 grid overflow-hidden rounded-lg bg-white shadow-card ${lead ? "md:grid-cols-[1fr_1.1fr] md:grid-rows-[auto_1fr]" : ""}`}
+                className={`grid overflow-hidden rounded-lg bg-white shadow-card ${lead ? "md:grid-cols-[1fr_1.1fr] md:grid-rows-[auto_1fr]" : ""}`}
               >
                 {/* Phones read title, then photo, then the extra shots. On wider
                     screens the text and extra shots share the left column and
@@ -114,7 +114,9 @@ export default function EventsPage() {
                   <p className="mt-1 text-sm text-ink-muted">{speakerLine(t)}</p>
                   {t.slides && (
                     <p className="mt-4 text-sm">
-                      <FileLink href={t.slides.url} format={t.slides.format}>Slides from the talk</FileLink>
+                      <FileLink href={t.slides.url} format={t.slides.format}>
+                        Slides from the talk<span className="sr-only">: {t.title}</span>
+                      </FileLink>
                     </p>
                   )}
                 </div>

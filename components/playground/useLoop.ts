@@ -37,15 +37,6 @@ export function useLoop(running: boolean, tick: (elapsedMs: number) => void, int
   }, [running, intervalMs]);
 }
 
-/** Maps a pointer event on a square SVG to [0, 1] × [0, 1] with y pointing up. */
-export function pointerToUnit(event: React.PointerEvent<SVGSVGElement>): { x: number; y: number } {
-  const rect = event.currentTarget.getBoundingClientRect();
-  return {
-    x: Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)),
-    y: Math.min(1, Math.max(0, 1 - (event.clientY - rect.top) / rect.height)),
-  };
-}
-
 /**
  * Rounds a plotted coordinate. Math.sin/cos can differ in the last digit
  * between Node and the browser, which would make hydration see different

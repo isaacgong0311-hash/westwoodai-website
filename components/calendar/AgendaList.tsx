@@ -36,7 +36,7 @@ export default function AgendaList({ events, muted = false, groupByMonth = true 
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-mono flex items-center gap-2 text-xs text-ink-muted mb-1">
-                  <TypeDot event={event} />
+                  <TypeDot type={event.type} />
                   {EVENT_TYPES[event.type].label}
                 </p>
                 <p className={cn("text-sm font-medium group-hover:text-accent", muted ? "text-ink-muted" : "text-ink")}>

@@ -59,7 +59,10 @@ export default function LeaderboardTable({ members, preview = false }: Leaderboa
         <table className="w-full border-collapse border-t-2 border-ink">
           <thead>
             <tr className="border-b border-rule">
-              <th scope="col" className={`${th} w-10 text-left`}>#</th>
+              <th scope="col" className={`${th} w-10 text-left`}>
+                <span aria-hidden="true">#</span>
+                <span className="sr-only">Rank</span>
+              </th>
               <th scope="col" className={`${th} text-left`}>Member</th>
               {(["attendance", "projects", "competitions", "points"] as const).map((key) => (
                 <th key={key} scope="col" aria-sort={sortBy === key ? "descending" : "none"} className={`${th} text-right`}>

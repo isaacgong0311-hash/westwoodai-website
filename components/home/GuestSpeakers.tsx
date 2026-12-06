@@ -9,7 +9,7 @@ const others = talks.filter((t) => !featured.includes(t));
 
 export default function GuestSpeakers() {
   return (
-    <section id="speakers" aria-labelledby="speakers-title" className="scroll-mt-24">
+    <section id="speakers" aria-labelledby="speakers-title">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id="speakers-title" className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
           Who&apos;s come to talk

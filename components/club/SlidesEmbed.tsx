@@ -82,7 +82,7 @@ export default function SlidesEmbed({ url, title, className = "" }: SlidesEmbedP
             <button
               type="button"
               onClick={() => setLive(true)}
-              className="group/slides absolute inset-0 flex items-end p-4 focus-visible:outline-offset-[-6px] sm:p-5"
+              className="group/slides inset-focus absolute inset-0 flex items-end p-4 sm:p-5"
             >
               <span className={buttonClass("primary", "md", "group-hover/slides:bg-ink-soft group-active/slides:scale-[0.97] motion-reduce:group-active/slides:scale-100")}>
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-current">
