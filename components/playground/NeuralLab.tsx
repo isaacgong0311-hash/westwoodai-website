@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import LabFrame, { ControlGroup, LabButton, Sparkline } from "@/components/playground/LabFrame";
-import { pointerToUnit, px, useLoop } from "@/components/playground/useLoop";
+import PlotPad, { PlotHint, type UnitPoint } from "@/components/playground/PlotPad";
+import { px, useLoop } from "@/components/playground/useLoop";
 import {
   classificationPoints,
   createNetwork,
@@ -120,6 +121,15 @@ export default function NeuralLab() {
     setHistory((h) => [...h, evaluate(next, points).loss].slice(-200));
   });
 
+  function addPoint(u: UnitPoint) {
+    setPoints([...points, { x: u.x * 2 - 1, y: u.y * 2 - 1, label: brush }]);
+  }
+
+  // The colored background is the network's guess at every spot. Screen
+  // readers get the point counts here and the accuracy in the readout.
+  const circles = points.filter((p) => p.label === 1).length;
+  const plotLabel = `${circles} circles and ${points.length - circles} squares, over the network's decision regions.`;
+
   function reset(nextHidden = hidden) {
     setRunning(false);
     setNet(createNetwork(nextHidden));
@@ -137,33 +147,27 @@ export default function NeuralLab() {
         <p>
           A real neural network, trained by backpropagation right here in your browser. The background shows what it currently believes:
           blue where it predicts circles, rust where it predicts squares, pale where it isn&apos;t sure. A straight line can&apos;t separate
-          the circle or XOR data, so watch how the hidden neurons bend the boundary. Tap the plot to add a point.
+          the circle or XOR data, so watch how the hidden neurons bend the boundary.
         </p>
       }
       plot={
-        <div className="relative aspect-square w-full max-w-[34rem] overflow-hidden rounded-md border border-rule bg-white">
-          <canvas ref={canvasRef} width={GRID} height={GRID} className="absolute inset-0 size-full [image-rendering:auto]" aria-hidden="true" />
-          <svg
-            viewBox="0 0 100 100"
-            className="absolute inset-0 size-full cursor-crosshair touch-none"
-            role="img"
-            aria-label={`${points.length} labeled points and the network's decision regions.`}
-            onPointerDown={(e) => {
-              const u = pointerToUnit(e);
-              setPoints([...points, { x: u.x * 2 - 1, y: u.y * 2 - 1, label: brush }]);
-            }}
-          >
-            {points.map((p, i) => {
-              const cx = px((p.x + 1) * 50);
-              const cy = px((1 - p.y) * 50);
-              return p.label === 1 ? (
-                <circle key={i} cx={cx} cy={cy} r="1.5" fill="var(--color-event-workshop)" stroke="var(--color-white)" strokeWidth=".5" />
-              ) : (
-                <rect key={i} x={px(cx - 1.3)} y={px(cy - 1.3)} width="2.6" height="2.6" fill="var(--color-event-meeting)" stroke="var(--color-white)" strokeWidth=".5" />
-              );
-            })}
-          </svg>
-        </div>
+        <>
+          <div className="relative aspect-square w-full max-w-[34rem] overflow-hidden rounded-md border border-rule bg-white">
+            <canvas ref={canvasRef} width={GRID} height={GRID} className="absolute inset-0 size-full [image-rendering:auto]" aria-hidden="true" />
+            <PlotPad label={plotLabel} onAdd={addPoint}>
+              {points.map((p, i) => {
+                const cx = px((p.x + 1) * 50);
+                const cy = px((1 - p.y) * 50);
+                return p.label === 1 ? (
+                  <circle key={i} cx={cx} cy={cy} r="1.5" fill="var(--color-event-workshop)" stroke="var(--color-white)" strokeWidth=".5" />
+                ) : (
+                  <rect key={i} x={px(cx - 1.3)} y={px(cy - 1.3)} width="2.6" height="2.6" fill="var(--color-event-meeting)" stroke="var(--color-white)" strokeWidth=".5" />
+                );
+              })}
+            </PlotPad>
+          </div>
+          <PlotHint />
+        </>
       }
       stats={[
         { label: "Epoch", value: String(epoch) },
@@ -214,9 +218,9 @@ export default function NeuralLab() {
             ))}
           </ControlGroup>
           <ControlGroup label="New points are">
-            <LabButton pressed={brush === 1} onClick={() => setBrush(1)}>● Circles</LabButton>
-            <LabButton pressed={brush === 0} onClick={() => setBrush(0)}>■ Squares</LabButton>
-            <LabButton onClick={() => setPoints([...points, { x: Math.random() * 1.8 - 0.9, y: Math.random() * 1.8 - 0.9, label: brush }])}>
+            <LabButton pressed={brush === 1} onClick={() => setBrush(1)}><span aria-hidden="true">●</span> Circles</LabButton>
+            <LabButton pressed={brush === 0} onClick={() => setBrush(0)}><span aria-hidden="true">■</span> Squares</LabButton>
+            <LabButton onClick={() => addPoint({ x: 0.05 + Math.random() * 0.9, y: 0.05 + Math.random() * 0.9 })}>
               Add one at random
             </LabButton>
           </ControlGroup>
@@ -225,6 +229,7 @@ export default function NeuralLab() {
         </>
       }
       lesson={{ label: "Lesson: neural networks and perceptrons", href: "/lessons#year-2024-25" }}
+      running={running}
     />
   );
 }

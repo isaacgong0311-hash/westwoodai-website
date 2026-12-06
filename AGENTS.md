@@ -33,5 +33,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
   - `/join` embeds the Google interest form (`INTEREST_FORM_EMBED` in `lib/site.ts`) next to a plain link to it, and links the parent consent form (`LINKS.consentForm`, required by Texas for school clubs). Every "Join the club" button goes to `/join`. `/events` links the guest speaker form (`LINKS.speakerForm`).
   - `components/club/SlidesEmbed.tsx` shows the latest deck on the home and Lessons pages, every deck on its own page (`app/lessons/[year]/[n]`, addresses from `href` set in `lib/content.ts`), and the deck on a calendar event page when the event has a `slides:` line. It starts as the first slide (Drive's thumbnail, resized by `next/image`; the pattern is in `next.config.ts`) and loads Google's viewer only when someone clicks, so no Google cookies are set until then.
   - `components/club/DiscordCard.tsx` shows live member and online counts from Discord's public invite API (`lib/discord.ts`, `DISCORD_INVITE`), refreshed hourly, and falls back to a plain invite.
+- Accessibility (WCAG 2.2 AA, which covers the ADA's WCAG 2.1 AA; claims live on `/accessibility`, keep them true):
+  - Never remove focus outlines (`outline-none`); things that fill a clipped box use `.inset-focus`. `html` has `scroll-padding-top` so the sticky header never covers focus.
+  - Text fields use `border-field` (3:1), not `border-rule`, and have a visible `<label>`.
+  - Nothing by color alone: event types use `TypeDot` shapes, links are underlined.
+  - Playground plots use `PlotPad` (click on release, arrow keys and Enter, announced). Lab stats are announced through LabFrame's settled `aria-live` text, never a live region that changes every frame.
+  - Targets are at least 24px or spaced apart. Re-run axe and a keyboard pass in both schemes after UI changes.
 - Copy rules: plain sentences, no slogans, no em dashes in prose. Page titles are just the page name; `app/layout.tsx` adds " | Westwood AI Club".
 - Lessons, events, officers, and FAQ live in `data/lessons.json`, `data/special-events.json`, `data/officers.json`, and `data/faq.json` (see README "How to edit content"). The Playground math is `lib/ml.ts`; keep any data rendered on the server seeded so hydration matches.

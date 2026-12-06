@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import LabFrame, { ControlGroup, LabButton, Sparkline } from "@/components/playground/LabFrame";
-import { pointerToUnit, px, useLoop } from "@/components/playground/useLoop";
+import PlotPad, { PlotHint } from "@/components/playground/PlotPad";
+import { px, useLoop } from "@/components/playground/useLoop";
 import { gradientStep, linePoints, mse, type Line, type Point } from "@/lib/ml";
 
 // A deliberately bad first guess, so there's something to watch.
@@ -73,28 +74,28 @@ export default function RegressionLab() {
         <p>
           The model guesses <span className="font-mono text-ink">y = m·x + b</span>. Each step measures how wrong it is (the dashed
           lines), then nudges <span className="font-mono text-ink">m</span> and <span className="font-mono text-ink">b</span>{" "}downhill.
-          Tap the plot to add your own points, and try a learning rate that&apos;s too big.
+          Add your own points, and try a learning rate that&apos;s too big.
         </p>
       }
       plot={
-        <div className="graph-paper relative aspect-square w-full max-w-[34rem] overflow-hidden rounded-md border border-rule bg-white">
-          <svg
-            viewBox="0 0 100 100"
-            className="absolute inset-0 size-full cursor-crosshair touch-none"
-            role="img"
-            aria-label={`Scatter plot of ${points.length} points with the current fitted line.`}
-            onPointerDown={(e) => addPoint(pointerToUnit(e))}
-          >
-            {drawable &&
-              points.map((p, i) => (
-                <line key={`r${i}`} x1={px(p.x * 100)} y1={px((1 - p.y) * 100)} x2={px(p.x * 100)} y2={px((1 - (line.m * p.x + line.b)) * 100)} stroke="var(--color-accent-warm)" strokeOpacity=".55" strokeWidth=".5" strokeDasharray="1.4 1" />
+        <>
+          <div className="graph-paper relative aspect-square w-full max-w-[34rem] overflow-hidden rounded-md border border-rule bg-white">
+            <PlotPad
+              label={`Scatter plot of ${points.length} points with the current fitted line.`}
+              onAdd={addPoint}
+            >
+              {drawable &&
+                points.map((p, i) => (
+                  <line key={`r${i}`} x1={px(p.x * 100)} y1={px((1 - p.y) * 100)} x2={px(p.x * 100)} y2={px((1 - (line.m * p.x + line.b)) * 100)} stroke="var(--color-accent-warm)" strokeOpacity=".55" strokeWidth=".5" strokeDasharray="1.4 1" />
+                ))}
+              {drawable && <line x1={0} y1={px((1 - y0) * 100)} x2={100} y2={px((1 - y1) * 100)} stroke="var(--color-accent)" strokeWidth="1.4" strokeLinecap="round" />}
+              {points.map((p, i) => (
+                <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.7" fill="var(--color-ink)" stroke="var(--color-white)" strokeWidth=".5" />
               ))}
-            {drawable && <line x1={0} y1={px((1 - y0) * 100)} x2={100} y2={px((1 - y1) * 100)} stroke="var(--color-accent)" strokeWidth="1.4" strokeLinecap="round" />}
-            {points.map((p, i) => (
-              <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.7" fill="var(--color-ink)" stroke="var(--color-white)" strokeWidth=".5" />
-            ))}
-          </svg>
-        </div>
+            </PlotPad>
+          </div>
+          <PlotHint />
+        </>
       }
       stats={[
         { label: "Step", value: String(step) },
@@ -135,6 +136,7 @@ export default function RegressionLab() {
         </>
       }
       lesson={{ label: "Lesson: linear regression and loss", href: "/lessons#year-2025-26" }}
+      running={running}
     />
   );
 }

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import LabFrame, { ControlGroup, LabButton } from "@/components/playground/LabFrame";
-import { pointerToUnit, px, useLoop } from "@/components/playground/useLoop";
+import PlotPad, { PlotHint, type UnitPoint } from "@/components/playground/PlotPad";
+import { px, useLoop } from "@/components/playground/useLoop";
 import { assign, blobPoints, inertia, moveCenters, pickCenters, seededRandom, type Point } from "@/lib/ml";
 
 // The event colors from app/globals.css, so clusters follow light or dark mode.
@@ -50,7 +51,18 @@ export default function KMeansLab() {
     setRound(0);
   }
 
+  function addPoint(p: UnitPoint) {
+    setPoints([...points, p]);
+    if (assignment) setPhase("assign");
+  }
+
   const spread = assignment ? inertia(points, assignment, centers) : null;
+  // Cluster membership is shown by color and by the lines to each center;
+  // screen readers get the size of each cluster instead.
+  const sizes = assignment ? centers.map((_, c) => assignment.filter((a) => a === c).length) : null;
+  const plotLabel = `${points.length} points and ${centers.length} cluster centers. ${
+    sizes ? `Points per cluster: ${sizes.join(", ")}.` : "Points aren't assigned to clusters yet."
+  }`;
   const nextAction = phase === "assign" ? "Assign points" : phase === "update" ? "Move centers" : "Converged";
 
   return (
@@ -67,33 +79,27 @@ export default function KMeansLab() {
         </p>
       }
       plot={
-        <div className="graph-paper relative aspect-square w-full max-w-[34rem] overflow-hidden rounded-md border border-rule bg-white">
-          <svg
-            viewBox="0 0 100 100"
-            className="absolute inset-0 size-full cursor-crosshair touch-none"
-            role="img"
-            aria-label={`${points.length} points and ${centers.length} cluster centers.`}
-            onPointerDown={(e) => {
-              setPoints([...points, pointerToUnit(e)]);
-              if (assignment) setPhase("assign");
-            }}
-          >
-            {assignment &&
-              points.map((p, i) =>
-                centers[assignment[i]] ? (
-                  <line key={`l${i}`} x1={px(p.x * 100)} y1={px((1 - p.y) * 100)} x2={px(centers[assignment[i]].x * 100)} y2={px((1 - centers[assignment[i]].y) * 100)} stroke={COLORS[assignment[i]]} strokeOpacity=".18" strokeWidth=".4" />
-                ) : null,
-              )}
-            {points.map((p, i) => (
-              <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.5" fill={assignment?.[i] !== undefined ? COLORS[assignment[i]] : "#8a94a8"} stroke="var(--color-white)" strokeWidth=".4" />
-            ))}
-            {centers.map((c, i) => (
-              <g key={`c${i}`} transform={`translate(${px(c.x * 100)} ${px((1 - c.y) * 100)})`} style={{ transition: "transform 450ms cubic-bezier(.2,.8,.2,1)" }}>
-                <rect x="-3" y="-3" width="6" height="6" rx="1" transform="rotate(45)" fill={COLORS[i]} stroke="var(--color-white)" strokeWidth="1" />
-              </g>
-            ))}
-          </svg>
-        </div>
+        <>
+          <div className="graph-paper relative aspect-square w-full max-w-[34rem] overflow-hidden rounded-md border border-rule bg-white">
+            <PlotPad label={plotLabel} onAdd={addPoint}>
+              {assignment &&
+                points.map((p, i) =>
+                  centers[assignment[i]] ? (
+                    <line key={`l${i}`} x1={px(p.x * 100)} y1={px((1 - p.y) * 100)} x2={px(centers[assignment[i]].x * 100)} y2={px((1 - centers[assignment[i]].y) * 100)} stroke={COLORS[assignment[i]]} strokeOpacity=".18" strokeWidth=".4" />
+                  ) : null,
+                )}
+              {points.map((p, i) => (
+                <circle key={i} cx={px(p.x * 100)} cy={px((1 - p.y) * 100)} r="1.5" fill={assignment?.[i] !== undefined ? COLORS[assignment[i]] : "var(--color-ink-muted)"} stroke="var(--color-white)" strokeWidth=".4" />
+              ))}
+              {centers.map((c, i) => (
+                <g key={`c${i}`} transform={`translate(${px(c.x * 100)} ${px((1 - c.y) * 100)})`} style={{ transition: "transform 450ms cubic-bezier(.2,.8,.2,1)" }}>
+                  <rect x="-3" y="-3" width="6" height="6" rx="1" transform="rotate(45)" fill={COLORS[i]} stroke="var(--color-white)" strokeWidth="1" />
+                </g>
+              ))}
+            </PlotPad>
+          </div>
+          <PlotHint />
+        </>
       }
       stats={[
         { label: "Round", value: String(round) },
@@ -135,10 +141,7 @@ export default function KMeansLab() {
             </LabButton>
             <LabButton onClick={() => restart()}>Restart from random centers</LabButton>
             <LabButton
-              onClick={() => {
-                setPoints([...points, { x: 0.05 + Math.random() * 0.9, y: 0.05 + Math.random() * 0.9 }]);
-                if (assignment) setPhase("assign");
-              }}
+              onClick={() => addPoint({ x: 0.05 + Math.random() * 0.9, y: 0.05 + Math.random() * 0.9 })}
             >
               Add a random point
             </LabButton>
@@ -149,6 +152,7 @@ export default function KMeansLab() {
         </>
       }
       lesson={{ label: "Lesson: supervised vs. unsupervised learning", href: "/lessons#current-year" }}
+      running={running}
     />
   );
 }

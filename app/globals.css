@@ -15,6 +15,9 @@
   --color-ink-soft: #1f2b4d;
   --color-ink-muted: #536179;
   --color-rule: #dbe2ec;
+  /* Borders of text fields: at least 3:1 against white and paper, so people
+     can see where to type (WCAG 1.4.11). Rules stay light; fields don't. */
+  --color-field: #808ba0;
   --color-accent: #a3501d;
   --color-accent-warm: #a84d25;
   --color-night: #111a33;
@@ -75,6 +78,7 @@
     --color-ink-soft: #cfd6e4;
     --color-ink-muted: #a7b0c4;
     --color-rule: #2a3550;
+    --color-field: #6b7894;
     --color-accent: #f2a06e;
     --color-accent-warm: #f0a37a;
     --color-copper: #f2a06e;
@@ -115,6 +119,7 @@
     --color-ink: #111a33;
     --color-ink-muted: #536179;
     --color-rule: #dbe2ec;
+    --color-field: #808ba0;
     --color-accent: #a3501d;
     --color-copper: #e0864f;
     --color-copper-deep: #a3501d;
@@ -123,6 +128,13 @@
 }
 
 * { box-sizing: border-box; }
+
+/* The header sticks to the top, so anything scrolled into view (by Tab, a
+   skip link, or a #link) stops below it instead of hiding under it
+   (WCAG 2.4.11). */
+html {
+  scroll-padding-top: 5.5rem;
+}
 
 body {
   min-height: 100vh;
@@ -139,6 +151,9 @@ body {
 h1, h2, h3, .font-display {
   font-family: var(--font-display);
   text-wrap: balance;
+  /* A word only breaks if it's wider than the whole line, which happens on a
+     small phone with extra letter spacing (WCAG 1.4.12), never normally. */
+  overflow-wrap: break-word;
 }
 
 /* Calmer headings: a semibold weight and close to normal width. These sit
@@ -163,6 +178,12 @@ h3 {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* For things that fill a box with rounded, clipped corners (the slide
+   viewer, the Playground plots): the ring goes just inside, so it isn't cut off. */
+.inset-focus:focus-visible {
+  outline-offset: -4px;
 }
 
 .bg-night :focus-visible {
@@ -220,6 +241,13 @@ h3 {
   @media screen and (prefers-color-scheme: dark) {
     filter: saturate(0.9) contrast(1.04) brightness(0.92);
   }
+}
+
+/* Email addresses are one long word. Let them wrap anywhere, so a phone
+   with large text or wider letter spacing never scrolls sideways (WCAG
+   1.4.10 and 1.4.12). */
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
 }
 
 /* Faint graph-paper texture for the few places that get one. */

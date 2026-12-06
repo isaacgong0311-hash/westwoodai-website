@@ -67,14 +67,16 @@ export default function LessonArchive({ years }: { years: LessonYear[] }) {
 
         {hydrated && (
           <>
-            <label htmlFor="lesson-search" className="sr-only">Search lessons and notebooks</label>
+            <label htmlFor="lesson-search" className="mb-2 block text-sm text-ink-muted">
+              Search lessons and notebooks
+            </label>
             <input
               id="lesson-search"
               type="search"
               value={rawQuery}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by topic, like neural, titanic, or ethics"
-              className="h-11 w-full rounded-full border border-rule bg-white px-5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+              placeholder="Try neural, titanic, or ethics"
+              className="h-11 w-full rounded-full border border-field bg-white px-5 text-sm text-ink placeholder:text-ink-muted"
             />
 
             <div role="group" aria-label="Filter by topic" className="mt-3 flex flex-wrap gap-1.5">
@@ -112,7 +114,7 @@ export default function LessonArchive({ years }: { years: LessonYear[] }) {
       ) : (
         <div className="space-y-12">
           {filtered.map((y) => (
-            <section key={y.year} id={yearId(y.year)} aria-labelledby={`${yearId(y.year)}-title`} className="scroll-mt-24">
+            <section key={y.year} id={yearId(y.year)} aria-labelledby={`${yearId(y.year)}-title`}>
               <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/80 pb-3">
                 <h3 id={`${yearId(y.year)}-title`} className="text-2xl font-bold tracking-tight text-ink">{y.year}</h3>
                 <span className="font-mono text-xs text-ink-muted">
