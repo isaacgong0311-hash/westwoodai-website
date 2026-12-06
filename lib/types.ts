@@ -31,7 +31,8 @@ export type EventType =
   | "workshop"
   | "competition"
   | "social"
-  | "deadline";
+  | "deadline"
+  | "hackathon";
 
 /**
  * One event from the club's Google Calendar (see lib/calendar.ts), normalized.
@@ -166,6 +167,49 @@ export interface OutreachEvent {
   title: string;
   description: string;
   files?: { label: string; url: string; format: FileFormat }[];
+}
+
+/** A workshop, livestream, or office hours during the hackathon. */
+export interface HackathonSession {
+  date: string;
+  title: string;
+  text?: string;
+  /** Start and end in club time ("19:00"). Without it, the session is listed for the whole day. */
+  time?: { start: string; end: string };
+  /** Where it happens, like "Discord" or a Zoom or YouTube link. */
+  where?: string;
+}
+
+/** The club's online hackathon (data/hackathon.json). */
+export interface Hackathon {
+  name: string;
+  theme: string;
+  summary: string;
+  dates: {
+    /** Day 1 of building. */
+    start: string;
+    /** The last of the building days. */
+    lastBuildDay: string;
+    /** The end of the grace period: the last day to submit. */
+    submissionsClose: string;
+    winners: string;
+  };
+  devpost: string;
+  /** The Discord invite (discord.gg/...), or null until there is one. */
+  discord: string | null;
+  eligibility: string;
+  /** False while the officers are still settling the tracks, rules, and judging; the page says so. */
+  final: boolean;
+  challenge: string;
+  tracks: { name: string; text: string }[];
+  sessions: HackathonSession[];
+  rules: string[];
+  judging: { name: string; text: string }[];
+  prizes: { place: string; prize: string }[];
+  judges: { name: string; role: string }[];
+  lastYearJudges?: string;
+  sponsors: { name: string; url?: string }[];
+  faq: FaqItem[];
 }
 
 export interface OfficerTeam {

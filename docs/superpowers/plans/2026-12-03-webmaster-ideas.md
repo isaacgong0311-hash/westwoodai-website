@@ -21,6 +21,11 @@ A running list of things the webmaster can build or set up for the Westwood AI C
   - `/join` has the interest form right on the page, next to what happens after you sign up. Every "Join the club" button goes there.
   - The home and Lessons pages show the latest meeting's slides. It's the first slide until you click, then Google's viewer, so visitors get no Google cookies unless they ask for the deck.
   - A Discord card with the live member and online counts sits on `/join` and at the bottom of every page.
+- [x] **Hackathon page** (`/hackathon`, December 6): WarriorHacks 2.0, "12 Days of AI", online December 26 to January 11.
+  - Everything comes from `data/hackathon.json`: dates, tracks, rules, judging, prizes, judges, sponsors, FAQ, and workshops.
+  - It shows where things stand ("Starts in 20 days", "Day 3 of 12", "Grace period") and a strip of the 12 building days, all worked out on the server.
+  - The dates go on the Calendar, and the home page has a note about it until winners day.
+  - Still needed from the officers: the hackathon Discord invite, final tracks and rules (then set `final` to `true`), prizes, judges, and sponsors.
 
 ## Ready to build (no accounts or money needed)
 
@@ -57,7 +62,6 @@ A running list of things the webmaster can build or set up for the Westwood AI C
 - **Meeting check-in:**
   - `data/config.json` already has a `checkinUrl` slot, and the next-meeting card shows a "Check in" button on meeting days.
   - It needs the officers' check-in form.
-- **Hackathon page:** once there's a date and a room.
 
 ## Needs content from officers or members
 

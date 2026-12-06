@@ -1,5 +1,6 @@
 // Reads the club's public Google Calendar (plus competition deadlines from
-// data/competitions.json, so they show up without double entry). Officers edit events in Google
+// data/competitions.json and the hackathon's dates from data/hackathon.json,
+// so they show up without double entry). Officers edit events in Google
 // Calendar; the site picks changes up within 15 minutes. See README
 // "Events & meetings" for the description conventions parsed below.
 //
@@ -16,6 +17,7 @@ import configData from "@/data/config.json";
 import { competitions, speakerLine, talks, upcomingTalks } from "@/lib/content";
 import type { ClubEvent, SiteConfig, Talk } from "@/lib/types";
 import { isEventType, isPast } from "@/lib/events";
+import { hackathonEvents } from "@/lib/hackathon";
 import { eventsFromIcs, type GoogleEvent } from "@/lib/ics";
 import { CLUB_CALENDAR_ID } from "@/lib/site";
 import { clubTime, dateKey } from "@/lib/utils";
@@ -157,7 +159,7 @@ function sortKey(e: ClubEvent): number {
   return e.allDay ? Date.parse(`${e.start}T05:00:00Z`) : Date.parse(e.start);
 }
 
-/** Every event this season (calendar, guest talks with a time, and competition deadlines), oldest first. */
+/** Every event this season (calendar, guest talks with a time, competition deadlines, and the hackathon), oldest first. */
 export async function getAllEvents(): Promise<ClubEvent[]> {
   const calendar = await fetchCalendarEvents();
   const { timeMin, timeMax } = seasonWindow();
@@ -166,7 +168,8 @@ export async function getAllEvents(): Promise<ClubEvent[]> {
   const talkEvents = [...upcomingTalks, ...talks]
     .map(talkEvent)
     .filter((t): t is ClubEvent => t !== null && inSeason(t) && !calendar.some((e) => !e.allDay && overlaps(e, t)));
-  const events = [...calendar, ...talkEvents, ...competitionDeadlines()];
+  const hackathon = hackathonEvents().filter(inSeason);
+  const events = [...calendar, ...talkEvents, ...competitionDeadlines(), ...hackathon];
   return events.sort((a, b) => sortKey(a) - sortKey(b));
 }
 

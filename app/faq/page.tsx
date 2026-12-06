@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import Button from "@/components/ui/Button";
 import { faq } from "@/lib/content";
-import NewTabNote from "@/components/ui/NewTabNote";
+import FaqList from "@/components/ui/FaqList";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -18,42 +18,7 @@ export default function FaqPage() {
         description="The short answer to most of these: yes, you can join, and no, you don't need to know how to code yet."
       />
       <div className="grid gap-10 lg:grid-cols-[1fr_18rem]">
-        {/* <details> opens and closes without any JavaScript, and screen readers announce it as expandable. */}
-        <div className="space-y-3">
-          {faq.map((item, i) => (
-            <details
-              key={item.question}
-              open={i === 0}
-              className="group rounded-lg bg-white shadow-card"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-lg font-semibold tracking-tight text-ink [&::-webkit-details-marker]:hidden">
-                <span className="font-display">{item.question}</span>
-                <span
-                  aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-paper text-xl leading-none text-ink transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <div className="px-5 pb-5 text-[15px] leading-relaxed text-ink-muted">
-                {item.answer}
-                {item.link && (
-                  <>
-                    {" "}
-                    <a
-                      href={item.link.href}
-                      {...(item.link.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                      className="link"
-                    >
-                      {item.link.label}
-                      {item.link.href.startsWith("http") && <NewTabNote />}
-                    </a>
-                  </>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
+        <FaqList items={faq} />
         <aside className="self-start rounded-lg bg-white p-6 shadow-card lg:sticky lg:top-24">
           <h2 className="text-xl font-bold tracking-tight text-ink">Ready to come to one?</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink">
