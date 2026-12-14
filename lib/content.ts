@@ -4,6 +4,7 @@
 // don't 404 — it just shows its empty state).
 import competitionsData from "@/data/competitions.json";
 import faqData from "@/data/faq.json";
+import hackathonData from "@/data/hackathon.json";
 import lessonsData from "@/data/lessons.json";
 import membersData from "@/data/members.json";
 import newsData from "@/data/news.json";
@@ -16,6 +17,7 @@ import studentProjectsData from "@/data/student-projects.json";
 import type {
   Competition,
   FaqItem,
+  Hackathon,
   LessonYear,
   PathStep,
   Member,
@@ -27,11 +29,37 @@ import type {
   PromptChallenge,
   Talk,
 } from "@/lib/types";
-import { yearSlug } from "@/lib/utils";
+import { dateKey, yearSlug } from "@/lib/utils";
 
 export const members = membersData as Member[];
 export const projects = projectsData as Project[];
-export const competitions = competitionsData as Competition[];
+/** The club's own hackathon (data/hackathon.json), or null between hackathons. */
+export const hackathon = (hackathonData.current as Hackathon | null) ?? null;
+/**
+ * competitions.json, with the club's hackathon listed first. Its entry is built
+ * from hackathon.json so the deadline is only written down once; it reaches the
+ * calendar the same way as every other competition deadline.
+ */
+export const competitions: Competition[] = [
+  ...(hackathon
+    ? [
+        {
+          id: hackathon.id,
+          name: hackathon.name,
+          organizer: "Westwood AI Club",
+          type: "internal",
+          deadline: dateKey(new Date(hackathon.submissionsDue)),
+          difficulty: "beginner",
+          status: "open",
+          description:
+            "Our own winter-break hackathon, held online. Build software that uses AI to help with an everyday problem, alone or with a team. Open to students 13 and up. Submissions are due at 11:45 PM Central time.",
+          link: hackathon.devpost,
+          page: "/hackathon",
+        } satisfies Competition,
+      ]
+    : []),
+  ...(competitionsData as Competition[]),
+];
 export const news = newsData as NewsItem[];
 export const promptChallenge = (promptData.current as PromptChallenge | null) ?? null;
 // Every deck gets a page on the site (app/lessons/[year]/[n]) with the slide
@@ -91,6 +119,8 @@ export function siteLinks(): SiteLink[] {
     { href: "/events", label: "Events", primary: true, show: true },
     { href: "/projects", label: "Projects", primary: true, show: true },
     { href: "/competitions", label: "Competitions", primary: true, show: competitions.length > 0 },
+    // Footer only: the header has no room for a ninth link. The homepage and Competitions point to it.
+    { href: "/hackathon", label: "Hackathon", primary: false, show: hackathon !== null },
     // Only linked once live scoring is set up (see README "Leaderboard"); until then the page
     // shows a zero-point preview that would look broken to visitors.
     { href: "/leaderboard", label: "Leaderboard", primary: true, show: leaderboardConfigured },

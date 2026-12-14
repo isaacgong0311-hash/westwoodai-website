@@ -57,7 +57,7 @@ A running list of things the webmaster can build or set up for the Westwood AI C
 - **Meeting check-in:**
   - `data/config.json` already has a `checkinUrl` slot, and the next-meeting card shows a "Check in" button on meeting days.
   - It needs the officers' check-in form.
-- **Hackathon page:** once there's a date and a room.
+- **Hackathon page:** built in December 2026 for 12 Days of AI (`/hackathon`, from `data/hackathon.json`).
 
 ## Needs content from officers or members
 

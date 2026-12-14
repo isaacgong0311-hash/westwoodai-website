@@ -3,6 +3,7 @@ import Hero from "@/components/home/Hero";
 import NextMeetingCard from "@/components/home/NextMeetingCard";
 import GuestSpeakers from "@/components/home/GuestSpeakers";
 import StartHere from "@/components/home/StartHere";
+import HackathonFeature from "@/components/home/HackathonFeature";
 import MeetingFlow from "@/components/home/MeetingFlow";
 import OfficerCards from "@/components/home/OfficerCards";
 import AgendaList from "@/components/calendar/AgendaList";
@@ -61,6 +62,8 @@ export default async function HomePage() {
         }}
       />
       <Hero />
+
+      <HackathonFeature />
 
       <ClubNumbers />
 
