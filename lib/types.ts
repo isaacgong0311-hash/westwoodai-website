@@ -69,7 +69,28 @@ export interface Competition {
   status: "open" | "forming" | "closed" | "upcoming";
   description: string;
   link?: string;
+  /** A page about it on this site, e.g. "/hackathon". "Details" links there instead of to `link`. */
+  page?: string;
   participants?: string[];
+}
+
+/** The club's own hackathon, from data/hackathon.json. Times are ISO with Austin's offset. */
+export interface Hackathon {
+  id: string;
+  name: string;
+  summary: string;
+  devpost: string;
+  discord: string;
+  submissionsOpen: string;
+  submissionsDue: string;
+  judging: { start: string; end: string };
+  winnersAnnounced: string;
+  categories: { name: string; topics: string; question: string }[];
+  build: { title: string; text: string }[];
+  criteria: { name: string; weight: number; question: string }[];
+  prizes: { group: string; places: string[] }[];
+  prizeNote: string;
+  rules: string[];
 }
 
 export interface NewsItem {

@@ -208,6 +208,21 @@ Each competition's `deadline` also shows up on the Calendar automatically, so do
 
 ---
 
+### The club's hackathon — `data/hackathon.json`
+
+`/hackathon` is built from `"current"` in this file: the summary, the Devpost and Discord links, the schedule, categories, judging criteria, prizes, and a short list of rules. Copy them from the Devpost page, which is the official version. Times are ISO with Austin's offset (`-06:00` in winter, `-05:00` in summer).
+
+From that one file, the site also:
+
+- lists the hackathon first on `/competitions`, with its submission deadline (so don't add it to `competitions.json` too),
+- puts its first day, deadline, and winners day on the Calendar,
+- shows it on the homepage until two weeks after the winners are announced,
+- links it in the footer.
+
+Set `"current": null` between hackathons. The page then says there's no hackathon right now, and everything above disappears.
+
+---
+
 ### News digest — `data/news.json`
 
 ```json

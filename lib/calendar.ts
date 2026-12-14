@@ -13,12 +13,12 @@
 // bad key, calendar not public) logs and returns no events. Pages fall back
 // to empty states instead of failing the build.
 import configData from "@/data/config.json";
-import { competitions, speakerLine, talks, upcomingTalks } from "@/lib/content";
+import { competitions, hackathon, speakerLine, talks, upcomingTalks } from "@/lib/content";
 import type { ClubEvent, SiteConfig, Talk } from "@/lib/types";
 import { isEventType, isPast } from "@/lib/events";
 import { eventsFromIcs, type GoogleEvent } from "@/lib/ics";
 import { CLUB_CALENDAR_ID } from "@/lib/site";
-import { clubTime, dateKey } from "@/lib/utils";
+import { clubTime, dateKey, formatTime } from "@/lib/utils";
 
 const API = "https://www.googleapis.com/calendar/v3/calendars";
 const REVALIDATE_SECONDS = 900;
@@ -107,22 +107,51 @@ function toClubEvent(e: GoogleEvent): ClubEvent {
   };
 }
 
+/** The day after a "YYYY-MM-DD", since an all-day event's `end` is exclusive. */
+const nextDay = (day: string) => new Date(Date.parse(day) + 86400000).toISOString().slice(0, 10);
+
 /** Competition deadlines as all-day "deadline" events. IDs are prefixed so they can't collide with Google's. */
 function competitionDeadlines(): ClubEvent[] {
   return competitions.flatMap((c) => {
     if (!c.deadline) return [];
-    const next = new Date(Date.parse(c.deadline) + 86400000).toISOString().slice(0, 10);
     return {
       id: `comp-${c.id}`,
       title: `${c.name} deadline`,
       type: "deadline",
       start: c.deadline,
-      end: next,
+      end: nextDay(c.deadline),
       allDay: true,
       description: [c.description, c.link && `Details: ${c.link}`].filter(Boolean).join("\n\n"),
-      related: { label: "All competitions", href: "/competitions" },
+      related: c.page ? { label: `About ${c.name}`, href: c.page } : { label: "All competitions", href: "/competitions" },
     } satisfies ClubEvent;
   });
+}
+
+/**
+ * The hackathon's first day and its winners day. Its deadline is already a
+ * competition deadline. All-day, so a 12:00 AM start doesn't read as an event at midnight.
+ */
+function hackathonEvents(): ClubEvent[] {
+  if (!hackathon) return [];
+  const h = hackathon;
+  const marker = (id: string, title: string, at: string, description: string): ClubEvent => {
+    const day = dateKey(new Date(at));
+    return {
+      id: `hack-${h.id}-${id}`,
+      title,
+      type: "competition",
+      start: day,
+      end: nextDay(day),
+      allDay: true,
+      location: "Online",
+      description: `${description}\n\nSign up and submit on Devpost: ${h.devpost}`,
+      related: { label: `About ${h.name}`, href: "/hackathon" },
+    };
+  };
+  return [
+    marker("opens", `${h.name} opens`, h.submissionsOpen, `Submissions open at ${formatTime(h.submissionsOpen)} Central time. ${h.summary}`),
+    marker("winners", `${h.name} winners announced`, h.winnersAnnounced, `Winners are announced at ${formatTime(h.winnersAnnounced)} Central time.`),
+  ];
 }
 
 const config = configData as SiteConfig;
@@ -157,7 +186,7 @@ function sortKey(e: ClubEvent): number {
   return e.allDay ? Date.parse(`${e.start}T05:00:00Z`) : Date.parse(e.start);
 }
 
-/** Every event this season (calendar, guest talks with a time, and competition deadlines), oldest first. */
+/** Every event this season (calendar, guest talks with a time, competition deadlines, and the hackathon), oldest first. */
 export async function getAllEvents(): Promise<ClubEvent[]> {
   const calendar = await fetchCalendarEvents();
   const { timeMin, timeMax } = seasonWindow();
@@ -166,7 +195,7 @@ export async function getAllEvents(): Promise<ClubEvent[]> {
   const talkEvents = [...upcomingTalks, ...talks]
     .map(talkEvent)
     .filter((t): t is ClubEvent => t !== null && inSeason(t) && !calendar.some((e) => !e.allDay && overlaps(e, t)));
-  const events = [...calendar, ...talkEvents, ...competitionDeadlines()];
+  const events = [...calendar, ...talkEvents, ...competitionDeadlines(), ...hackathonEvents().filter(inSeason)];
   return events.sort((a, b) => sortKey(a) - sortKey(b));
 }
 

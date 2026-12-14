@@ -1,0 +1,58 @@
+{
+  "current": {
+    "id": "12-days-of-ai",
+    "name": "12 Days of AI",
+    "summary": "Our winter-break hackathon. Pick a problem from everyday life and build software that helps with it, on your own or with a team. It's online, so any student 13 or older can enter from anywhere.",
+    "devpost": "https://12-days-of-ai.devpost.com/",
+    "discord": "https://discord.gg/QpXg4BY585",
+    "submissionsOpen": "2026-12-25T00:00:00-06:00",
+    "submissionsDue": "2027-01-13T23:45:00-06:00",
+    "judging": { "start": "2027-01-16T09:00:00-06:00", "end": "2027-01-23T17:00:00-06:00" },
+    "winnersAnnounced": "2027-01-24T11:45:00-06:00",
+    "categories": [
+      {
+        "name": "AI for Planet",
+        "topics": "Environment and sustainability",
+        "question": "How can AI help protect our environment, make better use of energy and resources, and build a more sustainable future?"
+      },
+      {
+        "name": "AI for People",
+        "topics": "Health, science, and accessibility",
+        "question": "How can AI improve people's health, speed up scientific discovery, and make things more accessible for everyone?"
+      },
+      {
+        "name": "AI for Productivity",
+        "topics": "Education, work, and everyday efficiency",
+        "question": "How can AI change the way we learn, study, work, and solve everyday problems?"
+      }
+    ],
+    "build": [
+      { "title": "A real problem", "text": "Pick a specific problem and the people who have it." },
+      { "title": "A solution", "text": "Write a program that does something about it." },
+      { "title": "Proof it could work", "text": "A prototype, a mockup, part of the app, or a detailed demo." },
+      { "title": "Your own idea", "text": "The ideas and the work have to be yours and your team's." }
+    ],
+    "criteria": [
+      { "name": "Innovation and creativity", "weight": 25, "question": "How original is the idea, or the way you went about it?" },
+      { "name": "Problem and impact", "weight": 25, "question": "How well does it address a real problem, and how much could it help the people it's for?" },
+      { "name": "Feasibility and implementation", "weight": 25, "question": "How practical is it, and how well do you show it would work? A finished product isn't required." },
+      { "name": "Presentation and clarity", "weight": 25, "question": "How clearly does your video explain the problem, the solution, its main features, and its impact?" }
+    ],
+    "prizes": [
+      { "group": "Overall", "places": ["Grand Champion", "Second place", "Third place"] },
+      { "group": "AI for Planet", "places": ["First place", "Second place"] },
+      { "group": "AI for People", "places": ["First place", "Second place"] },
+      { "group": "AI for Productivity", "places": ["First place", "Second place"] },
+      { "group": "Best Westwood submission", "places": ["First place", "Second place"] },
+      { "group": "Best holiday innovation", "places": ["Winner"] }
+    ],
+    "prizeNote": "Every member of a winning team gets a personalized certificate, and winning projects are featured on the Devpost page and shared on the club's channels. Prizes from sponsors will be announced on Devpost as they're confirmed.",
+    "rules": [
+      "Enter alone or as a team, and list everyone who worked on the project.",
+      "The project has to be your own work. Copying someone else's is grounds for disqualification.",
+      "You can use AI tools for brainstorming, coding, and research. If you used them a lot, say so in your submission.",
+      "Submit on Devpost before the deadline, with your video.",
+      "Nothing harmful, discriminatory, illegal, or inappropriate."
+    ]
+  }
+}

@@ -50,7 +50,7 @@ export default function CompetitionsPage() {
       <div className="max-w-3xl mx-auto">
         <PageHeader
           title="Competitions"
-          description="Contests the club is entering this year. Teams usually come together at meetings, so if one sounds fun, tell an officer."
+          description="Contests the club is running or entering this year. Teams usually come together at meetings, so if one sounds fun, tell an officer."
         />
 
         {competitions.length === 0 ? (
@@ -85,11 +85,17 @@ export default function CompetitionsPage() {
                         On the calendar
                       </Link>
                     )}
-                    {c.link && (
-                      <a href={c.link} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink">
+                    {c.page ? (
+                      <Link href={c.page} className="text-accent hover:text-ink">
                         Details<span className="sr-only"> about {c.name}</span>
-                        <NewTabNote />
-                      </a>
+                      </Link>
+                    ) : (
+                      c.link && (
+                        <a href={c.link} target="_blank" rel="noopener noreferrer" className="text-accent hover:text-ink">
+                          Details<span className="sr-only"> about {c.name}</span>
+                          <NewTabNote />
+                        </a>
+                      )
                     )}
                   </div>
                 </div>
