@@ -7,46 +7,347 @@
     "discord": "https://discord.gg/QpXg4BY585",
     "submissionsOpen": "2026-12-25T00:00:00-06:00",
     "submissionsDue": "2027-01-13T23:45:00-06:00",
-    "judging": { "start": "2027-01-16T09:00:00-06:00", "end": "2027-01-23T17:00:00-06:00" },
+    "judging": {
+      "start": "2027-01-16T09:00:00-06:00",
+      "end": "2027-01-23T17:00:00-06:00"
+    },
     "winnersAnnounced": "2027-01-24T11:45:00-06:00",
     "categories": [
       {
         "name": "AI for Planet",
         "topics": "Environment and sustainability",
-        "question": "How can AI help protect our environment, make better use of energy and resources, and build a more sustainable future?"
+        "question": "How can AI help protect our environment, make better use of energy and resources, and build a more sustainable future?",
+        "ideas": [
+          "A camera app that tells you which bin something goes in, using your city's recycling rules.",
+          "A tool that reads a home's energy bill and points out the changes that would save the most.",
+          "A trip planner that compares the carbon cost of driving, taking the bus, and biking."
+        ]
       },
       {
         "name": "AI for People",
         "topics": "Health, science, and accessibility",
-        "question": "How can AI improve people's health, speed up scientific discovery, and make things more accessible for everyone?"
+        "question": "How can AI improve people's health, speed up scientific discovery, and make things more accessible for everyone?",
+        "ideas": [
+          "An app that reads signs, menus, and labels out loud for people with low vision.",
+          "A medication reminder for a grandparent that logs each dose and tells family when one is missed.",
+          "A tool that turns a science paper into a short summary a high schooler can follow."
+        ]
       },
       {
         "name": "AI for Productivity",
         "topics": "Education, work, and everyday efficiency",
-        "question": "How can AI change the way we learn, study, work, and solve everyday problems?"
+        "question": "How can AI change the way we learn, study, work, and solve everyday problems?",
+        "ideas": [
+          "A study planner that builds a schedule from your syllabus and test dates.",
+          "A flashcard maker that turns class notes into practice questions.",
+          "A helper that sorts school email into what needs a reply today and what can wait."
+        ]
       }
     ],
     "build": [
-      { "title": "A real problem", "text": "Pick a specific problem and the people who have it." },
-      { "title": "A solution", "text": "Write a program that does something about it." },
-      { "title": "Proof it could work", "text": "A prototype, a mockup, part of the app, or a detailed demo." },
-      { "title": "Your own idea", "text": "The ideas and the work have to be yours and your team's." }
+      {
+        "title": "A real problem",
+        "text": "Pick a specific problem and the people who have it."
+      },
+      {
+        "title": "A solution",
+        "text": "Write a program that does something about it."
+      },
+      {
+        "title": "Proof it could work",
+        "text": "A prototype, a mockup, part of the app, or a detailed demo."
+      },
+      {
+        "title": "Your own idea",
+        "text": "The ideas and the work have to be yours and your team's."
+      }
     ],
     "criteria": [
-      { "name": "Innovation and creativity", "weight": 25, "question": "How original is the idea, or the way you went about it?" },
-      { "name": "Problem and impact", "weight": 25, "question": "How well does it address a real problem, and how much could it help the people it's for?" },
-      { "name": "Feasibility and implementation", "weight": 25, "question": "How practical is it, and how well do you show it would work? A finished product isn't required." },
-      { "name": "Presentation and clarity", "weight": 25, "question": "How clearly does your video explain the problem, the solution, its main features, and its impact?" }
+      {
+        "name": "Innovation and creativity",
+        "weight": 25,
+        "question": "How original is the idea, or the way you went about it?"
+      },
+      {
+        "name": "Problem and impact",
+        "weight": 25,
+        "question": "How well does it address a real problem, and how much could it help the people it's for?"
+      },
+      {
+        "name": "Feasibility and implementation",
+        "weight": 25,
+        "question": "How practical is it, and how well do you show it would work? A finished product isn't required."
+      },
+      {
+        "name": "Presentation and clarity",
+        "weight": 25,
+        "question": "How clearly does your video explain the problem, the solution, its main features, and its impact?"
+      }
     ],
     "prizes": [
-      { "group": "Overall", "places": ["Grand Champion", "Second place", "Third place"] },
-      { "group": "AI for Planet", "places": ["First place", "Second place"] },
-      { "group": "AI for People", "places": ["First place", "Second place"] },
-      { "group": "AI for Productivity", "places": ["First place", "Second place"] },
-      { "group": "Best Westwood submission", "places": ["First place", "Second place"] },
-      { "group": "Best holiday innovation", "places": ["Winner"] }
+      {
+        "group": "Overall",
+        "places": [
+          {
+            "name": "Grand Champion",
+            "value": "$12,768+",
+            "items": [
+              "A personalized certificate for each team member",
+              "2 years of CodeCrafters VIP for each team member ($720 each)",
+              "$2,000 in Momen credits for each team member",
+              "$500 in Formaloo credits for the team",
+              "A year of MojoAuth Business Pro ($1,188)",
+              "An SSOJet license for the team",
+              "A year of DevSwarm Pro for each team member",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "1,500 ProjectAAL credits (final details to come)",
+              "Deployxa compute credits (amount to be confirmed)",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          },
+          {
+            "name": "Second place",
+            "value": "$11,328+",
+            "items": [
+              "A personalized certificate for each team member",
+              "1 year of CodeCrafters VIP for each team member ($360 each)",
+              "$2,000 in Momen credits for each team member",
+              "$500 in Formaloo credits for the team",
+              "A year of MojoAuth Business Pro ($1,188)",
+              "An SSOJet license for the team",
+              "A year of DevSwarm Pro for each team member",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "1,000 ProjectAAL credits (final details to come)",
+              "Deployxa compute credits (amount to be confirmed)",
+              "7 days of Interview Cake's full course for each team member ($50 each)"
+            ]
+          },
+          {
+            "name": "Third place",
+            "value": "$9,420+",
+            "items": [
+              "A personalized certificate for each team member",
+              "6 months of CodeCrafters VIP for each team member ($180 each)",
+              "$2,000 in Momen credits for each team member",
+              "$500 in Formaloo credits for the team",
+              "A year of DevSwarm Pro for each team member",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "500 ProjectAAL credits (final details to come)",
+              "Deployxa compute credits (amount to be confirmed)",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "AI for Planet",
+        "places": [
+          {
+            "name": "First place",
+            "value": "$9,388+",
+            "items": [
+              "A personalized certificate for each team member",
+              "$2,000 in Momen credits for each team member",
+              "A year of MojoAuth Business Pro ($1,188)",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          },
+          {
+            "name": "Second place",
+            "value": "$8,200+",
+            "items": [
+              "A personalized certificate for each team member",
+              "$2,000 in Momen credits for each team member",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "AI for People",
+        "places": [
+          {
+            "name": "First place",
+            "value": "$9,388+",
+            "items": [
+              "A personalized certificate for each team member",
+              "$2,000 in Momen credits for each team member",
+              "A year of MojoAuth Business Pro ($1,188)",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          },
+          {
+            "name": "Second place",
+            "value": "$8,200+",
+            "items": [
+              "A personalized certificate for each team member",
+              "$2,000 in Momen credits for each team member",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "AI for Productivity",
+        "places": [
+          {
+            "name": "First place",
+            "value": "$9,388+",
+            "items": [
+              "A personalized certificate for each team member",
+              "$2,000 in Momen credits for each team member",
+              "A year of MojoAuth Business Pro ($1,188)",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          },
+          {
+            "name": "Second place",
+            "value": "$8,200+",
+            "items": [
+              "A personalized certificate for each team member",
+              "$2,000 in Momen credits for each team member",
+              "A year of Brilliant Premium for the team",
+              "A year of Scrimba Pro for the team",
+              "3 months of Fulminare Maximus for each eligible team member",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Best Westwood submission",
+        "places": [
+          {
+            "name": "First place",
+            "value": "$200+",
+            "items": [
+              "A personalized certificate for each team member",
+              "A year of Scrimba Pro for the team",
+              "An SSOJet license for the team",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          },
+          {
+            "name": "Second place",
+            "value": "$200+",
+            "items": [
+              "A personalized certificate for each team member",
+              "An SSOJet license for the team",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          }
+        ]
+      },
+      {
+        "group": "Best holiday innovation",
+        "places": [
+          {
+            "name": "Winner",
+            "value": "$200+",
+            "items": [
+              "A personalized certificate for each team member",
+              "An SSOJet license for the team",
+              "7 days of Interview Cake's full course for each team member ($50 each)",
+              "The project featured on Devpost and shared on the club's channels"
+            ]
+          }
+        ]
+      }
     ],
-    "prizeNote": "Every member of a winning team gets a personalized certificate, and winning projects are featured on the Devpost page and shared on the club's channels. Prizes from sponsors will be announced on Devpost as they're confirmed.",
+    "prizeNote": "There are 12 prizes, and none of them are cash. They're memberships, software credits, and licenses from our sponsors, plus a personalized certificate for everyone on a winning team. Every overall and category winner gets $2,000 in Momen credits for each team member, a year of Brilliant Premium, and a year of Scrimba Pro, among other things. The values are the ones Devpost lists.",
+    "sponsors": [
+      {
+        "name": "Adaption",
+        "url": "https://adaptionlabs.ai/"
+      },
+      {
+        "name": "Brilliant",
+        "url": "https://brilliant.org/"
+      },
+      {
+        "name": "CodeCrafters",
+        "url": "https://codecrafters.io/"
+      },
+      {
+        "name": "Deployxa",
+        "url": "https://deployxa.com/"
+      },
+      {
+        "name": "DevSwarm",
+        "url": "https://devswarm.ai/"
+      },
+      {
+        "name": "Formaloo",
+        "url": "https://www.formaloo.com/"
+      },
+      {
+        "name": "Fulminare",
+        "url": "https://fulmina.re/"
+      },
+      {
+        "name": "Interview Cake",
+        "url": "https://www.interviewcake.com/"
+      },
+      {
+        "name": "Momen",
+        "url": "https://momen.app/"
+      },
+      {
+        "name": "MojoAuth",
+        "url": "https://mojoauth.com/"
+      },
+      {
+        "name": "n8n",
+        "url": "https://n8n.io/"
+      },
+      {
+        "name": "ProjectAAL",
+        "url": "https://projectaal.com/"
+      },
+      {
+        "name": "Scrimba",
+        "url": "https://scrimba.com/"
+      },
+      {
+        "name": "SSOJet",
+        "url": "https://ssojet.com/"
+      },
+      {
+        "name": "Tin Computer",
+        "url": "https://tin.computer/"
+      }
+    ],
     "rules": [
       "Enter alone or as a team, and list everyone who worked on the project.",
       "The project has to be your own work. Copying someone else's is grounds for disqualification.",

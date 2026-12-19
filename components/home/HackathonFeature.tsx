@@ -13,6 +13,7 @@ export default function HackathonFeature() {
   const now = new Date();
   if (now.getTime() > Date.parse(h.winnersAnnounced) + LINGER_MS) return null;
   const phase = hackathonPhase(h, now);
+  const prizeCount = h.prizes.reduce((n, p) => n + p.places.length, 0);
 
   return (
     <section aria-labelledby="hackathon-title" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
@@ -25,7 +26,8 @@ export default function HackathonFeature() {
             Our winter hackathon, online, {shortDate(h.submissionsOpen)} to {shortDate(h.submissionsDue)}
           </p>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink-muted">
-            Build software that uses AI to help with an everyday problem, alone or with a team. Any student 13 or older can enter.{" "}
+            Build software that uses AI to help with an everyday problem, alone or with a team. Any student 13 or older can enter, and
+            there are {prizeCount} prizes from sponsors like Brilliant, Scrimba, and CodeCrafters.{" "}
             {phase === "before" ? "You can sign up on Devpost now." : hackathonStatus(h, now)}
           </p>
         </div>

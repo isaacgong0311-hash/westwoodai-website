@@ -13,6 +13,6 @@ export default function Image() {
   return renderOgImage({
     eyebrow: `Hackathon, ${shortDate(hackathon.submissionsOpen)} to ${shortDate(hackathon.submissionsDue)}`,
     title: hackathon.name,
-    subtitle: "Online, for students 13 and up. Build software that uses AI to help with an everyday problem.",
+    subtitle: `Online, for students 13 and up. Build software that uses AI to help with an everyday problem, and compete for ${hackathon.prizes.reduce((n, p) => n + p.places.length, 0)} sponsor prizes.`,
   });
 }

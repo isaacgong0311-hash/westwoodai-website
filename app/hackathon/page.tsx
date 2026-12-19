@@ -48,7 +48,62 @@ export default function HackathonPage() {
     { label: "Where", value: "Online, on Devpost" },
     { label: "Who", value: "Students 13 and up" },
     { label: "Teams", value: "On your own or with a team" },
-    { label: "Prizes", value: `${prizeCount}, listed below` },
+    { label: "Prizes", value: `${prizeCount}, from ${h.sponsors.length} sponsors` },
+  ];
+  const due = `${weekdayDate(h.submissionsDue)} at ${formatTime(h.submissionsDue)} Central time`;
+
+  const external = { target: "_blank", rel: "noopener noreferrer", className: "link" } as const;
+  const firstSteps = [
+    {
+      title: "Sign up on Devpost",
+      text: (
+        <>
+          It&apos;s free and takes a minute.{" "}
+          <a href={h.devpost} {...external}>
+            Sign up here
+            <NewTabNote />
+          </a>
+          . You can sign up alone and find a team later.
+        </>
+      ),
+    },
+    {
+      title: "Find a team, if you want one",
+      text: (
+        <>
+          Say hi in the{" "}
+          <a href={h.discord} {...external}>
+            hackathon Discord
+            <NewTabNote />
+          </a>{" "}
+          and tell people what you&apos;d like to build. That&apos;s where people find teammates.
+        </>
+      ),
+    },
+    {
+      title: "Pick a problem",
+      text: <>Start from one of the ideas above, or from something that gets in the way for you or someone you know.</>,
+    },
+    {
+      title: "Build a small version",
+      text: (
+        <>
+          A website or script that calls an AI model is enough, and so is a mockup that shows how it would work. Our{" "}
+          <Link href="/lessons" className="link">slide decks</Link> start from the basics, the{" "}
+          <Link href="/playground" className="link">Playground</Link>{" "}
+          lets you train small models in your browser, and Devpost&apos;s{" "}
+          <a href={`${h.devpost}resources`} {...external}>
+            resources page
+            <NewTabNote />
+          </a>{" "}
+          lists free tools for coding and design.
+        </>
+      ),
+    },
+    {
+      title: "Record a video and submit",
+      text: <>Explain the problem and show what you built in 2 to 4 minutes, then submit it on Devpost by {due}.</>,
+    },
   ];
 
   return (
@@ -94,6 +149,61 @@ export default function HackathonPage() {
       </section>
 
       <div className="mt-16 space-y-16">
+        <section aria-labelledby="prizes-title">
+          <SectionHeader id="prizes-title" title="Prizes" />
+          <p className="max-w-2xl leading-relaxed text-ink">{h.prizeNote}</p>
+          {/* <details> opens and closes without any JavaScript, and screen readers announce it as expandable. */}
+          <ul className="mt-6 border-t border-rule">
+            {h.prizes.map((p) => (
+              <li key={p.group} className="grid gap-x-8 gap-y-1 border-b border-rule py-3 sm:grid-cols-[14rem_1fr]">
+                <h3 className="pt-2.5 font-semibold text-ink">{p.group}</h3>
+                <div>
+                  {p.places.map((place) => (
+                    <details key={place.name} className="group">
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-sm text-ink [&::-webkit-details-marker]:hidden">
+                        <span>{place.name}</span>
+                        <span className="flex items-center gap-3">
+                          <span className="font-mono text-sm text-ink-muted tabular-nums">{place.value}</span>
+                          <span
+                            aria-hidden="true"
+                            className="flex h-7 w-7 items-center justify-center rounded-full bg-paper text-lg leading-none transition-transform duration-200 ease-out group-open:rotate-45 motion-reduce:transition-none"
+                          >
+                            +
+                          </span>
+                        </span>
+                      </summary>
+                      <ul className="space-y-1.5 pb-4 pt-1">
+                        {place.items.map((item) => (
+                          <li key={item} className="flex gap-3 text-sm leading-relaxed text-ink-muted">
+                            <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-copper" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            Thanks to our sponsors:{" "}
+            {h.sponsors.map((sp, i) => (
+              <span key={sp.name}>
+                <a href={sp.url} target="_blank" rel="noopener noreferrer" className="link">
+                  {sp.name}
+                  <NewTabNote />
+                </a>
+                {i < h.sponsors.length - 2 ? ", " : i === h.sponsors.length - 2 ? ", and " : "."}
+              </span>
+            ))}{" "}
+            <a href={h.devpost} target="_blank" rel="noopener noreferrer" className="link">
+              See the prizes on Devpost
+              <NewTabNote />
+            </a>
+          </p>
+        </section>
+
         <section aria-labelledby="schedule-title">
           <SectionHeader id="schedule-title" title="Schedule" />
           <ol className="border-t border-rule">
@@ -116,7 +226,8 @@ export default function HackathonPage() {
         <section aria-labelledby="categories-title">
           <SectionHeader id="categories-title" title="Categories" />
           <p className="mb-5 max-w-2xl leading-relaxed text-ink-muted">
-            Pick the one your project fits best. If it doesn&apos;t fit any of them exactly, pick the closest.
+            Pick the one your project fits best. If it doesn&apos;t fit any of them exactly, pick the closest. The ideas under each one
+            are only examples: use one, change it, or bring your own.
           </p>
           <ul className="border-t border-rule">
             {h.categories.map((c) => (
@@ -125,10 +236,39 @@ export default function HackathonPage() {
                   <h3 className="font-display text-xl font-semibold tracking-tight text-ink">{c.name}</h3>
                   <p className="mt-0.5 text-sm text-ink-muted">{c.topics}</p>
                 </div>
-                <p className="leading-relaxed text-ink">{c.question}</p>
+                <div>
+                  <p className="leading-relaxed text-ink">{c.question}</p>
+                  <p className="mt-3 text-sm text-ink-muted">Some ideas to start from:</p>
+                  <ul className="mt-1.5 space-y-1.5">
+                    {c.ideas.map((idea) => (
+                      <li key={idea} className="flex gap-3 text-sm leading-relaxed text-ink">
+                        <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-copper" />
+                        {idea}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="first-title">
+          <SectionHeader id="first-title" title="Your first hackathon" />
+          <p className="mb-5 max-w-2xl leading-relaxed text-ink-muted">
+            You don&apos;t need a team, an idea, or much coding experience to sign up. This is the whole path, start to finish.
+          </p>
+          <ol className="border-t border-rule">
+            {firstSteps.map((step, i) => (
+              <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-x-3 border-b border-rule py-4 sm:grid-cols-[2.5rem_14rem_1fr]">
+                <span aria-hidden="true" className="font-display text-xl font-semibold leading-tight text-copper-deep tabular-nums">
+                  {i + 1}
+                </span>
+                <h3 className="font-semibold text-ink">{step.title}</h3>
+                <p className="col-start-2 leading-relaxed text-ink-muted sm:col-start-3">{step.text}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-12">
@@ -178,19 +318,6 @@ export default function HackathonPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="prizes-title">
-          <SectionHeader id="prizes-title" title="Prizes" />
-          <ul className="border-t border-rule">
-            {h.prizes.map((p) => (
-              <li key={p.group} className="grid gap-x-8 gap-y-1 border-b border-rule py-3 sm:grid-cols-[14rem_1fr]">
-                <h3 className="font-semibold text-ink">{p.group}</h3>
-                <p className="text-ink-muted">{p.places.join(", ")}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 max-w-2xl leading-relaxed text-ink-muted">{h.prizeNote}</p>
-        </section>
-
         <section aria-labelledby="rules-title">
           <SectionHeader id="rules-title" title="Rules" />
           <ul className="space-y-3">
@@ -207,19 +334,10 @@ export default function HackathonPage() {
           </a>
         </section>
 
-        <section aria-labelledby="ready-title" className="border-t border-rule pt-10">
-          <SectionHeader id="ready-title" title="Getting ready" />
+        <section aria-labelledby="questions-title" className="border-t border-rule pt-10">
+          <SectionHeader id="questions-title" title="Questions" />
           <p className="max-w-2xl leading-relaxed text-ink">
-            New to AI? Our <Link href="/lessons" className="link">slide decks</Link> start from the basics, and the{" "}
-            <Link href="/playground" className="link">Playground</Link> lets you train small models in your browser. Devpost&apos;s{" "}
-            <a href={`${h.devpost}resources`} target="_blank" rel="noopener noreferrer" className="link">
-              resources page
-              <NewTabNote />
-            </a>{" "}
-            lists free tools for coding and design.
-          </p>
-          <p className="mt-4 max-w-2xl leading-relaxed text-ink-muted">
-            Questions? Ask in the{" "}
+            Ask in the{" "}
             <a href={h.discord} target="_blank" rel="noopener noreferrer" className="link">
               hackathon Discord
               <NewTabNote />
