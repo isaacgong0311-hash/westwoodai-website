@@ -85,11 +85,14 @@ export interface Hackathon {
   submissionsDue: string;
   judging: { start: string; end: string };
   winnersAnnounced: string;
-  categories: { name: string; topics: string; question: string }[];
+  /** `ideas` are a few example projects, shown to people who don't know where to start. */
+  categories: { name: string; topics: string; question: string; ideas: string[] }[];
   build: { title: string; text: string }[];
   criteria: { name: string; weight: number; question: string }[];
-  prizes: { group: string; places: string[] }[];
+  /** As Devpost lists them: `value` is Devpost's figure ("$12,768+"), `items` what the winners get. */
+  prizes: { group: string; places: { name: string; value: string; items: string[] }[] }[];
   prizeNote: string;
+  sponsors: { name: string; url: string }[];
   rules: string[];
 }
 

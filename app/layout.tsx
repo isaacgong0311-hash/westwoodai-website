@@ -3,8 +3,10 @@ import { Archivo, Inter, JetBrains_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import HackathonBanner from "@/components/layout/HackathonBanner";
 import { SITE_URL } from "@/lib/site";
-import { siteLinks } from "@/lib/content";
+import { hackathon, siteLinks } from "@/lib/content";
+import { hackathonPhase, shortDate } from "@/lib/hackathon";
 
 // Body text: Inter, plain and easy to read at any size.
 const body = Inter({
@@ -79,6 +81,14 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        {hackathon && ["before", "open"].includes(hackathonPhase(hackathon)) && (
+          <HackathonBanner
+            name={hackathon.name}
+            opens={shortDate(hackathon.submissionsOpen)}
+            due={shortDate(hackathon.submissionsDue)}
+            dueIso={hackathon.submissionsDue}
+          />
+        )}
         <Nav links={siteLinks().filter((l) => l.primary)} />
         <main id="main" className="flex-1 relative z-10">
           {children}
